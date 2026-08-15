@@ -30,7 +30,7 @@ expose both sync and async call styles.
 pip install trafficmorph
 
 # Reproducible builds (CI / production) — pin to an exact version.
-pip install 'trafficmorph==0.3.3'
+pip install 'trafficmorph==0.3.4'
 ```
 
 ## Prerequisites
