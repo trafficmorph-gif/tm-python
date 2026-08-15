@@ -101,7 +101,7 @@ class Client:
         from trafficmorph import Client
         from trafficmorph.api.profiles import list_profiles
 
-        c = Client(api_key="tm_...", base_url="http://localhost:8080")
+        c = Client(api_key="tm_...", base_url="http://localhost:8092")
         resp = list_profiles.sync_detailed(client=c.api)
         if resp.status_code == 200:
             for profile in json.loads(resp.content):
@@ -192,7 +192,7 @@ def _resolve_base_url(explicit: str | None) -> str:
     * ``explicit=None`` (or omitted): fall back to ``$TM_BASE_URL``.
       If the env var is also unset, raise — there is NO built-in
       default. Callers must point the SDK at a real TrafficMorph
-      install (``http://localhost:8080`` for local dev, your hosted
+      install (``http://localhost:8092`` for local dev, your hosted
       URL otherwise).
     * ``explicit=""``: rejected as a likely caller mistake (a
       misconfigured CI variable that resolved to empty string).
@@ -240,7 +240,7 @@ def _validate_base_url(raw: str) -> None:
     fail late on the first API call (or worse — silently misroute):
 
     * ``""`` or whitespace-only            → "must not be empty"
-    * ``"localhost:8080"`` (no scheme)     → "must include … scheme"
+    * ``"localhost:8092"`` (no scheme)     → "must include … scheme"
     * ``"ftp://x"`` (wrong scheme)         → "must be http or https"
     * ``"https://"`` (no host)             → "must include a host"
     * ``"https://x/?q=1"`` (query)         → "must not contain a query string"
