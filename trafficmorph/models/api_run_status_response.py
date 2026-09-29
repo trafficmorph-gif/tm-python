@@ -1,0 +1,270 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+from ..models.api_run_status_response_status import ApiRunStatusResponseStatus
+from ..types import UNSET, Unset
+from typing import cast
+
+if TYPE_CHECKING:
+  from ..models.api_run_status_response_response_code_counts import ApiRunStatusResponseResponseCodeCounts
+  from ..models.run_status_bucket import RunStatusBucket
+
+
+
+
+
+T = TypeVar("T", bound="ApiRunStatusResponse")
+
+
+
+@_attrs_define
+class ApiRunStatusResponse:
+    """ Live state of the profile's current run. `IDLE` when nothing is running; a finished run reports `COMPLETED` with its
+    final counters until the profile is started or stopped again. Final metrics and the verdict land in
+    `/api/v1/history`.
+
+        Attributes:
+            profile_id (int | Unset):
+            run_id (str | Unset): In-memory run id (matches `runId` on the history row); null when idle.
+            status (ApiRunStatusResponseStatus | Unset):
+            region (str | Unset): Dispatch region code; null when idle.
+            elapsed_seconds (float | Unset): Seconds of the RPS curve played so far (paused time excluded).
+            duration_seconds (float | Unset):
+            requests_sent (int | Unset): Requests dispatched so far.
+            response_code_counts (ApiRunStatusResponseResponseCodeCounts | Unset): HTTP status code â responses so far.
+            current_rps (float | Unset): Achieved RPS in the most recent bucket; null before the first bucket.
+            recent_buckets (list[RunStatusBucket] | Unset): Most recent 5-second buckets, oldest first (at most 12, i.e. one
+                minute).
+            script_ok (int | Unset): Response-script invocations that ran cleanly.
+            script_errors (int | Unset): Response-script invocations that threw.
+            generator_saturated (bool | Unset): The load generator can't fire ticks at the configured rate (CPU-bound).
+            downstream_saturated (bool | Unset): Target p99 latency is approaching the request timeout (the target is the
+                bottleneck).
+            flaky_dispatch (bool | Unset): A sustained share of dispatch batches are failing (agent or network).
+            tags (list[str] | Unset):
+     """
+
+    profile_id: int | Unset = UNSET
+    run_id: str | Unset = UNSET
+    status: ApiRunStatusResponseStatus | Unset = UNSET
+    region: str | Unset = UNSET
+    elapsed_seconds: float | Unset = UNSET
+    duration_seconds: float | Unset = UNSET
+    requests_sent: int | Unset = UNSET
+    response_code_counts: ApiRunStatusResponseResponseCodeCounts | Unset = UNSET
+    current_rps: float | Unset = UNSET
+    recent_buckets: list[RunStatusBucket] | Unset = UNSET
+    script_ok: int | Unset = UNSET
+    script_errors: int | Unset = UNSET
+    generator_saturated: bool | Unset = UNSET
+    downstream_saturated: bool | Unset = UNSET
+    flaky_dispatch: bool | Unset = UNSET
+    tags: list[str] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        from ..models.api_run_status_response_response_code_counts import ApiRunStatusResponseResponseCodeCounts
+        from ..models.run_status_bucket import RunStatusBucket
+        profile_id = self.profile_id
+
+        run_id = self.run_id
+
+        status: str | Unset = UNSET
+        if not isinstance(self.status, Unset):
+            status = self.status.value
+
+
+        region = self.region
+
+        elapsed_seconds = self.elapsed_seconds
+
+        duration_seconds = self.duration_seconds
+
+        requests_sent = self.requests_sent
+
+        response_code_counts: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.response_code_counts, Unset):
+            response_code_counts = self.response_code_counts.to_dict()
+
+        current_rps = self.current_rps
+
+        recent_buckets: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.recent_buckets, Unset):
+            recent_buckets = []
+            for recent_buckets_item_data in self.recent_buckets:
+                recent_buckets_item = recent_buckets_item_data.to_dict()
+                recent_buckets.append(recent_buckets_item)
+
+
+
+        script_ok = self.script_ok
+
+        script_errors = self.script_errors
+
+        generator_saturated = self.generator_saturated
+
+        downstream_saturated = self.downstream_saturated
+
+        flaky_dispatch = self.flaky_dispatch
+
+        tags: list[str] | Unset = UNSET
+        if not isinstance(self.tags, Unset):
+            tags = self.tags
+
+
+
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({
+        })
+        if profile_id is not UNSET:
+            field_dict["profileId"] = profile_id
+        if run_id is not UNSET:
+            field_dict["runId"] = run_id
+        if status is not UNSET:
+            field_dict["status"] = status
+        if region is not UNSET:
+            field_dict["region"] = region
+        if elapsed_seconds is not UNSET:
+            field_dict["elapsedSeconds"] = elapsed_seconds
+        if duration_seconds is not UNSET:
+            field_dict["durationSeconds"] = duration_seconds
+        if requests_sent is not UNSET:
+            field_dict["requestsSent"] = requests_sent
+        if response_code_counts is not UNSET:
+            field_dict["responseCodeCounts"] = response_code_counts
+        if current_rps is not UNSET:
+            field_dict["currentRps"] = current_rps
+        if recent_buckets is not UNSET:
+            field_dict["recentBuckets"] = recent_buckets
+        if script_ok is not UNSET:
+            field_dict["scriptOk"] = script_ok
+        if script_errors is not UNSET:
+            field_dict["scriptErrors"] = script_errors
+        if generator_saturated is not UNSET:
+            field_dict["generatorSaturated"] = generator_saturated
+        if downstream_saturated is not UNSET:
+            field_dict["downstreamSaturated"] = downstream_saturated
+        if flaky_dispatch is not UNSET:
+            field_dict["flakyDispatch"] = flaky_dispatch
+        if tags is not UNSET:
+            field_dict["tags"] = tags
+
+        return field_dict
+
+
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.api_run_status_response_response_code_counts import ApiRunStatusResponseResponseCodeCounts
+        from ..models.run_status_bucket import RunStatusBucket
+        d = dict(src_dict)
+        profile_id = d.pop("profileId", UNSET)
+
+        run_id = d.pop("runId", UNSET)
+
+        _status = d.pop("status", UNSET)
+        status: ApiRunStatusResponseStatus | Unset
+        if isinstance(_status,  Unset):
+            status = UNSET
+        else:
+            status = ApiRunStatusResponseStatus(_status)
+
+
+
+
+        region = d.pop("region", UNSET)
+
+        elapsed_seconds = d.pop("elapsedSeconds", UNSET)
+
+        duration_seconds = d.pop("durationSeconds", UNSET)
+
+        requests_sent = d.pop("requestsSent", UNSET)
+
+        _response_code_counts = d.pop("responseCodeCounts", UNSET)
+        response_code_counts: ApiRunStatusResponseResponseCodeCounts | Unset
+        if isinstance(_response_code_counts,  Unset):
+            response_code_counts = UNSET
+        else:
+            response_code_counts = ApiRunStatusResponseResponseCodeCounts.from_dict(_response_code_counts)
+
+
+
+
+        current_rps = d.pop("currentRps", UNSET)
+
+        _recent_buckets = d.pop("recentBuckets", UNSET)
+        recent_buckets: list[RunStatusBucket] | Unset = UNSET
+        if _recent_buckets is not UNSET:
+            recent_buckets = []
+            for recent_buckets_item_data in _recent_buckets:
+                recent_buckets_item = RunStatusBucket.from_dict(recent_buckets_item_data)
+
+
+
+                recent_buckets.append(recent_buckets_item)
+
+
+        script_ok = d.pop("scriptOk", UNSET)
+
+        script_errors = d.pop("scriptErrors", UNSET)
+
+        generator_saturated = d.pop("generatorSaturated", UNSET)
+
+        downstream_saturated = d.pop("downstreamSaturated", UNSET)
+
+        flaky_dispatch = d.pop("flakyDispatch", UNSET)
+
+        tags = cast(list[str], d.pop("tags", UNSET))
+
+
+        api_run_status_response = cls(
+            profile_id=profile_id,
+            run_id=run_id,
+            status=status,
+            region=region,
+            elapsed_seconds=elapsed_seconds,
+            duration_seconds=duration_seconds,
+            requests_sent=requests_sent,
+            response_code_counts=response_code_counts,
+            current_rps=current_rps,
+            recent_buckets=recent_buckets,
+            script_ok=script_ok,
+            script_errors=script_errors,
+            generator_saturated=generator_saturated,
+            downstream_saturated=downstream_saturated,
+            flaky_dispatch=flaky_dispatch,
+            tags=tags,
+        )
+
+
+        api_run_status_response.additional_properties = d
+        return api_run_status_response
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

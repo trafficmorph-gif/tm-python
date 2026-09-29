@@ -50,6 +50,10 @@ class ApiProfileResponse:
             auto_alert_min_severity (str | Unset):
             auto_alert_cooldown_minutes (int | Unset):
             auto_alert_recipients (list[str] | Unset):
+            variables_set_ids (list[int] | Unset):
+            region (str | Unset):
+            readiness_url (str | Unset):
+            interpolation_mode (str | Unset):
             created_at (datetime.datetime | Unset):
             schedule (ScheduledRunResponse | Unset):
             status (str | Unset):
@@ -73,6 +77,10 @@ class ApiProfileResponse:
     auto_alert_min_severity: str | Unset = UNSET
     auto_alert_cooldown_minutes: int | Unset = UNSET
     auto_alert_recipients: list[str] | Unset = UNSET
+    variables_set_ids: list[int] | Unset = UNSET
+    region: str | Unset = UNSET
+    readiness_url: str | Unset = UNSET
+    interpolation_mode: str | Unset = UNSET
     created_at: datetime.datetime | Unset = UNSET
     schedule: ScheduledRunResponse | Unset = UNSET
     status: str | Unset = UNSET
@@ -132,6 +140,18 @@ class ApiProfileResponse:
 
 
 
+        variables_set_ids: list[int] | Unset = UNSET
+        if not isinstance(self.variables_set_ids, Unset):
+            variables_set_ids = self.variables_set_ids
+
+
+
+        region = self.region
+
+        readiness_url = self.readiness_url
+
+        interpolation_mode = self.interpolation_mode
+
         created_at: str | Unset = UNSET
         if not isinstance(self.created_at, Unset):
             created_at = self.created_at.isoformat()
@@ -183,6 +203,14 @@ class ApiProfileResponse:
             field_dict["autoAlertCooldownMinutes"] = auto_alert_cooldown_minutes
         if auto_alert_recipients is not UNSET:
             field_dict["autoAlertRecipients"] = auto_alert_recipients
+        if variables_set_ids is not UNSET:
+            field_dict["variablesSetIds"] = variables_set_ids
+        if region is not UNSET:
+            field_dict["region"] = region
+        if readiness_url is not UNSET:
+            field_dict["readinessUrl"] = readiness_url
+        if interpolation_mode is not UNSET:
+            field_dict["interpolationMode"] = interpolation_mode
         if created_at is not UNSET:
             field_dict["createdAt"] = created_at
         if schedule is not UNSET:
@@ -246,6 +274,15 @@ class ApiProfileResponse:
         auto_alert_recipients = cast(list[str], d.pop("autoAlertRecipients", UNSET))
 
 
+        variables_set_ids = cast(list[int], d.pop("variablesSetIds", UNSET))
+
+
+        region = d.pop("region", UNSET)
+
+        readiness_url = d.pop("readinessUrl", UNSET)
+
+        interpolation_mode = d.pop("interpolationMode", UNSET)
+
         _created_at = d.pop("createdAt", UNSET)
         created_at: datetime.datetime | Unset
         if isinstance(_created_at,  Unset):
@@ -287,6 +324,10 @@ class ApiProfileResponse:
             auto_alert_min_severity=auto_alert_min_severity,
             auto_alert_cooldown_minutes=auto_alert_cooldown_minutes,
             auto_alert_recipients=auto_alert_recipients,
+            variables_set_ids=variables_set_ids,
+            region=region,
+            readiness_url=readiness_url,
+            interpolation_mode=interpolation_mode,
             created_at=created_at,
             schedule=schedule,
             status=status,

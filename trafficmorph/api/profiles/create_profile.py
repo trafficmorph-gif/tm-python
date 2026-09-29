@@ -72,6 +72,9 @@ def sync_detailed(
     If the request body includes a `schedule` block, a `ScheduledRun` is created or replaced in the same
     logical transaction.
 
+    On an upsert, `variablesSetIds`, `region`, `readinessUrl` and `interpolationMode` keep their stored
+    values when omitted (null); every other field is replaced from the body.
+
     Args:
         body (ApiProfileRequest): Create or update payload for a traffic profile. The `points`
             array defines the RPS curve (one or more (x,y) coordinates where x is seconds since run-
@@ -114,6 +117,9 @@ async def asyncio_detailed(
 
     If the request body includes a `schedule` block, a `ScheduledRun` is created or replaced in the same
     logical transaction.
+
+    On an upsert, `variablesSetIds`, `region`, `readinessUrl` and `interpolationMode` keep their stored
+    values when omitted (null); every other field is replaced from the body.
 
     Args:
         body (ApiProfileRequest): Create or update payload for a traffic profile. The `points`

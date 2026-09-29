@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.api_profile_request_interpolation_mode import ApiProfileRequestInterpolationMode
 from ..types import UNSET, Unset
 from typing import cast
 
@@ -46,6 +47,14 @@ class ApiProfileRequest:
             auto_alert_min_severity (str | Unset):
             auto_alert_cooldown_minutes (int | Unset):
             auto_alert_recipients (list[str] | Unset):
+            variables_set_ids (list[int] | Unset): Attached variables-set ids; their CSV columns fill `$$column$$` macros.
+                Null keeps the current attachments; `[]` detaches all.
+            region (str | Unset): Default dispatch region code for web-UI and scheduled runs (see `GET /api/v1/regions`).
+                Null keeps the current value; `""` clears it (local).
+            readiness_url (str | Unset): URL checked before a scheduled run fires; while it isn't ready the run is postponed
+                (up to 15 minutes) or skipped. Null keeps the current value; `""` clears it.
+            interpolation_mode (ApiProfileRequestInterpolationMode | Unset): How RPS is interpolated between curve points:
+                `SPLINE` (smooth) or `LINEAR`. Null keeps the current mode (`SPLINE` for new profiles).
             schedule (ScheduleBlock | Unset):
      """
 
@@ -65,6 +74,10 @@ class ApiProfileRequest:
     auto_alert_min_severity: str | Unset = UNSET
     auto_alert_cooldown_minutes: int | Unset = UNSET
     auto_alert_recipients: list[str] | Unset = UNSET
+    variables_set_ids: list[int] | Unset = UNSET
+    region: str | Unset = UNSET
+    readiness_url: str | Unset = UNSET
+    interpolation_mode: ApiProfileRequestInterpolationMode | Unset = UNSET
     schedule: ScheduleBlock | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -116,6 +129,21 @@ class ApiProfileRequest:
 
 
 
+        variables_set_ids: list[int] | Unset = UNSET
+        if not isinstance(self.variables_set_ids, Unset):
+            variables_set_ids = self.variables_set_ids
+
+
+
+        region = self.region
+
+        readiness_url = self.readiness_url
+
+        interpolation_mode: str | Unset = UNSET
+        if not isinstance(self.interpolation_mode, Unset):
+            interpolation_mode = self.interpolation_mode.value
+
+
         schedule: dict[str, Any] | Unset = UNSET
         if not isinstance(self.schedule, Unset):
             schedule = self.schedule.to_dict()
@@ -153,6 +181,14 @@ class ApiProfileRequest:
             field_dict["autoAlertCooldownMinutes"] = auto_alert_cooldown_minutes
         if auto_alert_recipients is not UNSET:
             field_dict["autoAlertRecipients"] = auto_alert_recipients
+        if variables_set_ids is not UNSET:
+            field_dict["variablesSetIds"] = variables_set_ids
+        if region is not UNSET:
+            field_dict["region"] = region
+        if readiness_url is not UNSET:
+            field_dict["readinessUrl"] = readiness_url
+        if interpolation_mode is not UNSET:
+            field_dict["interpolationMode"] = interpolation_mode
         if schedule is not UNSET:
             field_dict["schedule"] = schedule
 
@@ -206,6 +242,23 @@ class ApiProfileRequest:
         auto_alert_recipients = cast(list[str], d.pop("autoAlertRecipients", UNSET))
 
 
+        variables_set_ids = cast(list[int], d.pop("variablesSetIds", UNSET))
+
+
+        region = d.pop("region", UNSET)
+
+        readiness_url = d.pop("readinessUrl", UNSET)
+
+        _interpolation_mode = d.pop("interpolationMode", UNSET)
+        interpolation_mode: ApiProfileRequestInterpolationMode | Unset
+        if isinstance(_interpolation_mode,  Unset):
+            interpolation_mode = UNSET
+        else:
+            interpolation_mode = ApiProfileRequestInterpolationMode(_interpolation_mode)
+
+
+
+
         _schedule = d.pop("schedule", UNSET)
         schedule: ScheduleBlock | Unset
         if isinstance(_schedule,  Unset):
@@ -233,6 +286,10 @@ class ApiProfileRequest:
             auto_alert_min_severity=auto_alert_min_severity,
             auto_alert_cooldown_minutes=auto_alert_cooldown_minutes,
             auto_alert_recipients=auto_alert_recipients,
+            variables_set_ids=variables_set_ids,
+            region=region,
+            readiness_url=readiness_url,
+            interpolation_mode=interpolation_mode,
             schedule=schedule,
         )
 

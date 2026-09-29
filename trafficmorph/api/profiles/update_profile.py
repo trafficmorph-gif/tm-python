@@ -78,7 +78,9 @@ def sync_detailed(
     reject renames that would collide.
 
     The schedule block, if present, replaces any existing schedule for the profile; omitting it leaves
-    the current schedule untouched.
+    the current schedule untouched. Likewise `variablesSetIds`, `region`, `readinessUrl` and
+    `interpolationMode` keep their stored values when omitted; every other field is replaced from the
+    body.
 
     Args:
         id (int):
@@ -130,7 +132,9 @@ async def asyncio_detailed(
     reject renames that would collide.
 
     The schedule block, if present, replaces any existing schedule for the profile; omitting it leaves
-    the current schedule untouched.
+    the current schedule untouched. Likewise `variablesSetIds`, `region`, `readinessUrl` and
+    `interpolationMode` keep their stored values when omitted; every other field is replaced from the
+    body.
 
     Args:
         id (int):

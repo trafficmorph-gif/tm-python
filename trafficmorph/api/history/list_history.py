@@ -105,7 +105,7 @@ def sync_detailed(
 ) -> Response[Any]:
     """ List past runs with optional filters
 
-     Paginated run history. Filters narrow by profile, trigger source (`api` / `ui` / `scheduled`),
+     Paginated run history. Filters narrow by profile, trigger source (`api` / `manual` / `scheduled`),
     region, regression verdict (`PASS` / `WARN` / `FAIL` / `NO_BASELINE`), tag, and date range. All
     filters are AND-combined. Use `autoVerdict=FAIL` to fetch the runs a CI gate should care about.
 
@@ -165,7 +165,7 @@ async def asyncio_detailed(
 ) -> Response[Any]:
     """ List past runs with optional filters
 
-     Paginated run history. Filters narrow by profile, trigger source (`api` / `ui` / `scheduled`),
+     Paginated run history. Filters narrow by profile, trigger source (`api` / `manual` / `scheduled`),
     region, regression verdict (`PASS` / `WARN` / `FAIL` / `NO_BASELINE`), tag, and date range. All
     filters are AND-combined. Use `autoVerdict=FAIL` to fetch the runs a CI gate should care about.
 

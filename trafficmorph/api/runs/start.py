@@ -57,7 +57,8 @@ def sync_detailed(
 
      Loads the profile by id, builds a run-start request from its configured RPS curve / endpoint /
     scripts, and dispatches it. Tagged `triggeredBy=\"api\"` so it can be distinguished from UI- and
-    schedule-triggered runs in history. Enforces the user's request-usage quota before starting.
+    schedule-triggered runs in history. Enforces the user's request-usage quota before starting. To set
+    a dispatch region or history tags for the run, use `POST /runs` instead.
 
     Args:
         id (int):
@@ -93,7 +94,8 @@ async def asyncio_detailed(
 
      Loads the profile by id, builds a run-start request from its configured RPS curve / endpoint /
     scripts, and dispatches it. Tagged `triggeredBy=\"api\"` so it can be distinguished from UI- and
-    schedule-triggered runs in history. Enforces the user's request-usage quota before starting.
+    schedule-triggered runs in history. Enforces the user's request-usage quota before starting. To set
+    a dispatch region or history tags for the run, use `POST /runs` instead.
 
     Args:
         id (int):

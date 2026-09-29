@@ -232,9 +232,10 @@ Endpoint coverage matches the server's `/api/v1` endpoints 1:1:
 | Module | Endpoints |
 |---|---|
 | `trafficmorph.api.profiles` | `list_profiles`, `create_profile`, `get_profile`, `update_profile`, `delete_profile` |
-| `trafficmorph.api.runs` | `start`, `stop`, `pause`, `resume` |
-| `trafficmorph.api.history` | `list_history`, `get_history_item` |
-| `trafficmorph.api.domains` | `list_`, `add`, `verify_dns`, `verify_http`, `remove` |
+| `trafficmorph.api.runs` | `start`, `start_run` (with region / tags), `get_run_status`, `stop`, `pause`, `resume` |
+| `trafficmorph.api.history` | `list_history`, `get_history_item`, `compare_runs` |
+| `trafficmorph.api.regions` | `list_regions` |
+| `trafficmorph.api.domains` | `list_domains`, `add`, `verify_dns`, `verify_http`, `remove` |
 | `trafficmorph.api.captures` | `analyse`, `import_capture` |
 | `trafficmorph.api.variables_sets` | `list_variables_sets`, `create`, `get`, `rename`, `change_mode`, `delete` |
 
