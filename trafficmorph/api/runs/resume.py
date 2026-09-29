@@ -56,7 +56,7 @@ def sync_detailed(
     """ Resume a paused run
 
      Continues dispatch from where `/pause` left off. The RPS curve and any SEQUENTIAL variables-set
-    cursors retain their pre-pause position. **Not** idempotent in the absence-of-state case â unlike
+    cursors retain their pre-pause position. **Not** idempotent in the absence-of-state case — unlike
     `/pause` and `/stop`, calling `/resume` without an in-flight or paused run is a client error.
 
     Args:
@@ -92,7 +92,7 @@ async def asyncio_detailed(
     """ Resume a paused run
 
      Continues dispatch from where `/pause` left off. The RPS curve and any SEQUENTIAL variables-set
-    cursors retain their pre-pause position. **Not** idempotent in the absence-of-state case â unlike
+    cursors retain their pre-pause position. **Not** idempotent in the absence-of-state case — unlike
     `/pause` and `/stop`, calling `/resume` without an in-flight or paused run is a client error.
 
     Args:

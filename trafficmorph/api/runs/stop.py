@@ -55,10 +55,10 @@ def sync_detailed(
 ) -> Response[Any]:
     r""" Stop the in-flight run for a profile
 
-     Resets the profile's run state. Fully idempotent â succeeds with `status=\"IDLE\"` even when no
-    run is currently in flight and even when the profile id is unknown to the user (the run-state store
-    is keyed by user+profile and silently no-ops on misses). Any in-flight dispatch loops cancel within
-    a tick.
+     Resets the profile's run state. Fully idempotent — succeeds with `status=\"IDLE\"` even when no run
+    is currently in flight and even when the profile id is unknown to the user (the run-state store is
+    keyed by user+profile and silently no-ops on misses). Any in-flight dispatch loops cancel within a
+    tick.
 
     Args:
         id (int):
@@ -92,10 +92,10 @@ async def asyncio_detailed(
 ) -> Response[Any]:
     r""" Stop the in-flight run for a profile
 
-     Resets the profile's run state. Fully idempotent â succeeds with `status=\"IDLE\"` even when no
-    run is currently in flight and even when the profile id is unknown to the user (the run-state store
-    is keyed by user+profile and silently no-ops on misses). Any in-flight dispatch loops cancel within
-    a tick.
+     Resets the profile's run state. Fully idempotent — succeeds with `status=\"IDLE\"` even when no run
+    is currently in flight and even when the profile id is unknown to the user (the run-state store is
+    keyed by user+profile and silently no-ops on misses). Any in-flight dispatch loops cancel within a
+    tick.
 
     Args:
         id (int):

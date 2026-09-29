@@ -54,8 +54,8 @@ def sync_detailed(
     """ List the user's variables sets
 
      Returns metadata for every variables set owned by the API key's user. The raw CSV content is
-    intentionally omitted from list responses â use `GET /{id}` for a single set's metadata, or
-    download the CSV via the in-app UI endpoint if you need row-level inspection.
+    intentionally omitted from list responses — use `GET /{id}` for a single set's metadata, or download
+    the CSV via the in-app UI endpoint if you need row-level inspection.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -85,8 +85,8 @@ async def asyncio_detailed(
     """ List the user's variables sets
 
      Returns metadata for every variables set owned by the API key's user. The raw CSV content is
-    intentionally omitted from list responses â use `GET /{id}` for a single set's metadata, or
-    download the CSV via the in-app UI endpoint if you need row-level inspection.
+    intentionally omitted from list responses — use `GET /{id}` for a single set's metadata, or download
+    the CSV via the in-app UI endpoint if you need row-level inspection.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

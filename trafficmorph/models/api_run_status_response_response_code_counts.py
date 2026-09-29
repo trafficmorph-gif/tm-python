@@ -20,7 +20,7 @@ T = TypeVar("T", bound="ApiRunStatusResponseResponseCodeCounts")
 
 @_attrs_define
 class ApiRunStatusResponseResponseCodeCounts:
-    """ HTTP status code â responses so far.
+    """ HTTP status code → responses so far.
 
      """
 

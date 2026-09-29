@@ -65,7 +65,7 @@ def sync_detailed(
     """ Register a new domain for verification
 
      Idempotent. On first call, generates the verification token and creates the record. On subsequent
-    calls for the same `(user, domain)`, returns the existing record with the same token â clients can
+    calls for the same `(user, domain)`, returns the existing record with the same token — clients can
     safely retry without producing duplicates. The response carries the challenge values the user must
     install before calling `/verify/dns` or `/verify/http`.
 
@@ -102,7 +102,7 @@ async def asyncio_detailed(
     """ Register a new domain for verification
 
      Idempotent. On first call, generates the verification token and creates the record. On subsequent
-    calls for the same `(user, domain)`, returns the existing record with the same token â clients can
+    calls for the same `(user, domain)`, returns the existing record with the same token — clients can
     safely retry without producing duplicates. The response carries the challenge values the user must
     install before calling `/verify/dns` or `/verify/http`.
 

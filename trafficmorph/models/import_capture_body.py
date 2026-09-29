@@ -26,7 +26,7 @@ T = TypeVar("T", bound="ImportCaptureBody")
 class ImportCaptureBody:
     """ 
         Attributes:
-            file (File): JSONL traffic-capture file â the same file you analysed.
+            file (File): JSONL traffic-capture file — the same file you analysed.
      """
 
     file: File

@@ -76,14 +76,14 @@ def sync_detailed(
 
      Atomic commit. Re-derives the analysis from the uploaded file (no server-side state is kept between
     `/analyse` and `/import`), picks the groups named in the `selections` JSON, and persists each one as
-    a TrafficMorph profile â plus a variables set whenever the group has variable positions. Either
+    a TrafficMorph profile — plus a variables set whenever the group has variable positions. Either
     every selection lands or none. Re-upload the same JSONL file you analysed; selections key by
     `(method, urlSkeleton)` so re-analysis matches the same groups.
 
     **Name collisions are NOT errors.** If a chosen `profileName` is already taken for this user, the
-    importer auto-suffixes with `(2)`, `(3)`, â¦ until unique. The created entity in the response
-    carries the final name, so the client can show what actually landed. (Same convention applies to
-    variables-set names.)
+    importer auto-suffixes with `(2)`, `(3)`, … until unique. The created entity in the response carries
+    the final name, so the client can show what actually landed. (Same convention applies to variables-
+    set names.)
 
     Args:
         selections (str):
@@ -122,14 +122,14 @@ async def asyncio_detailed(
 
      Atomic commit. Re-derives the analysis from the uploaded file (no server-side state is kept between
     `/analyse` and `/import`), picks the groups named in the `selections` JSON, and persists each one as
-    a TrafficMorph profile â plus a variables set whenever the group has variable positions. Either
+    a TrafficMorph profile — plus a variables set whenever the group has variable positions. Either
     every selection lands or none. Re-upload the same JSONL file you analysed; selections key by
     `(method, urlSkeleton)` so re-analysis matches the same groups.
 
     **Name collisions are NOT errors.** If a chosen `profileName` is already taken for this user, the
-    importer auto-suffixes with `(2)`, `(3)`, â¦ until unique. The created entity in the response
-    carries the final name, so the client can show what actually landed. (Same convention applies to
-    variables-set names.)
+    importer auto-suffixes with `(2)`, `(3)`, … until unique. The created entity in the response carries
+    the final name, so the client can show what actually landed. (Same convention applies to variables-
+    set names.)
 
     Args:
         selections (str):

@@ -38,7 +38,7 @@ class ApiRunStatusResponse:
             elapsed_seconds (float | Unset): Seconds of the RPS curve played so far (paused time excluded).
             duration_seconds (float | Unset):
             requests_sent (int | Unset): Requests dispatched so far.
-            response_code_counts (ApiRunStatusResponseResponseCodeCounts | Unset): HTTP status code â responses so far.
+            response_code_counts (ApiRunStatusResponseResponseCodeCounts | Unset): HTTP status code → responses so far.
             current_rps (float | Unset): Achieved RPS in the most recent bucket; null before the first bucket.
             recent_buckets (list[RunStatusBucket] | Unset): Most recent 5-second buckets, oldest first (at most 12, i.e. one
                 minute).

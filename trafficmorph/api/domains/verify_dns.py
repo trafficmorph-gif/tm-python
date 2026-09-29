@@ -57,7 +57,7 @@ def sync_detailed(
 
      Looks up the configured TXT record at `_trafficmorph-verify.{domain}` and matches it against the
     challenge value issued when the domain was added. On match, the domain flips to `VERIFIED` and can
-    be used as a profile target. **On miss**, returns 400 with a remediation message â the call is
+    be used as a profile target. **On miss**, returns 400 with a remediation message — the call is
     treated as a failed verification attempt rather than a polling no-op, so CI flows fail fast instead
     of looping on always-`PENDING` 200s.
 
@@ -95,7 +95,7 @@ async def asyncio_detailed(
 
      Looks up the configured TXT record at `_trafficmorph-verify.{domain}` and matches it against the
     challenge value issued when the domain was added. On match, the domain flips to `VERIFIED` and can
-    be used as a profile target. **On miss**, returns 400 with a remediation message â the call is
+    be used as a profile target. **On miss**, returns 400 with a remediation message — the call is
     treated as a failed verification attempt rather than a polling no-op, so CI flows fail fast instead
     of looping on always-`PENDING` 200s.
 

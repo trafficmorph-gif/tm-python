@@ -56,7 +56,7 @@ def sync_detailed(
     r""" Get a profile by id
 
      Returns the full profile including its schedule (if any) and current run status. Returns 400 if the
-    profile doesn't exist or belongs to a different user â the service throws
+    profile doesn't exist or belongs to a different user — the service throws
     `IllegalArgumentException(\"Profile not found\")` for both cases, and the global handler maps that
     to 400.
 
@@ -93,7 +93,7 @@ async def asyncio_detailed(
     r""" Get a profile by id
 
      Returns the full profile including its schedule (if any) and current run status. Returns 400 if the
-    profile doesn't exist or belongs to a different user â the service throws
+    profile doesn't exist or belongs to a different user — the service throws
     `IllegalArgumentException(\"Profile not found\")` for both cases, and the global handler maps that
     to 400.
 

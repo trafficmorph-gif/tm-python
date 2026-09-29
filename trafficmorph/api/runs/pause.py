@@ -56,7 +56,7 @@ def sync_detailed(
     r""" Pause the in-flight run for a profile
 
      Suspends dispatch. The run retains its position on the RPS curve and can be resumed via `/resume`.
-    Idempotent â when no run is currently in flight the response is `status=\"IDLE\"` rather than an
+    Idempotent — when no run is currently in flight the response is `status=\"IDLE\"` rather than an
     error, so a CI workflow can call `/pause` without first checking state. Useful when a step needs to
     inspect intermediate metrics without losing progress.
 
@@ -93,7 +93,7 @@ async def asyncio_detailed(
     r""" Pause the in-flight run for a profile
 
      Suspends dispatch. The run retains its position on the RPS curve and can be resumed via `/resume`.
-    Idempotent â when no run is currently in flight the response is `status=\"IDLE\"` rather than an
+    Idempotent — when no run is currently in flight the response is `status=\"IDLE\"` rather than an
     error, so a CI workflow can call `/pause` without first checking state. Useful when a step needs to
     inspect intermediate metrics without losing progress.
 

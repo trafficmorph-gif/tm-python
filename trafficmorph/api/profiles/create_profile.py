@@ -65,7 +65,7 @@ def sync_detailed(
     """ Create or upsert a profile by name (optionally with schedule)
 
      Saves a traffic profile keyed by `name`. If a profile with the same name already exists for this
-    user, **it is updated in place rather than rejected** â the underlying service is an upsert. Treat
+    user, **it is updated in place rather than rejected** — the underlying service is an upsert. Treat
     this endpoint as idempotent-by-name. Use `PUT /{id}` instead if you need to update a profile and
     rename it at the same time.
 
@@ -111,7 +111,7 @@ async def asyncio_detailed(
     """ Create or upsert a profile by name (optionally with schedule)
 
      Saves a traffic profile keyed by `name`. If a profile with the same name already exists for this
-    user, **it is updated in place rather than rejected** â the underlying service is an upsert. Treat
+    user, **it is updated in place rather than rejected** — the underlying service is an upsert. Treat
     this endpoint as idempotent-by-name. Use `PUT /{id}` instead if you need to update a profile and
     rename it at the same time.
 

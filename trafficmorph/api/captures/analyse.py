@@ -65,7 +65,7 @@ def sync_detailed(
 ) -> Response[Any]:
     """ Analyse a JSONL capture and preview the proposed profiles
 
-     Uploads a JSONL traffic capture and returns a structured preview â per detected endpoint: the
+     Uploads a JSONL traffic capture and returns a structured preview — per detected endpoint: the
     proposed URL skeleton, derived RPS curve, extracted URL + body variables (with cardinality buckets
     and sample values), and a few sample request URLs. **No state is persisted.** Pair with `/import` to
     commit the selections you want.
@@ -102,7 +102,7 @@ async def asyncio_detailed(
 ) -> Response[Any]:
     """ Analyse a JSONL capture and preview the proposed profiles
 
-     Uploads a JSONL traffic capture and returns a structured preview â per detected endpoint: the
+     Uploads a JSONL traffic capture and returns a structured preview — per detected endpoint: the
     proposed URL skeleton, derived RPS curve, extracted URL + body variables (with cardinality buckets
     and sample values), and a few sample request URLs. **No state is persisted.** Pair with `/import` to
     commit the selections you want.

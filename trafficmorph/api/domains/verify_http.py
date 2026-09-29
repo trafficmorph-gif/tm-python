@@ -57,7 +57,7 @@ def sync_detailed(
 
      Fetches `https://{domain}/.well-known/trafficmorph-verify.txt` (falling back to HTTP if HTTPS fails)
     and matches its body against the challenge token. Alternative to DNS verification for users without
-    DNS control. **On miss**, returns 400 with a remediation message â same fail-fast contract as
+    DNS control. **On miss**, returns 400 with a remediation message — same fail-fast contract as
     `/verify/dns`.
 
     Args:
@@ -94,7 +94,7 @@ async def asyncio_detailed(
 
      Fetches `https://{domain}/.well-known/trafficmorph-verify.txt` (falling back to HTTP if HTTPS fails)
     and matches its body against the challenge token. Alternative to DNS verification for users without
-    DNS control. **On miss**, returns 400 with a remediation message â same fail-fast contract as
+    DNS control. **On miss**, returns 400 with a remediation message — same fail-fast contract as
     `/verify/dns`.
 
     Args:

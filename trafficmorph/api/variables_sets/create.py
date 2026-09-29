@@ -65,11 +65,11 @@ def sync_detailed(
     """ Create a variables set from inline CSV content
 
      CSV is uploaded as a string in the JSON body (NOT as a multipart file). Size-capped at the parser's
-    `MAX_BYTES` â for larger sets, downsample client-side before uploading.
+    `MAX_BYTES` — for larger sets, downsample client-side before uploading.
 
     The CSV's first row is the column header. Columns whose names match `$$macro$$` placeholders in the
     profile's URL / body / headers get substituted per-request at run time. An optional special column
-    `weight` (case-insensitive) makes rows pickable with a probability proportional to its value â
+    `weight` (case-insensitive) makes rows pickable with a probability proportional to its value —
     useful for replaying real traffic distributions.
 
     Sampling modes (mirrors `VariablesSet.SamplingMode`):
@@ -115,11 +115,11 @@ async def asyncio_detailed(
     """ Create a variables set from inline CSV content
 
      CSV is uploaded as a string in the JSON body (NOT as a multipart file). Size-capped at the parser's
-    `MAX_BYTES` â for larger sets, downsample client-side before uploading.
+    `MAX_BYTES` — for larger sets, downsample client-side before uploading.
 
     The CSV's first row is the column header. Columns whose names match `$$macro$$` placeholders in the
     profile's URL / body / headers get substituted per-request at run time. An optional special column
-    `weight` (case-insensitive) makes rows pickable with a probability proportional to its value â
+    `weight` (case-insensitive) makes rows pickable with a probability proportional to its value —
     useful for replaying real traffic distributions.
 
     Sampling modes (mirrors `VariablesSet.SamplingMode`):

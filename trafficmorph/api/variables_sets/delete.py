@@ -61,12 +61,12 @@ def sync_detailed(
 ) -> Response[Any]:
     """ Delete a variables set
 
-     Removes the set. **Fails fast (HTTP 400) if any profile still has this set attached** â the
-    response body's error message names the referencing profile(s) so the caller can detach them first.
-    There is NO auto-detach: the deliberate design is to make accidental attachment loss visible. To
-    delete an attached set, either (a) detach via `tm_update_profile` / the UI on each referencing
-    profile and then retry the delete, or (b) delete the referencing profiles themselves if they're no
-    longer needed.
+     Removes the set. **Fails fast (HTTP 400) if any profile still has this set attached** — the response
+    body's error message names the referencing profile(s) so the caller can detach them first. There is
+    NO auto-detach: the deliberate design is to make accidental attachment loss visible. To delete an
+    attached set, either (a) detach via `tm_update_profile` / the UI on each referencing profile and
+    then retry the delete, or (b) delete the referencing profiles themselves if they're no longer
+    needed.
 
     Args:
         id (int):
@@ -100,12 +100,12 @@ async def asyncio_detailed(
 ) -> Response[Any]:
     """ Delete a variables set
 
-     Removes the set. **Fails fast (HTTP 400) if any profile still has this set attached** â the
-    response body's error message names the referencing profile(s) so the caller can detach them first.
-    There is NO auto-detach: the deliberate design is to make accidental attachment loss visible. To
-    delete an attached set, either (a) detach via `tm_update_profile` / the UI on each referencing
-    profile and then retry the delete, or (b) delete the referencing profiles themselves if they're no
-    longer needed.
+     Removes the set. **Fails fast (HTTP 400) if any profile still has this set attached** — the response
+    body's error message names the referencing profile(s) so the caller can detach them first. There is
+    NO auto-detach: the deliberate design is to make accidental attachment loss visible. To delete an
+    attached set, either (a) detach via `tm_update_profile` / the UI on each referencing profile and
+    then retry the delete, or (b) delete the referencing profiles themselves if they're no longer
+    needed.
 
     Args:
         id (int):

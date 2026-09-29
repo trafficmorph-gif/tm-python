@@ -62,7 +62,7 @@ def sync_detailed(
     """ Delete a profile
 
      Removes the profile and its associated schedule. Any in-flight run is cancelled. Run history is
-    retained â only the profile definition is removed.
+    retained — only the profile definition is removed.
 
     Args:
         id (int):
@@ -97,7 +97,7 @@ async def asyncio_detailed(
     """ Delete a profile
 
      Removes the profile and its associated schedule. Any in-flight run is cancelled. Run history is
-    retained â only the profile definition is removed.
+    retained — only the profile definition is removed.
 
     Args:
         id (int):

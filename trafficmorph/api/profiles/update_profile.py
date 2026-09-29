@@ -67,7 +67,7 @@ def sync_detailed(
     """ Update an existing profile
 
      Ownership-checks the profile by path id, then updates that specific row in place. The body's `name`
-    is the new value to store, not a lookup key â even if it matches a different profile's name, only
+    is the new value to store, not a lookup key — even if it matches a different profile's name, only
     the path-id row is mutated. (The save service has both an id-based and a name-based code path; the
     controller pins the path id on the save request so the id-based branch runs.)
 
@@ -121,7 +121,7 @@ async def asyncio_detailed(
     """ Update an existing profile
 
      Ownership-checks the profile by path id, then updates that specific row in place. The body's `name`
-    is the new value to store, not a lookup key â even if it matches a different profile's name, only
+    is the new value to store, not a lookup key — even if it matches a different profile's name, only
     the path-id row is mutated. (The save service has both an id-based and a name-based code path; the
     controller pins the path id on the save request so the id-based branch runs.)
 

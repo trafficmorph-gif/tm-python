@@ -56,7 +56,7 @@ def sync_detailed(
     """ Get a single variables set's metadata
 
      Returns id, name, sampling mode, macro columns, optional weight column, row count, size, and
-    timestamps. Raw CSV content NOT included â that's a separate concern served only by the in-app UI
+    timestamps. Raw CSV content NOT included — that's a separate concern served only by the in-app UI
     endpoint.
 
     Args:
@@ -92,7 +92,7 @@ async def asyncio_detailed(
     """ Get a single variables set's metadata
 
      Returns id, name, sampling mode, macro columns, optional weight column, row count, size, and
-    timestamps. Raw CSV content NOT included â that's a separate concern served only by the in-app UI
+    timestamps. Raw CSV content NOT included — that's a separate concern served only by the in-app UI
     endpoint.
 
     Args:
