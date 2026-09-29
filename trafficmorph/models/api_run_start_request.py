@@ -25,8 +25,8 @@ class ApiRunStartRequest:
     """ Optional per-run settings. The whole body may be omitted.
 
         Attributes:
-            region (str | Unset): Dispatch region code for this run (see `GET /api/v1/regions`). Omitted: dispatched
-                locally, like `/start`; the profile's default `region` is not applied.
+            region (str | Unset): Dispatch region code for this run (see `GET /api/v1/regions`). Omitted or blank: the
+                profile's default `region` (local when unset). Pass `local` to force in-process dispatch.
             tags (list[str] | Unset): Tags stored on the run's history row, e.g. a release or commit id; filter with `GET
                 /api/v1/history?tag=`. Normalized to lowercase `[a-z0-9._-]`. At most 20 tags of 60 characters.
      """

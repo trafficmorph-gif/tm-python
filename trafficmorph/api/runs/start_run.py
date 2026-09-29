@@ -70,8 +70,8 @@ def sync_detailed(
     """ Start a run with per-run options
 
      Same as `POST /start`, plus an optional dispatch `region` and history `tags` for this run. Without a
-    body it behaves exactly like `/start`: dispatched locally, no tags. (A separate operation so the
-    existing `start` signature in generated clients stays unchanged.)
+    body it behaves exactly like `/start`: the profile's default region, no tags. (A separate operation
+    so the existing `start` signature in generated clients stays unchanged.)
 
     Args:
         id (int):
@@ -110,8 +110,8 @@ async def asyncio_detailed(
     """ Start a run with per-run options
 
      Same as `POST /start`, plus an optional dispatch `region` and history `tags` for this run. Without a
-    body it behaves exactly like `/start`: dispatched locally, no tags. (A separate operation so the
-    existing `start` signature in generated clients stays unchanged.)
+    body it behaves exactly like `/start`: the profile's default region, no tags. (A separate operation
+    so the existing `start` signature in generated clients stays unchanged.)
 
     Args:
         id (int):

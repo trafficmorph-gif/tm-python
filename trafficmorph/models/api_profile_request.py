@@ -49,8 +49,8 @@ class ApiProfileRequest:
             auto_alert_recipients (list[str] | Unset):
             variables_set_ids (list[int] | Unset): Attached variables-set ids; their CSV columns fill `$$column$$` macros.
                 Null keeps the current attachments; `[]` detaches all.
-            region (str | Unset): Default dispatch region code for web-UI and scheduled runs (see `GET /api/v1/regions`).
-                Null keeps the current value; `""` clears it (local).
+            region (str | Unset): Default dispatch region code for the profile's runs â web UI, scheduled, and API runs
+                that don't pick one (see `GET /api/v1/regions`). Null keeps the current value; `""` clears it (local).
             readiness_url (str | Unset): URL checked before a scheduled run fires; while it isn't ready the run is postponed
                 (up to 15 minutes) or skipped. Null keeps the current value; `""` clears it.
             interpolation_mode (ApiProfileRequestInterpolationMode | Unset): How RPS is interpolated between curve points:
