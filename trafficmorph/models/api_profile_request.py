@@ -9,10 +9,12 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.api_profile_request_interpolation_mode import ApiProfileRequestInterpolationMode
+from ..models.api_profile_request_load_model import ApiProfileRequestLoadModel
 from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
+  from ..models.run_threshold import RunThreshold
   from ..models.schedule_block import ScheduleBlock
   from ..models.traffic_profile_point_request import TrafficProfilePointRequest
 
@@ -55,6 +57,17 @@ class ApiProfileRequest:
                 (up to 15 minutes) or skipped. Null keeps the current value; `""` clears it.
             interpolation_mode (ApiProfileRequestInterpolationMode | Unset): How RPS is interpolated between curve points:
                 `SPLINE` (smooth) or `LINEAR`. Null keeps the current mode (`SPLINE` for new profiles).
+            load_model (ApiProfileRequestLoadModel | Unset): What the curve's y means: `RPS` (requests per second, sent
+                regardless of response times) or `USERS` (concurrent users; each sends a request, waits for it and its follow-up
+                chain, pauses for the think time, and repeats, so throughput follows from the target's speed). Users are capped
+                by the account's max RPS. Null keeps the current model (`RPS` for new profiles).
+            think_time_min_ms (int | Unset): USERS mode: shortest pause between a user's iterations, in ms (0-60000). Null
+                keeps the current value (0 for new profiles).
+            think_time_max_ms (int | Unset): USERS mode: longest pause between a user's iterations, in ms (0-60000); each
+                pause is picked uniformly between the two. Null keeps the current value.
+            thresholds (list[RunThreshold] | Unset): Pass/fail criteria checked when a run ends, e.g.
+                `[{"metric":"p95","op":"<","value":200}]`. Up to 20. A run that breaks any of them gets `thresholdStatus: FAIL`
+                in its history, and `tm runs start --wait` exits 99. Null keeps the current thresholds; `[]` removes them.
             schedule (ScheduleBlock | Unset):
      """
 
@@ -78,6 +91,10 @@ class ApiProfileRequest:
     region: str | Unset = UNSET
     readiness_url: str | Unset = UNSET
     interpolation_mode: ApiProfileRequestInterpolationMode | Unset = UNSET
+    load_model: ApiProfileRequestLoadModel | Unset = UNSET
+    think_time_min_ms: int | Unset = UNSET
+    think_time_max_ms: int | Unset = UNSET
+    thresholds: list[RunThreshold] | Unset = UNSET
     schedule: ScheduleBlock | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -86,6 +103,7 @@ class ApiProfileRequest:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.run_threshold import RunThreshold
         from ..models.schedule_block import ScheduleBlock
         from ..models.traffic_profile_point_request import TrafficProfilePointRequest
         name = self.name
@@ -144,6 +162,24 @@ class ApiProfileRequest:
             interpolation_mode = self.interpolation_mode.value
 
 
+        load_model: str | Unset = UNSET
+        if not isinstance(self.load_model, Unset):
+            load_model = self.load_model.value
+
+
+        think_time_min_ms = self.think_time_min_ms
+
+        think_time_max_ms = self.think_time_max_ms
+
+        thresholds: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.thresholds, Unset):
+            thresholds = []
+            for thresholds_item_data in self.thresholds:
+                thresholds_item = thresholds_item_data.to_dict()
+                thresholds.append(thresholds_item)
+
+
+
         schedule: dict[str, Any] | Unset = UNSET
         if not isinstance(self.schedule, Unset):
             schedule = self.schedule.to_dict()
@@ -189,6 +225,14 @@ class ApiProfileRequest:
             field_dict["readinessUrl"] = readiness_url
         if interpolation_mode is not UNSET:
             field_dict["interpolationMode"] = interpolation_mode
+        if load_model is not UNSET:
+            field_dict["loadModel"] = load_model
+        if think_time_min_ms is not UNSET:
+            field_dict["thinkTimeMinMs"] = think_time_min_ms
+        if think_time_max_ms is not UNSET:
+            field_dict["thinkTimeMaxMs"] = think_time_max_ms
+        if thresholds is not UNSET:
+            field_dict["thresholds"] = thresholds
         if schedule is not UNSET:
             field_dict["schedule"] = schedule
 
@@ -198,6 +242,7 @@ class ApiProfileRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.run_threshold import RunThreshold
         from ..models.schedule_block import ScheduleBlock
         from ..models.traffic_profile_point_request import TrafficProfilePointRequest
         d = dict(src_dict)
@@ -259,6 +304,32 @@ class ApiProfileRequest:
 
 
 
+        _load_model = d.pop("loadModel", UNSET)
+        load_model: ApiProfileRequestLoadModel | Unset
+        if isinstance(_load_model,  Unset):
+            load_model = UNSET
+        else:
+            load_model = ApiProfileRequestLoadModel(_load_model)
+
+
+
+
+        think_time_min_ms = d.pop("thinkTimeMinMs", UNSET)
+
+        think_time_max_ms = d.pop("thinkTimeMaxMs", UNSET)
+
+        _thresholds = d.pop("thresholds", UNSET)
+        thresholds: list[RunThreshold] | Unset = UNSET
+        if _thresholds is not UNSET:
+            thresholds = []
+            for thresholds_item_data in _thresholds:
+                thresholds_item = RunThreshold.from_dict(thresholds_item_data)
+
+
+
+                thresholds.append(thresholds_item)
+
+
         _schedule = d.pop("schedule", UNSET)
         schedule: ScheduleBlock | Unset
         if isinstance(_schedule,  Unset):
@@ -290,6 +361,10 @@ class ApiProfileRequest:
             region=region,
             readiness_url=readiness_url,
             interpolation_mode=interpolation_mode,
+            load_model=load_model,
+            think_time_min_ms=think_time_min_ms,
+            think_time_max_ms=think_time_max_ms,
+            thresholds=thresholds,
             schedule=schedule,
         )
 

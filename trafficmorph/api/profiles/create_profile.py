@@ -72,8 +72,9 @@ def sync_detailed(
     If the request body includes a `schedule` block, a `ScheduledRun` is created or replaced in the same
     logical transaction.
 
-    On an upsert, `variablesSetIds`, `region`, `readinessUrl` and `interpolationMode` keep their stored
-    values when omitted (null); every other field is replaced from the body.
+    On an upsert, `variablesSetIds`, `region`, `readinessUrl`, `interpolationMode`, `loadModel`,
+    `thinkTimeMinMs`, `thinkTimeMaxMs` and `thresholds` keep their stored values when omitted (null);
+    every other field is replaced from the body.
 
     Args:
         body (ApiProfileRequest): Create or update payload for a traffic profile. The `points`
@@ -118,8 +119,9 @@ async def asyncio_detailed(
     If the request body includes a `schedule` block, a `ScheduledRun` is created or replaced in the same
     logical transaction.
 
-    On an upsert, `variablesSetIds`, `region`, `readinessUrl` and `interpolationMode` keep their stored
-    values when omitted (null); every other field is replaced from the body.
+    On an upsert, `variablesSetIds`, `region`, `readinessUrl`, `interpolationMode`, `loadModel`,
+    `thinkTimeMinMs`, `thinkTimeMaxMs` and `thresholds` keep their stored values when omitted (null);
+    every other field is replaced from the body.
 
     Args:
         body (ApiProfileRequest): Create or update payload for a traffic profile. The `points`

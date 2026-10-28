@@ -14,6 +14,7 @@ from typing import cast
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.run_threshold import RunThreshold
   from ..models.scheduled_run_response import ScheduledRunResponse
   from ..models.traffic_profile_point_response import TrafficProfilePointResponse
 
@@ -54,6 +55,10 @@ class ApiProfileResponse:
             region (str | Unset):
             readiness_url (str | Unset):
             interpolation_mode (str | Unset):
+            load_model (str | Unset):
+            think_time_min_ms (int | Unset):
+            think_time_max_ms (int | Unset):
+            thresholds (list[RunThreshold] | Unset):
             created_at (datetime.datetime | Unset):
             schedule (ScheduledRunResponse | Unset):
             status (str | Unset):
@@ -81,6 +86,10 @@ class ApiProfileResponse:
     region: str | Unset = UNSET
     readiness_url: str | Unset = UNSET
     interpolation_mode: str | Unset = UNSET
+    load_model: str | Unset = UNSET
+    think_time_min_ms: int | Unset = UNSET
+    think_time_max_ms: int | Unset = UNSET
+    thresholds: list[RunThreshold] | Unset = UNSET
     created_at: datetime.datetime | Unset = UNSET
     schedule: ScheduledRunResponse | Unset = UNSET
     status: str | Unset = UNSET
@@ -91,6 +100,7 @@ class ApiProfileResponse:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.run_threshold import RunThreshold
         from ..models.scheduled_run_response import ScheduledRunResponse
         from ..models.traffic_profile_point_response import TrafficProfilePointResponse
         id = self.id
@@ -152,6 +162,21 @@ class ApiProfileResponse:
 
         interpolation_mode = self.interpolation_mode
 
+        load_model = self.load_model
+
+        think_time_min_ms = self.think_time_min_ms
+
+        think_time_max_ms = self.think_time_max_ms
+
+        thresholds: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.thresholds, Unset):
+            thresholds = []
+            for thresholds_item_data in self.thresholds:
+                thresholds_item = thresholds_item_data.to_dict()
+                thresholds.append(thresholds_item)
+
+
+
         created_at: str | Unset = UNSET
         if not isinstance(self.created_at, Unset):
             created_at = self.created_at.isoformat()
@@ -211,6 +236,14 @@ class ApiProfileResponse:
             field_dict["readinessUrl"] = readiness_url
         if interpolation_mode is not UNSET:
             field_dict["interpolationMode"] = interpolation_mode
+        if load_model is not UNSET:
+            field_dict["loadModel"] = load_model
+        if think_time_min_ms is not UNSET:
+            field_dict["thinkTimeMinMs"] = think_time_min_ms
+        if think_time_max_ms is not UNSET:
+            field_dict["thinkTimeMaxMs"] = think_time_max_ms
+        if thresholds is not UNSET:
+            field_dict["thresholds"] = thresholds
         if created_at is not UNSET:
             field_dict["createdAt"] = created_at
         if schedule is not UNSET:
@@ -224,6 +257,7 @@ class ApiProfileResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.run_threshold import RunThreshold
         from ..models.scheduled_run_response import ScheduledRunResponse
         from ..models.traffic_profile_point_response import TrafficProfilePointResponse
         d = dict(src_dict)
@@ -283,6 +317,24 @@ class ApiProfileResponse:
 
         interpolation_mode = d.pop("interpolationMode", UNSET)
 
+        load_model = d.pop("loadModel", UNSET)
+
+        think_time_min_ms = d.pop("thinkTimeMinMs", UNSET)
+
+        think_time_max_ms = d.pop("thinkTimeMaxMs", UNSET)
+
+        _thresholds = d.pop("thresholds", UNSET)
+        thresholds: list[RunThreshold] | Unset = UNSET
+        if _thresholds is not UNSET:
+            thresholds = []
+            for thresholds_item_data in _thresholds:
+                thresholds_item = RunThreshold.from_dict(thresholds_item_data)
+
+
+
+                thresholds.append(thresholds_item)
+
+
         _created_at = d.pop("createdAt", UNSET)
         created_at: datetime.datetime | Unset
         if isinstance(_created_at,  Unset):
@@ -328,6 +380,10 @@ class ApiProfileResponse:
             region=region,
             readiness_url=readiness_url,
             interpolation_mode=interpolation_mode,
+            load_model=load_model,
+            think_time_min_ms=think_time_min_ms,
+            think_time_max_ms=think_time_max_ms,
+            thresholds=thresholds,
             created_at=created_at,
             schedule=schedule,
             status=status,

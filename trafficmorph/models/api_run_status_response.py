@@ -44,11 +44,17 @@ class ApiRunStatusResponse:
                 minute).
             script_ok (int | Unset): Response-script invocations that ran cleanly.
             script_errors (int | Unset): Response-script invocations that threw.
+            refresh_ok (int | Unset): Init-script refreshes (`$refreshIn` timer or `$refreshOn` status) that swapped in new
+                values.
+            refresh_failed (int | Unset): Init-script refreshes that failed; the run kept its previous values.
             generator_saturated (bool | Unset): The load generator can't fire ticks at the configured rate (CPU-bound).
             downstream_saturated (bool | Unset): Target p99 latency is approaching the request timeout (the target is the
                 bottleneck).
             flaky_dispatch (bool | Unset): A sustained share of dispatch batches are failing (agent or network).
             tags (list[str] | Unset):
+            active_users (int | Unset): USERS-mode profiles: users currently looping. Null for RPS runs.
+            target_users (int | Unset): USERS-mode profiles: users the curve asks for right now, after the plan's cap. Null
+                for RPS runs.
      """
 
     profile_id: int | Unset = UNSET
@@ -63,10 +69,14 @@ class ApiRunStatusResponse:
     recent_buckets: list[RunStatusBucket] | Unset = UNSET
     script_ok: int | Unset = UNSET
     script_errors: int | Unset = UNSET
+    refresh_ok: int | Unset = UNSET
+    refresh_failed: int | Unset = UNSET
     generator_saturated: bool | Unset = UNSET
     downstream_saturated: bool | Unset = UNSET
     flaky_dispatch: bool | Unset = UNSET
     tags: list[str] | Unset = UNSET
+    active_users: int | Unset = UNSET
+    target_users: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -112,6 +122,10 @@ class ApiRunStatusResponse:
 
         script_errors = self.script_errors
 
+        refresh_ok = self.refresh_ok
+
+        refresh_failed = self.refresh_failed
+
         generator_saturated = self.generator_saturated
 
         downstream_saturated = self.downstream_saturated
@@ -123,6 +137,10 @@ class ApiRunStatusResponse:
             tags = self.tags
 
 
+
+        active_users = self.active_users
+
+        target_users = self.target_users
 
 
         field_dict: dict[str, Any] = {}
@@ -153,6 +171,10 @@ class ApiRunStatusResponse:
             field_dict["scriptOk"] = script_ok
         if script_errors is not UNSET:
             field_dict["scriptErrors"] = script_errors
+        if refresh_ok is not UNSET:
+            field_dict["refreshOk"] = refresh_ok
+        if refresh_failed is not UNSET:
+            field_dict["refreshFailed"] = refresh_failed
         if generator_saturated is not UNSET:
             field_dict["generatorSaturated"] = generator_saturated
         if downstream_saturated is not UNSET:
@@ -161,6 +183,10 @@ class ApiRunStatusResponse:
             field_dict["flakyDispatch"] = flaky_dispatch
         if tags is not UNSET:
             field_dict["tags"] = tags
+        if active_users is not UNSET:
+            field_dict["activeUsers"] = active_users
+        if target_users is not UNSET:
+            field_dict["targetUsers"] = target_users
 
         return field_dict
 
@@ -221,6 +247,10 @@ class ApiRunStatusResponse:
 
         script_errors = d.pop("scriptErrors", UNSET)
 
+        refresh_ok = d.pop("refreshOk", UNSET)
+
+        refresh_failed = d.pop("refreshFailed", UNSET)
+
         generator_saturated = d.pop("generatorSaturated", UNSET)
 
         downstream_saturated = d.pop("downstreamSaturated", UNSET)
@@ -229,6 +259,10 @@ class ApiRunStatusResponse:
 
         tags = cast(list[str], d.pop("tags", UNSET))
 
+
+        active_users = d.pop("activeUsers", UNSET)
+
+        target_users = d.pop("targetUsers", UNSET)
 
         api_run_status_response = cls(
             profile_id=profile_id,
@@ -243,10 +277,14 @@ class ApiRunStatusResponse:
             recent_buckets=recent_buckets,
             script_ok=script_ok,
             script_errors=script_errors,
+            refresh_ok=refresh_ok,
+            refresh_failed=refresh_failed,
             generator_saturated=generator_saturated,
             downstream_saturated=downstream_saturated,
             flaky_dispatch=flaky_dispatch,
             tags=tags,
+            active_users=active_users,
+            target_users=target_users,
         )
 
 

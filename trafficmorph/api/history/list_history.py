@@ -107,7 +107,9 @@ def sync_detailed(
 
      Paginated run history. Filters narrow by profile, trigger source (`api` / `manual` / `scheduled`),
     region, regression verdict (`PASS` / `WARN` / `FAIL` / `NO_BASELINE`), tag, and date range. All
-    filters are AND-combined. Use `autoVerdict=FAIL` to fetch the runs a CI gate should care about.
+    filters are AND-combined. Use `autoVerdict=FAIL` to fetch the runs a CI gate should care about. Each
+    summary also carries `thresholdStatus` (`PASS` / `FAIL`, null when the profile has no thresholds)
+    and `thresholdResults`.
 
     Args:
         page (int | Unset):  Default: 0.
@@ -167,7 +169,9 @@ async def asyncio_detailed(
 
      Paginated run history. Filters narrow by profile, trigger source (`api` / `manual` / `scheduled`),
     region, regression verdict (`PASS` / `WARN` / `FAIL` / `NO_BASELINE`), tag, and date range. All
-    filters are AND-combined. Use `autoVerdict=FAIL` to fetch the runs a CI gate should care about.
+    filters are AND-combined. Use `autoVerdict=FAIL` to fetch the runs a CI gate should care about. Each
+    summary also carries `thresholdStatus` (`PASS` / `FAIL`, null when the profile has no thresholds)
+    and `thresholdResults`.
 
     Args:
         page (int | Unset):  Default: 0.

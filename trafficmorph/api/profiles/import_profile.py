@@ -73,6 +73,9 @@ def sync_detailed(
     and `region` because the document can't carry them. A new name creates a profile with those unset.
     To copy a profile instead of overwriting it, change `name` in the document first.
 
+    `thresholds` in the document replace the profile's thresholds (`[]` removes them); a document
+    without the key keeps them.
+
     A `schedule` in the document replaces the profile's schedule; without one the existing schedule is
     kept. A schedule that can't be saved (loop-enabled profile, invalid timezone or mode, slot limit
     reached) does not fail the import: the profile is still saved and the reason is listed in
@@ -118,6 +121,9 @@ async def asyncio_detailed(
     exists, **it is overwritten in place**, keeping its `initScript`, `cleanupScript`, `variablesSetIds`
     and `region` because the document can't carry them. A new name creates a profile with those unset.
     To copy a profile instead of overwriting it, change `name` in the document first.
+
+    `thresholds` in the document replace the profile's thresholds (`[]` removes them); a document
+    without the key keeps them.
 
     A `schedule` in the document replaces the profile's schedule; without one the existing schedule is
     kept. A schedule that can't be saved (loop-enabled profile, invalid timezone or mode, slot limit

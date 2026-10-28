@@ -68,9 +68,10 @@ def sync_detailed(
     button downloads. Feed it to `POST /profiles/import` to restore it or copy it to another account.
 
     Fields: `_format`, `name`, `duration`, `loop`, `endpointUrl`, `httpMethod`, `requestPayload`,
-    `requestHeaders`, `points`, `interpolationMode`, `responseScript`, `callbackUrl`, `readinessUrl`,
-    `autoAlertEnabled`, `autoAlertMinSeverity`, `autoAlertCooldownMinutes`, `autoAlertRecipients`, and
-    `schedule` (`mode`, `timezone`, `notifyEmails`, `slots`) only when the profile has one.
+    `requestHeaders`, `points`, `interpolationMode`, `loadModel`, `thinkTimeMinMs`, `thinkTimeMaxMs`,
+    `thresholds`, `responseScript`, `callbackUrl`, `readinessUrl`, `autoAlertEnabled`,
+    `autoAlertMinSeverity`, `autoAlertCooldownMinutes`, `autoAlertRecipients`, and `schedule` (`mode`,
+    `timezone`, `notifyEmails`, `slots`) only when the profile has one.
 
     Not included: the profile id, `initScript`, `cleanupScript`, `variablesSetIds`, `region` and the
     callback secret. Use `GET /profiles/{id}` for the full profile.
@@ -110,9 +111,10 @@ def sync(
     button downloads. Feed it to `POST /profiles/import` to restore it or copy it to another account.
 
     Fields: `_format`, `name`, `duration`, `loop`, `endpointUrl`, `httpMethod`, `requestPayload`,
-    `requestHeaders`, `points`, `interpolationMode`, `responseScript`, `callbackUrl`, `readinessUrl`,
-    `autoAlertEnabled`, `autoAlertMinSeverity`, `autoAlertCooldownMinutes`, `autoAlertRecipients`, and
-    `schedule` (`mode`, `timezone`, `notifyEmails`, `slots`) only when the profile has one.
+    `requestHeaders`, `points`, `interpolationMode`, `loadModel`, `thinkTimeMinMs`, `thinkTimeMaxMs`,
+    `thresholds`, `responseScript`, `callbackUrl`, `readinessUrl`, `autoAlertEnabled`,
+    `autoAlertMinSeverity`, `autoAlertCooldownMinutes`, `autoAlertRecipients`, and `schedule` (`mode`,
+    `timezone`, `notifyEmails`, `slots`) only when the profile has one.
 
     Not included: the profile id, `initScript`, `cleanupScript`, `variablesSetIds`, `region` and the
     callback secret. Use `GET /profiles/{id}` for the full profile.
@@ -147,9 +149,10 @@ async def asyncio_detailed(
     button downloads. Feed it to `POST /profiles/import` to restore it or copy it to another account.
 
     Fields: `_format`, `name`, `duration`, `loop`, `endpointUrl`, `httpMethod`, `requestPayload`,
-    `requestHeaders`, `points`, `interpolationMode`, `responseScript`, `callbackUrl`, `readinessUrl`,
-    `autoAlertEnabled`, `autoAlertMinSeverity`, `autoAlertCooldownMinutes`, `autoAlertRecipients`, and
-    `schedule` (`mode`, `timezone`, `notifyEmails`, `slots`) only when the profile has one.
+    `requestHeaders`, `points`, `interpolationMode`, `loadModel`, `thinkTimeMinMs`, `thinkTimeMaxMs`,
+    `thresholds`, `responseScript`, `callbackUrl`, `readinessUrl`, `autoAlertEnabled`,
+    `autoAlertMinSeverity`, `autoAlertCooldownMinutes`, `autoAlertRecipients`, and `schedule` (`mode`,
+    `timezone`, `notifyEmails`, `slots`) only when the profile has one.
 
     Not included: the profile id, `initScript`, `cleanupScript`, `variablesSetIds`, `region` and the
     callback secret. Use `GET /profiles/{id}` for the full profile.
@@ -189,9 +192,10 @@ async def asyncio(
     button downloads. Feed it to `POST /profiles/import` to restore it or copy it to another account.
 
     Fields: `_format`, `name`, `duration`, `loop`, `endpointUrl`, `httpMethod`, `requestPayload`,
-    `requestHeaders`, `points`, `interpolationMode`, `responseScript`, `callbackUrl`, `readinessUrl`,
-    `autoAlertEnabled`, `autoAlertMinSeverity`, `autoAlertCooldownMinutes`, `autoAlertRecipients`, and
-    `schedule` (`mode`, `timezone`, `notifyEmails`, `slots`) only when the profile has one.
+    `requestHeaders`, `points`, `interpolationMode`, `loadModel`, `thinkTimeMinMs`, `thinkTimeMaxMs`,
+    `thresholds`, `responseScript`, `callbackUrl`, `readinessUrl`, `autoAlertEnabled`,
+    `autoAlertMinSeverity`, `autoAlertCooldownMinutes`, `autoAlertRecipients`, and `schedule` (`mode`,
+    `timezone`, `notifyEmails`, `slots`) only when the profile has one.
 
     Not included: the profile id, `initScript`, `cleanupScript`, `variablesSetIds`, `region` and the
     callback secret. Use `GET /profiles/{id}` for the full profile.
