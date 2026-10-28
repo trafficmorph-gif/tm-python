@@ -240,6 +240,7 @@ Endpoint coverage matches the server's `/api/v1` endpoints 1:1:
 | `trafficmorph.api.captures` | `analyse`, `import_capture`, `analyse_remote_capture`, `import_remote_capture` |
 | `trafficmorph.api.capture_sources` | `list_capture_sources`, `list_capture_source_files` |
 | `trafficmorph.api.variables_sets` | `list_variables_sets`, `create`, `get`, `rename`, `change_mode`, `delete` |
+| `trafficmorph.api.metrics_export` | `get_metrics_export`, `save_metrics_export`, `test_metrics_export`, `delete_metrics_export` |
 
 ## Versioning
 

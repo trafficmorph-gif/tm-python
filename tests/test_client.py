@@ -431,3 +431,17 @@ def test_endpoint_imports_use_canonical_paths() -> None:
     for endpoint in (list_profiles, start, get_history_item):
         assert callable(endpoint.sync_detailed)
         assert callable(endpoint.asyncio_detailed)
+
+
+def test_metrics_export_request_keeps_or_clears_headers() -> None:
+    """``headers`` omitted keeps the saved headers server-side; an empty
+    map removes them. A generator upgrade that collapsed the two would
+    silently wipe (or fail to clear) a backend's credentials."""
+    from trafficmorph.models import (
+        MetricsExportConfigRequest,
+        MetricsExportConfigRequestHeaders,
+    )
+
+    assert MetricsExportConfigRequest(enabled=False).to_dict() == {"enabled": False}
+    cleared = MetricsExportConfigRequest(headers=MetricsExportConfigRequestHeaders())
+    assert cleared.to_dict() == {"headers": {}}

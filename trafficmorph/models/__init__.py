@@ -44,6 +44,14 @@ from .import_capture_body import ImportCaptureBody
 from .import_profile_body import ImportProfileBody
 from .import_traffic_profile_response import ImportTrafficProfileResponse
 from .latency_comparison import LatencyComparison
+from .metrics_export_config import MetricsExportConfig
+from .metrics_export_config_request import MetricsExportConfigRequest
+from .metrics_export_config_request_headers import MetricsExportConfigRequestHeaders
+from .metrics_export_config_request_temporality import MetricsExportConfigRequestTemporality
+from .metrics_export_config_temporality import MetricsExportConfigTemporality
+from .metrics_export_status import MetricsExportStatus
+from .metrics_export_status_state import MetricsExportStatusState
+from .metrics_export_test_result import MetricsExportTestResult
 from .rename_variables_set_request import RenameVariablesSetRequest
 from .run_comparison_response import RunComparisonResponse
 from .run_comparison_response_latency import RunComparisonResponseLatency
@@ -115,6 +123,14 @@ __all__ = (
     "ImportProfileBody",
     "ImportTrafficProfileResponse",
     "LatencyComparison",
+    "MetricsExportConfig",
+    "MetricsExportConfigRequest",
+    "MetricsExportConfigRequestHeaders",
+    "MetricsExportConfigRequestTemporality",
+    "MetricsExportConfigTemporality",
+    "MetricsExportStatus",
+    "MetricsExportStatusState",
+    "MetricsExportTestResult",
     "RenameVariablesSetRequest",
     "RunComparisonResponse",
     "RunComparisonResponseLatency",

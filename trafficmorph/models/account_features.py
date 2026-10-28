@@ -30,11 +30,14 @@ class AccountFeatures:
                 profile with either script returns 400. Response scripts are available on every plan.
             domain_verification_required (bool | Unset): Runs may only target domains verified via `/api/v1/domains`. False
                 only for administrator accounts.
+            metrics_export (bool | Unset): Live run metrics can be pushed to an OTLP endpoint (`/api/v1/account/metrics-
+                export`). When false, saving export settings returns 400.
      """
 
     remote_regions: bool | Unset = UNSET
     lifecycle_scripts: bool | Unset = UNSET
     domain_verification_required: bool | Unset = UNSET
+    metrics_export: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -48,6 +51,8 @@ class AccountFeatures:
 
         domain_verification_required = self.domain_verification_required
 
+        metrics_export = self.metrics_export
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -59,6 +64,8 @@ class AccountFeatures:
             field_dict["lifecycleScripts"] = lifecycle_scripts
         if domain_verification_required is not UNSET:
             field_dict["domainVerificationRequired"] = domain_verification_required
+        if metrics_export is not UNSET:
+            field_dict["metricsExport"] = metrics_export
 
         return field_dict
 
@@ -73,10 +80,13 @@ class AccountFeatures:
 
         domain_verification_required = d.pop("domainVerificationRequired", UNSET)
 
+        metrics_export = d.pop("metricsExport", UNSET)
+
         account_features = cls(
             remote_regions=remote_regions,
             lifecycle_scripts=lifecycle_scripts,
             domain_verification_required=domain_verification_required,
+            metrics_export=metrics_export,
         )
 
 
