@@ -2,6 +2,7 @@ from enum import Enum
 
 class RunThresholdMetric(str, Enum):
     AVGRPS = "avgRps"
+    CHECKS = "checks"
     ERRORRATE = "errorRate"
     P50 = "p50"
     P75 = "p75"

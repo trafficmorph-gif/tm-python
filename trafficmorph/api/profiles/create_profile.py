@@ -73,8 +73,8 @@ def sync_detailed(
     logical transaction.
 
     On an upsert, `variablesSetIds`, `region`, `readinessUrl`, `interpolationMode`, `loadModel`,
-    `thinkTimeMinMs`, `thinkTimeMaxMs` and `thresholds` keep their stored values when omitted (null);
-    every other field is replaced from the body.
+    `thinkTimeMinMs`, `thinkTimeMaxMs`, `thresholds` and `checks` keep their stored values when omitted
+    (null); every other field is replaced from the body.
 
     Args:
         body (ApiProfileRequest): Create or update payload for a traffic profile. The `points`
@@ -120,8 +120,8 @@ async def asyncio_detailed(
     logical transaction.
 
     On an upsert, `variablesSetIds`, `region`, `readinessUrl`, `interpolationMode`, `loadModel`,
-    `thinkTimeMinMs`, `thinkTimeMaxMs` and `thresholds` keep their stored values when omitted (null);
-    every other field is replaced from the body.
+    `thinkTimeMinMs`, `thinkTimeMaxMs`, `thresholds` and `checks` keep their stored values when omitted
+    (null); every other field is replaced from the body.
 
     Args:
         body (ApiProfileRequest): Create or update payload for a traffic profile. The `points`

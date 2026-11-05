@@ -24,22 +24,36 @@ T = TypeVar("T", bound="RunThreshold")
 @_attrs_define
 class RunThreshold:
     """ Pass/fail criterion checked against a run's final metrics. A run whose thresholds don't all hold is marked
-    `thresholdStatus: FAIL`, and `tm runs start --wait` exits 99.
+    `thresholdStatus: FAIL`, and `tm runs start --wait` exits 99. With `abortOnFail`, it is also checked about once a
+    second while the run is live, and a breach stops the run early.
 
         Attributes:
             metric (RunThresholdMetric | Unset): Metric to check. `p50`, `p75`, `p95`, `p99`: latency in ms, as the run page
                 shows it — a sample-weighted mean of 5-second bucket percentiles, so it can read far below the run-wide
-                percentile on a spiky run, and requests that got no response add no sample. `errorRate`: percent (0-100) of
-                requests that got a non-2xx status or no response. `avgRps`, `peakRps`: requests per second sent, counted when
-                dispatched whether or not a response came back — they drop when a plan, profile or account limit throttles the
-                run, not when the target fails, so pair them with `errorRate`. Example: p95.
+                percentile on a spiky run, and requests that got no response add no sample (for a `step`, they are percentiles
+                over the whole run). `errorRate`: percent (0-100) of requests that got a non-2xx status or no response.
+                `avgRps`, `peakRps`: requests per second sent, counted when dispatched whether or not a response came back —
+                they drop when a plan, profile or account limit throttles the run, not when the target fails, so pair them with
+                `errorRate`. `checks`: percent (0-100) of check evaluations that passed. Example: p95.
             op (RunThresholdOp | Unset): Comparison the metric must satisfy. Example: <.
             value (float | Unset): Limit, in the metric's unit (ms, percent or requests/s). Example: 200.
+            step (str | Unset): Follow-up step to measure instead of the profile's own request. Not allowed with
+                `avgRps`/`peakRps`. For `checks`, omit it to count every check, or give a step (`primary` for the profile's
+                request) to count only that step's. Example: checkout.
+            check (str | Unset): `checks` only: the name of one check to measure. Example: status-ok.
+            abort_on_fail (bool | Unset): Also check while the run is live and stop it as soon as this threshold fails. Not
+                allowed with `avgRps`/`peakRps`. The run is recorded with `endReason: ABORTED` and fails its thresholds.
+            delay_abort_seconds (int | Unset): With `abortOnFail`: seconds into the run before it may abort, so warm-up
+                noise doesn't stop it (0-3600, default 10). It also waits for at least 50 samples of the metric. Example: 30.
      """
 
     metric: RunThresholdMetric | Unset = UNSET
     op: RunThresholdOp | Unset = UNSET
     value: float | Unset = UNSET
+    step: str | Unset = UNSET
+    check: str | Unset = UNSET
+    abort_on_fail: bool | Unset = UNSET
+    delay_abort_seconds: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -59,6 +73,14 @@ class RunThreshold:
 
         value = self.value
 
+        step = self.step
+
+        check = self.check
+
+        abort_on_fail = self.abort_on_fail
+
+        delay_abort_seconds = self.delay_abort_seconds
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -70,6 +92,14 @@ class RunThreshold:
             field_dict["op"] = op
         if value is not UNSET:
             field_dict["value"] = value
+        if step is not UNSET:
+            field_dict["step"] = step
+        if check is not UNSET:
+            field_dict["check"] = check
+        if abort_on_fail is not UNSET:
+            field_dict["abortOnFail"] = abort_on_fail
+        if delay_abort_seconds is not UNSET:
+            field_dict["delayAbortSeconds"] = delay_abort_seconds
 
         return field_dict
 
@@ -100,10 +130,22 @@ class RunThreshold:
 
         value = d.pop("value", UNSET)
 
+        step = d.pop("step", UNSET)
+
+        check = d.pop("check", UNSET)
+
+        abort_on_fail = d.pop("abortOnFail", UNSET)
+
+        delay_abort_seconds = d.pop("delayAbortSeconds", UNSET)
+
         run_threshold = cls(
             metric=metric,
             op=op,
             value=value,
+            step=step,
+            check=check,
+            abort_on_fail=abort_on_fail,
+            delay_abort_seconds=delay_abort_seconds,
         )
 
 

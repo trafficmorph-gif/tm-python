@@ -8,12 +8,14 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.api_run_status_response_end_reason import ApiRunStatusResponseEndReason
 from ..models.api_run_status_response_status import ApiRunStatusResponseStatus
 from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
   from ..models.api_run_status_response_response_code_counts import ApiRunStatusResponseResponseCodeCounts
+  from ..models.check_result import CheckResult
   from ..models.run_status_bucket import RunStatusBucket
 
 
@@ -55,6 +57,11 @@ class ApiRunStatusResponse:
             active_users (int | Unset): USERS-mode profiles: users currently looping. Null for RPS runs.
             target_users (int | Unset): USERS-mode profiles: users the curve asks for right now, after the plan's cap. Null
                 for RPS runs.
+            checks (list[CheckResult] | Unset): Pass/fail counts so far for each of the profile's checks; empty when it has
+                none.
+            end_reason (ApiRunStatusResponseEndReason | Unset): Once the run has ended: `COMPLETED`, or `ABORTED` when an
+                `abortOnFail` threshold stopped it. Null while it runs.
+            abort_reason (str | Unset): Why an aborted run stopped, e.g. `p95 was 812.4 ms (limit < 500 ms)`.
      """
 
     profile_id: int | Unset = UNSET
@@ -77,6 +84,9 @@ class ApiRunStatusResponse:
     tags: list[str] | Unset = UNSET
     active_users: int | Unset = UNSET
     target_users: int | Unset = UNSET
+    checks: list[CheckResult] | Unset = UNSET
+    end_reason: ApiRunStatusResponseEndReason | Unset = UNSET
+    abort_reason: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -85,6 +95,7 @@ class ApiRunStatusResponse:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.api_run_status_response_response_code_counts import ApiRunStatusResponseResponseCodeCounts
+        from ..models.check_result import CheckResult
         from ..models.run_status_bucket import RunStatusBucket
         profile_id = self.profile_id
 
@@ -142,6 +153,22 @@ class ApiRunStatusResponse:
 
         target_users = self.target_users
 
+        checks: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.checks, Unset):
+            checks = []
+            for checks_item_data in self.checks:
+                checks_item = checks_item_data.to_dict()
+                checks.append(checks_item)
+
+
+
+        end_reason: str | Unset = UNSET
+        if not isinstance(self.end_reason, Unset):
+            end_reason = self.end_reason.value
+
+
+        abort_reason = self.abort_reason
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -187,6 +214,12 @@ class ApiRunStatusResponse:
             field_dict["activeUsers"] = active_users
         if target_users is not UNSET:
             field_dict["targetUsers"] = target_users
+        if checks is not UNSET:
+            field_dict["checks"] = checks
+        if end_reason is not UNSET:
+            field_dict["endReason"] = end_reason
+        if abort_reason is not UNSET:
+            field_dict["abortReason"] = abort_reason
 
         return field_dict
 
@@ -195,6 +228,7 @@ class ApiRunStatusResponse:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.api_run_status_response_response_code_counts import ApiRunStatusResponseResponseCodeCounts
+        from ..models.check_result import CheckResult
         from ..models.run_status_bucket import RunStatusBucket
         d = dict(src_dict)
         profile_id = d.pop("profileId", UNSET)
@@ -264,6 +298,30 @@ class ApiRunStatusResponse:
 
         target_users = d.pop("targetUsers", UNSET)
 
+        _checks = d.pop("checks", UNSET)
+        checks: list[CheckResult] | Unset = UNSET
+        if _checks is not UNSET:
+            checks = []
+            for checks_item_data in _checks:
+                checks_item = CheckResult.from_dict(checks_item_data)
+
+
+
+                checks.append(checks_item)
+
+
+        _end_reason = d.pop("endReason", UNSET)
+        end_reason: ApiRunStatusResponseEndReason | Unset
+        if isinstance(_end_reason,  Unset):
+            end_reason = UNSET
+        else:
+            end_reason = ApiRunStatusResponseEndReason(_end_reason)
+
+
+
+
+        abort_reason = d.pop("abortReason", UNSET)
+
         api_run_status_response = cls(
             profile_id=profile_id,
             run_id=run_id,
@@ -285,6 +343,9 @@ class ApiRunStatusResponse:
             tags=tags,
             active_users=active_users,
             target_users=target_users,
+            checks=checks,
+            end_reason=end_reason,
+            abort_reason=abort_reason,
         )
 
 

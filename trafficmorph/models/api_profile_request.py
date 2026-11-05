@@ -14,6 +14,7 @@ from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
+  from ..models.check_rule import CheckRule
   from ..models.run_threshold import RunThreshold
   from ..models.schedule_block import ScheduleBlock
   from ..models.traffic_profile_point_request import TrafficProfilePointRequest
@@ -68,6 +69,9 @@ class ApiProfileRequest:
             thresholds (list[RunThreshold] | Unset): Pass/fail criteria checked when a run ends, e.g.
                 `[{"metric":"p95","op":"<","value":200}]`. Up to 20. A run that breaks any of them gets `thresholdStatus: FAIL`
                 in its history, and `tm runs start --wait` exits 99. Null keeps the current thresholds; `[]` removes them.
+            checks (list[CheckRule] | Unset): Response checks: assertions counted pass/fail on every response of a step (see
+                `CheckRule`). Up to 20. Runs report pass rates live and in history, and a `checks` threshold gates on them. Null
+                keeps the current checks; `[]` removes them.
             schedule (ScheduleBlock | Unset):
      """
 
@@ -95,6 +99,7 @@ class ApiProfileRequest:
     think_time_min_ms: int | Unset = UNSET
     think_time_max_ms: int | Unset = UNSET
     thresholds: list[RunThreshold] | Unset = UNSET
+    checks: list[CheckRule] | Unset = UNSET
     schedule: ScheduleBlock | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -103,6 +108,7 @@ class ApiProfileRequest:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.check_rule import CheckRule
         from ..models.run_threshold import RunThreshold
         from ..models.schedule_block import ScheduleBlock
         from ..models.traffic_profile_point_request import TrafficProfilePointRequest
@@ -180,6 +186,15 @@ class ApiProfileRequest:
 
 
 
+        checks: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.checks, Unset):
+            checks = []
+            for checks_item_data in self.checks:
+                checks_item = checks_item_data.to_dict()
+                checks.append(checks_item)
+
+
+
         schedule: dict[str, Any] | Unset = UNSET
         if not isinstance(self.schedule, Unset):
             schedule = self.schedule.to_dict()
@@ -233,6 +248,8 @@ class ApiProfileRequest:
             field_dict["thinkTimeMaxMs"] = think_time_max_ms
         if thresholds is not UNSET:
             field_dict["thresholds"] = thresholds
+        if checks is not UNSET:
+            field_dict["checks"] = checks
         if schedule is not UNSET:
             field_dict["schedule"] = schedule
 
@@ -242,6 +259,7 @@ class ApiProfileRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.check_rule import CheckRule
         from ..models.run_threshold import RunThreshold
         from ..models.schedule_block import ScheduleBlock
         from ..models.traffic_profile_point_request import TrafficProfilePointRequest
@@ -330,6 +348,18 @@ class ApiProfileRequest:
                 thresholds.append(thresholds_item)
 
 
+        _checks = d.pop("checks", UNSET)
+        checks: list[CheckRule] | Unset = UNSET
+        if _checks is not UNSET:
+            checks = []
+            for checks_item_data in _checks:
+                checks_item = CheckRule.from_dict(checks_item_data)
+
+
+
+                checks.append(checks_item)
+
+
         _schedule = d.pop("schedule", UNSET)
         schedule: ScheduleBlock | Unset
         if isinstance(_schedule,  Unset):
@@ -365,6 +395,7 @@ class ApiProfileRequest:
             think_time_min_ms=think_time_min_ms,
             think_time_max_ms=think_time_max_ms,
             thresholds=thresholds,
+            checks=checks,
             schedule=schedule,
         )
 

@@ -14,6 +14,7 @@ from typing import cast
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.check_rule import CheckRule
   from ..models.run_threshold import RunThreshold
   from ..models.scheduled_run_response import ScheduledRunResponse
   from ..models.traffic_profile_point_response import TrafficProfilePointResponse
@@ -59,6 +60,7 @@ class ApiProfileResponse:
             think_time_min_ms (int | Unset):
             think_time_max_ms (int | Unset):
             thresholds (list[RunThreshold] | Unset):
+            checks (list[CheckRule] | Unset):
             created_at (datetime.datetime | Unset):
             schedule (ScheduledRunResponse | Unset):
             status (str | Unset):
@@ -90,6 +92,7 @@ class ApiProfileResponse:
     think_time_min_ms: int | Unset = UNSET
     think_time_max_ms: int | Unset = UNSET
     thresholds: list[RunThreshold] | Unset = UNSET
+    checks: list[CheckRule] | Unset = UNSET
     created_at: datetime.datetime | Unset = UNSET
     schedule: ScheduledRunResponse | Unset = UNSET
     status: str | Unset = UNSET
@@ -100,6 +103,7 @@ class ApiProfileResponse:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.check_rule import CheckRule
         from ..models.run_threshold import RunThreshold
         from ..models.scheduled_run_response import ScheduledRunResponse
         from ..models.traffic_profile_point_response import TrafficProfilePointResponse
@@ -177,6 +181,15 @@ class ApiProfileResponse:
 
 
 
+        checks: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.checks, Unset):
+            checks = []
+            for checks_item_data in self.checks:
+                checks_item = checks_item_data.to_dict()
+                checks.append(checks_item)
+
+
+
         created_at: str | Unset = UNSET
         if not isinstance(self.created_at, Unset):
             created_at = self.created_at.isoformat()
@@ -244,6 +257,8 @@ class ApiProfileResponse:
             field_dict["thinkTimeMaxMs"] = think_time_max_ms
         if thresholds is not UNSET:
             field_dict["thresholds"] = thresholds
+        if checks is not UNSET:
+            field_dict["checks"] = checks
         if created_at is not UNSET:
             field_dict["createdAt"] = created_at
         if schedule is not UNSET:
@@ -257,6 +272,7 @@ class ApiProfileResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.check_rule import CheckRule
         from ..models.run_threshold import RunThreshold
         from ..models.scheduled_run_response import ScheduledRunResponse
         from ..models.traffic_profile_point_response import TrafficProfilePointResponse
@@ -335,6 +351,18 @@ class ApiProfileResponse:
                 thresholds.append(thresholds_item)
 
 
+        _checks = d.pop("checks", UNSET)
+        checks: list[CheckRule] | Unset = UNSET
+        if _checks is not UNSET:
+            checks = []
+            for checks_item_data in _checks:
+                checks_item = CheckRule.from_dict(checks_item_data)
+
+
+
+                checks.append(checks_item)
+
+
         _created_at = d.pop("createdAt", UNSET)
         created_at: datetime.datetime | Unset
         if isinstance(_created_at,  Unset):
@@ -384,6 +412,7 @@ class ApiProfileResponse:
             think_time_min_ms=think_time_min_ms,
             think_time_max_ms=think_time_max_ms,
             thresholds=thresholds,
+            checks=checks,
             created_at=created_at,
             schedule=schedule,
             status=status,

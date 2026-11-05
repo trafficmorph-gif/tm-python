@@ -70,11 +70,13 @@ def sync_detailed(
     thresholds in a repository and apply them from CI without resending the whole profile. Body:
     `{\"thresholds\": [{\"metric\": \"p95\", \"op\": \"<\", \"value\": 200}]}`; `[]` removes them. A
     body without `thresholds` (e.g. a mistyped key) is rejected with 400 rather than read as `[]`.
-    Metrics: `p50`, `p75`, `p95`, `p99` (ms), `errorRate` (percent), `avgRps`, `peakRps`. Operators:
-    `<`, `<=`, `>`, `>=`. Up to 20.
+    Metrics: `p50`, `p75`, `p95`, `p99` (ms), `errorRate` (percent), `avgRps`, `peakRps`, `checks`
+    (percent of checks passed). Operators: `<`, `<=`, `>`, `>=`. Up to 20. A threshold can measure a
+    follow-up `step` (not `avgRps`/`peakRps`), one `check`, and with `abortOnFail` stop the run as soon
+    as it fails.
 
-    A run in progress is judged by the thresholds the profile has when it ends. A threshold whose metric
-    has no data (e.g. a latency limit on a run where nothing got a response) fails.
+    A run in progress keeps the thresholds it started with. A threshold whose metric has no data (e.g. a
+    latency limit on a run where nothing got a response) fails.
 
     Args:
         id (int):
@@ -115,11 +117,13 @@ async def asyncio_detailed(
     thresholds in a repository and apply them from CI without resending the whole profile. Body:
     `{\"thresholds\": [{\"metric\": \"p95\", \"op\": \"<\", \"value\": 200}]}`; `[]` removes them. A
     body without `thresholds` (e.g. a mistyped key) is rejected with 400 rather than read as `[]`.
-    Metrics: `p50`, `p75`, `p95`, `p99` (ms), `errorRate` (percent), `avgRps`, `peakRps`. Operators:
-    `<`, `<=`, `>`, `>=`. Up to 20.
+    Metrics: `p50`, `p75`, `p95`, `p99` (ms), `errorRate` (percent), `avgRps`, `peakRps`, `checks`
+    (percent of checks passed). Operators: `<`, `<=`, `>`, `>=`. Up to 20. A threshold can measure a
+    follow-up `step` (not `avgRps`/`peakRps`), one `check`, and with `abortOnFail` stop the run as soon
+    as it fails.
 
-    A run in progress is judged by the thresholds the profile has when it ends. A threshold whose metric
-    has no data (e.g. a latency limit on a run where nothing got a response) fails.
+    A run in progress keeps the thresholds it started with. A threshold whose metric has no data (e.g. a
+    latency limit on a run where nothing got a response) fails.
 
     Args:
         id (int):

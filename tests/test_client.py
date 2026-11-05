@@ -445,3 +445,45 @@ def test_metrics_export_request_keeps_or_clears_headers() -> None:
     assert MetricsExportConfigRequest(enabled=False).to_dict() == {"enabled": False}
     cleared = MetricsExportConfigRequest(headers=MetricsExportConfigRequestHeaders())
     assert cleared.to_dict() == {"headers": {}}
+
+
+def test_checks_threshold_and_rules_round_trip() -> None:
+    """A profile with a ``checks`` threshold must decode: SDKs whose
+    ``RunThresholdMetric`` lacked the value raised ``ValueError`` on it.
+    The new threshold fields and check rules keep their wire names."""
+    from trafficmorph.models import (
+        ApiProfileResponse,
+        CheckRule,
+        CheckRuleType,
+        RunThreshold,
+        RunThresholdMetric,
+        UpdateChecksRequest,
+    )
+
+    wire = {
+        "id": 42,
+        "name": "checkout-flow",
+        "thresholds": [
+            {"metric": "checks", "op": ">=", "value": 99.0, "check": "status-ok",
+             "abortOnFail": True, "delayAbortSeconds": 30},
+            {"metric": "p95", "op": "<", "value": 500.0, "step": "checkout"},
+        ],
+        "checks": [
+            {"name": "status-ok", "step": "primary", "type": "status", "values": ["2xx"]},
+            {"name": "shipped", "step": "checkout", "type": "json",
+             "path": "order.status", "equals": "shipped"},
+        ],
+    }
+    profile = ApiProfileResponse.from_dict(wire)
+    assert profile.thresholds[0].metric is RunThresholdMetric.CHECKS
+    assert profile.thresholds[0].abort_on_fail is True
+    assert profile.thresholds[1].step == "checkout"
+    assert profile.checks[1].type_ is CheckRuleType.JSON
+    assert [t.to_dict() for t in profile.thresholds] == wire["thresholds"]
+    assert [c.to_dict() for c in profile.checks] == wire["checks"]
+
+    assert RunThreshold.from_dict(wire["thresholds"][0]).to_dict() == wire["thresholds"][0]
+    # `[]` removes every check, so it must reach the wire rather than be dropped.
+    assert UpdateChecksRequest(checks=[]).to_dict() == {"checks": []}
+    rule = CheckRule(name="fast", type_=CheckRuleType.LATENCY, max_ms=500)
+    assert rule.to_dict() == {"name": "fast", "type": "latency", "maxMs": 500}
