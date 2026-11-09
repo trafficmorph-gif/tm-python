@@ -15,6 +15,7 @@ from typing import cast
 
 if TYPE_CHECKING:
   from ..models.check_rule import CheckRule
+  from ..models.http_options import HttpOptions
   from ..models.run_threshold import RunThreshold
   from ..models.schedule_block import ScheduleBlock
   from ..models.traffic_profile_point_request import TrafficProfilePointRequest
@@ -72,6 +73,8 @@ class ApiProfileRequest:
             checks (list[CheckRule] | Unset): Response checks: assertions counted pass/fail on every response of a step (see
                 `CheckRule`). Up to 20. Runs report pass rates live and in history, and a `checks` threshold gates on them. Null
                 keeps the current checks; `[]` removes them.
+            http_options (HttpOptions | Unset): HTTP client options for the profile's requests. Omit a field for the
+                default.
             schedule (ScheduleBlock | Unset):
      """
 
@@ -100,6 +103,7 @@ class ApiProfileRequest:
     think_time_max_ms: int | Unset = UNSET
     thresholds: list[RunThreshold] | Unset = UNSET
     checks: list[CheckRule] | Unset = UNSET
+    http_options: HttpOptions | Unset = UNSET
     schedule: ScheduleBlock | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -109,6 +113,7 @@ class ApiProfileRequest:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.check_rule import CheckRule
+        from ..models.http_options import HttpOptions
         from ..models.run_threshold import RunThreshold
         from ..models.schedule_block import ScheduleBlock
         from ..models.traffic_profile_point_request import TrafficProfilePointRequest
@@ -195,6 +200,10 @@ class ApiProfileRequest:
 
 
 
+        http_options: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.http_options, Unset):
+            http_options = self.http_options.to_dict()
+
         schedule: dict[str, Any] | Unset = UNSET
         if not isinstance(self.schedule, Unset):
             schedule = self.schedule.to_dict()
@@ -250,6 +259,8 @@ class ApiProfileRequest:
             field_dict["thresholds"] = thresholds
         if checks is not UNSET:
             field_dict["checks"] = checks
+        if http_options is not UNSET:
+            field_dict["httpOptions"] = http_options
         if schedule is not UNSET:
             field_dict["schedule"] = schedule
 
@@ -260,6 +271,7 @@ class ApiProfileRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.check_rule import CheckRule
+        from ..models.http_options import HttpOptions
         from ..models.run_threshold import RunThreshold
         from ..models.schedule_block import ScheduleBlock
         from ..models.traffic_profile_point_request import TrafficProfilePointRequest
@@ -360,6 +372,16 @@ class ApiProfileRequest:
                 checks.append(checks_item)
 
 
+        _http_options = d.pop("httpOptions", UNSET)
+        http_options: HttpOptions | Unset
+        if isinstance(_http_options,  Unset):
+            http_options = UNSET
+        else:
+            http_options = HttpOptions.from_dict(_http_options)
+
+
+
+
         _schedule = d.pop("schedule", UNSET)
         schedule: ScheduleBlock | Unset
         if isinstance(_schedule,  Unset):
@@ -396,6 +418,7 @@ class ApiProfileRequest:
             think_time_max_ms=think_time_max_ms,
             thresholds=thresholds,
             checks=checks,
+            http_options=http_options,
             schedule=schedule,
         )
 

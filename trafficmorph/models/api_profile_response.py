@@ -15,6 +15,7 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.check_rule import CheckRule
+  from ..models.http_options import HttpOptions
   from ..models.run_threshold import RunThreshold
   from ..models.scheduled_run_response import ScheduledRunResponse
   from ..models.traffic_profile_point_response import TrafficProfilePointResponse
@@ -61,6 +62,8 @@ class ApiProfileResponse:
             think_time_max_ms (int | Unset):
             thresholds (list[RunThreshold] | Unset):
             checks (list[CheckRule] | Unset):
+            http_options (HttpOptions | Unset): HTTP client options for the profile's requests. Omit a field for the
+                default.
             created_at (datetime.datetime | Unset):
             schedule (ScheduledRunResponse | Unset):
             status (str | Unset):
@@ -93,6 +96,7 @@ class ApiProfileResponse:
     think_time_max_ms: int | Unset = UNSET
     thresholds: list[RunThreshold] | Unset = UNSET
     checks: list[CheckRule] | Unset = UNSET
+    http_options: HttpOptions | Unset = UNSET
     created_at: datetime.datetime | Unset = UNSET
     schedule: ScheduledRunResponse | Unset = UNSET
     status: str | Unset = UNSET
@@ -104,6 +108,7 @@ class ApiProfileResponse:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.check_rule import CheckRule
+        from ..models.http_options import HttpOptions
         from ..models.run_threshold import RunThreshold
         from ..models.scheduled_run_response import ScheduledRunResponse
         from ..models.traffic_profile_point_response import TrafficProfilePointResponse
@@ -190,6 +195,10 @@ class ApiProfileResponse:
 
 
 
+        http_options: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.http_options, Unset):
+            http_options = self.http_options.to_dict()
+
         created_at: str | Unset = UNSET
         if not isinstance(self.created_at, Unset):
             created_at = self.created_at.isoformat()
@@ -259,6 +268,8 @@ class ApiProfileResponse:
             field_dict["thresholds"] = thresholds
         if checks is not UNSET:
             field_dict["checks"] = checks
+        if http_options is not UNSET:
+            field_dict["httpOptions"] = http_options
         if created_at is not UNSET:
             field_dict["createdAt"] = created_at
         if schedule is not UNSET:
@@ -273,6 +284,7 @@ class ApiProfileResponse:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.check_rule import CheckRule
+        from ..models.http_options import HttpOptions
         from ..models.run_threshold import RunThreshold
         from ..models.scheduled_run_response import ScheduledRunResponse
         from ..models.traffic_profile_point_response import TrafficProfilePointResponse
@@ -363,6 +375,16 @@ class ApiProfileResponse:
                 checks.append(checks_item)
 
 
+        _http_options = d.pop("httpOptions", UNSET)
+        http_options: HttpOptions | Unset
+        if isinstance(_http_options,  Unset):
+            http_options = UNSET
+        else:
+            http_options = HttpOptions.from_dict(_http_options)
+
+
+
+
         _created_at = d.pop("createdAt", UNSET)
         created_at: datetime.datetime | Unset
         if isinstance(_created_at,  Unset):
@@ -413,6 +435,7 @@ class ApiProfileResponse:
             think_time_max_ms=think_time_max_ms,
             thresholds=thresholds,
             checks=checks,
+            http_options=http_options,
             created_at=created_at,
             schedule=schedule,
             status=status,
