@@ -29,10 +29,14 @@ class HttpOptions:
             max_redirects (int | Unset): Redirects (301, 302, 303, 307, 308) to follow per request (0-10). Default 0: a
                 redirect is the response. Every hop is a request: it counts toward load on the target and toward your quota. A
                 hop to a domain you haven't verified isn't followed. Example: 5.
+            insecure_skip_tls_verify (bool | Unset): Accept any server certificate and host name, as k6's
+                insecureSkipTLSVerify does: for targets with self-signed or internal certificates. Traffic is still encrypted,
+                but anyone in between could read or change it. Default false.
      """
 
     timeout_ms: int | Unset = UNSET
     max_redirects: int | Unset = UNSET
+    insecure_skip_tls_verify: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -44,6 +48,8 @@ class HttpOptions:
 
         max_redirects = self.max_redirects
 
+        insecure_skip_tls_verify = self.insecure_skip_tls_verify
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -53,6 +59,8 @@ class HttpOptions:
             field_dict["timeoutMs"] = timeout_ms
         if max_redirects is not UNSET:
             field_dict["maxRedirects"] = max_redirects
+        if insecure_skip_tls_verify is not UNSET:
+            field_dict["insecureSkipTlsVerify"] = insecure_skip_tls_verify
 
         return field_dict
 
@@ -65,9 +73,12 @@ class HttpOptions:
 
         max_redirects = d.pop("maxRedirects", UNSET)
 
+        insecure_skip_tls_verify = d.pop("insecureSkipTlsVerify", UNSET)
+
         http_options = cls(
             timeout_ms=timeout_ms,
             max_redirects=max_redirects,
+            insecure_skip_tls_verify=insecure_skip_tls_verify,
         )
 
 

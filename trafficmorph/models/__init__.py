@@ -34,6 +34,8 @@ from .change_variables_set_mode_request_mode import ChangeVariablesSetModeReques
 from .check_result import CheckResult
 from .check_rule import CheckRule
 from .check_rule_type import CheckRuleType
+from .client_certificate_info import ClientCertificateInfo
+from .client_certificate_request import ClientCertificateRequest
 from .count_comparison import CountComparison
 from .create_variables_set_request import CreateVariablesSetRequest
 from .create_variables_set_request_mode import CreateVariablesSetRequestMode
@@ -119,6 +121,8 @@ __all__ = (
     "CheckResult",
     "CheckRule",
     "CheckRuleType",
+    "ClientCertificateInfo",
+    "ClientCertificateRequest",
     "CountComparison",
     "CreatedProfile",
     "CreateVariablesSetRequest",
