@@ -46,6 +46,10 @@ from .group import Group
 from .group_selection import GroupSelection
 from .histogram_bin import HistogramBin
 from .history_profile_option import HistoryProfileOption
+from .http_auth_info import HttpAuthInfo
+from .http_auth_info_type import HttpAuthInfoType
+from .http_auth_request import HttpAuthRequest
+from .http_auth_request_type import HttpAuthRequestType
 from .http_options import HttpOptions
 from .import_capture_body import ImportCaptureBody
 from .import_profile_body import ImportProfileBody
@@ -133,6 +137,10 @@ __all__ = (
     "GroupSelection",
     "HistogramBin",
     "HistoryProfileOption",
+    "HttpAuthInfo",
+    "HttpAuthInfoType",
+    "HttpAuthRequest",
+    "HttpAuthRequestType",
     "HttpOptions",
     "ImportCaptureBody",
     "ImportProfileBody",

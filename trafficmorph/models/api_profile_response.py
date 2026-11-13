@@ -16,6 +16,7 @@ import datetime
 if TYPE_CHECKING:
   from ..models.check_rule import CheckRule
   from ..models.client_certificate_info import ClientCertificateInfo
+  from ..models.http_auth_info import HttpAuthInfo
   from ..models.http_options import HttpOptions
   from ..models.run_threshold import RunThreshold
   from ..models.scheduled_run_response import ScheduledRunResponse
@@ -67,6 +68,7 @@ class ApiProfileResponse:
                 default.
             client_certificate (ClientCertificateInfo | Unset): The profile's client certificate for mutual TLS: which one
                 it is, never the key.
+            http_auth (HttpAuthInfo | Unset): The profile's HTTP auth: its type only, never the credentials.
             created_at (datetime.datetime | Unset):
             schedule (ScheduledRunResponse | Unset):
             status (str | Unset):
@@ -101,6 +103,7 @@ class ApiProfileResponse:
     checks: list[CheckRule] | Unset = UNSET
     http_options: HttpOptions | Unset = UNSET
     client_certificate: ClientCertificateInfo | Unset = UNSET
+    http_auth: HttpAuthInfo | Unset = UNSET
     created_at: datetime.datetime | Unset = UNSET
     schedule: ScheduledRunResponse | Unset = UNSET
     status: str | Unset = UNSET
@@ -113,6 +116,7 @@ class ApiProfileResponse:
     def to_dict(self) -> dict[str, Any]:
         from ..models.check_rule import CheckRule
         from ..models.client_certificate_info import ClientCertificateInfo
+        from ..models.http_auth_info import HttpAuthInfo
         from ..models.http_options import HttpOptions
         from ..models.run_threshold import RunThreshold
         from ..models.scheduled_run_response import ScheduledRunResponse
@@ -208,6 +212,10 @@ class ApiProfileResponse:
         if not isinstance(self.client_certificate, Unset):
             client_certificate = self.client_certificate.to_dict()
 
+        http_auth: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.http_auth, Unset):
+            http_auth = self.http_auth.to_dict()
+
         created_at: str | Unset = UNSET
         if not isinstance(self.created_at, Unset):
             created_at = self.created_at.isoformat()
@@ -281,6 +289,8 @@ class ApiProfileResponse:
             field_dict["httpOptions"] = http_options
         if client_certificate is not UNSET:
             field_dict["clientCertificate"] = client_certificate
+        if http_auth is not UNSET:
+            field_dict["httpAuth"] = http_auth
         if created_at is not UNSET:
             field_dict["createdAt"] = created_at
         if schedule is not UNSET:
@@ -296,6 +306,7 @@ class ApiProfileResponse:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.check_rule import CheckRule
         from ..models.client_certificate_info import ClientCertificateInfo
+        from ..models.http_auth_info import HttpAuthInfo
         from ..models.http_options import HttpOptions
         from ..models.run_threshold import RunThreshold
         from ..models.scheduled_run_response import ScheduledRunResponse
@@ -407,6 +418,16 @@ class ApiProfileResponse:
 
 
 
+        _http_auth = d.pop("httpAuth", UNSET)
+        http_auth: HttpAuthInfo | Unset
+        if isinstance(_http_auth,  Unset):
+            http_auth = UNSET
+        else:
+            http_auth = HttpAuthInfo.from_dict(_http_auth)
+
+
+
+
         _created_at = d.pop("createdAt", UNSET)
         created_at: datetime.datetime | Unset
         if isinstance(_created_at,  Unset):
@@ -459,6 +480,7 @@ class ApiProfileResponse:
             checks=checks,
             http_options=http_options,
             client_certificate=client_certificate,
+            http_auth=http_auth,
             created_at=created_at,
             schedule=schedule,
             status=status,
