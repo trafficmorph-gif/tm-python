@@ -14,6 +14,7 @@ from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
+  from ..models.body_spec import BodySpec
   from ..models.check_rule import CheckRule
   from ..models.http_options import HttpOptions
   from ..models.run_threshold import RunThreshold
@@ -75,6 +76,7 @@ class ApiProfileRequest:
                 keeps the current checks; `[]` removes them.
             http_options (HttpOptions | Unset): HTTP client options for the profile's requests. Omit a field for the
                 default.
+            body (BodySpec | Unset): How the request body is built. Omit it, or `{"mode": "raw"}`, to send `payload` as is.
             schedule (ScheduleBlock | Unset):
      """
 
@@ -104,6 +106,7 @@ class ApiProfileRequest:
     thresholds: list[RunThreshold] | Unset = UNSET
     checks: list[CheckRule] | Unset = UNSET
     http_options: HttpOptions | Unset = UNSET
+    body: BodySpec | Unset = UNSET
     schedule: ScheduleBlock | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -112,6 +115,7 @@ class ApiProfileRequest:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.body_spec import BodySpec
         from ..models.check_rule import CheckRule
         from ..models.http_options import HttpOptions
         from ..models.run_threshold import RunThreshold
@@ -204,6 +208,10 @@ class ApiProfileRequest:
         if not isinstance(self.http_options, Unset):
             http_options = self.http_options.to_dict()
 
+        body: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.body, Unset):
+            body = self.body.to_dict()
+
         schedule: dict[str, Any] | Unset = UNSET
         if not isinstance(self.schedule, Unset):
             schedule = self.schedule.to_dict()
@@ -261,6 +269,8 @@ class ApiProfileRequest:
             field_dict["checks"] = checks
         if http_options is not UNSET:
             field_dict["httpOptions"] = http_options
+        if body is not UNSET:
+            field_dict["body"] = body
         if schedule is not UNSET:
             field_dict["schedule"] = schedule
 
@@ -270,6 +280,7 @@ class ApiProfileRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.body_spec import BodySpec
         from ..models.check_rule import CheckRule
         from ..models.http_options import HttpOptions
         from ..models.run_threshold import RunThreshold
@@ -382,6 +393,16 @@ class ApiProfileRequest:
 
 
 
+        _body = d.pop("body", UNSET)
+        body: BodySpec | Unset
+        if isinstance(_body,  Unset):
+            body = UNSET
+        else:
+            body = BodySpec.from_dict(_body)
+
+
+
+
         _schedule = d.pop("schedule", UNSET)
         schedule: ScheduleBlock | Unset
         if isinstance(_schedule,  Unset):
@@ -419,6 +440,7 @@ class ApiProfileRequest:
             thresholds=thresholds,
             checks=checks,
             http_options=http_options,
+            body=body,
             schedule=schedule,
         )
 

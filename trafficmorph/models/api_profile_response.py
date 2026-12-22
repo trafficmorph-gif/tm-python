@@ -14,10 +14,12 @@ from typing import cast
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.body_spec import BodySpec
   from ..models.check_rule import CheckRule
   from ..models.client_certificate_info import ClientCertificateInfo
   from ..models.http_auth_info import HttpAuthInfo
   from ..models.http_options import HttpOptions
+  from ..models.profile_file_info import ProfileFileInfo
   from ..models.run_threshold import RunThreshold
   from ..models.scheduled_run_response import ScheduledRunResponse
   from ..models.traffic_profile_point_response import TrafficProfilePointResponse
@@ -69,6 +71,8 @@ class ApiProfileResponse:
             client_certificate (ClientCertificateInfo | Unset): The profile's client certificate for mutual TLS: which one
                 it is, never the key.
             http_auth (HttpAuthInfo | Unset): The profile's HTTP auth: its type only, never the credentials.
+            body (BodySpec | Unset): How the request body is built. Omit it, or `{"mode": "raw"}`, to send `payload` as is.
+            files (list[ProfileFileInfo] | Unset):
             created_at (datetime.datetime | Unset):
             schedule (ScheduledRunResponse | Unset):
             status (str | Unset):
@@ -104,6 +108,8 @@ class ApiProfileResponse:
     http_options: HttpOptions | Unset = UNSET
     client_certificate: ClientCertificateInfo | Unset = UNSET
     http_auth: HttpAuthInfo | Unset = UNSET
+    body: BodySpec | Unset = UNSET
+    files: list[ProfileFileInfo] | Unset = UNSET
     created_at: datetime.datetime | Unset = UNSET
     schedule: ScheduledRunResponse | Unset = UNSET
     status: str | Unset = UNSET
@@ -114,10 +120,12 @@ class ApiProfileResponse:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.body_spec import BodySpec
         from ..models.check_rule import CheckRule
         from ..models.client_certificate_info import ClientCertificateInfo
         from ..models.http_auth_info import HttpAuthInfo
         from ..models.http_options import HttpOptions
+        from ..models.profile_file_info import ProfileFileInfo
         from ..models.run_threshold import RunThreshold
         from ..models.scheduled_run_response import ScheduledRunResponse
         from ..models.traffic_profile_point_response import TrafficProfilePointResponse
@@ -216,6 +224,19 @@ class ApiProfileResponse:
         if not isinstance(self.http_auth, Unset):
             http_auth = self.http_auth.to_dict()
 
+        body: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.body, Unset):
+            body = self.body.to_dict()
+
+        files: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.files, Unset):
+            files = []
+            for files_item_data in self.files:
+                files_item = files_item_data.to_dict()
+                files.append(files_item)
+
+
+
         created_at: str | Unset = UNSET
         if not isinstance(self.created_at, Unset):
             created_at = self.created_at.isoformat()
@@ -291,6 +312,10 @@ class ApiProfileResponse:
             field_dict["clientCertificate"] = client_certificate
         if http_auth is not UNSET:
             field_dict["httpAuth"] = http_auth
+        if body is not UNSET:
+            field_dict["body"] = body
+        if files is not UNSET:
+            field_dict["files"] = files
         if created_at is not UNSET:
             field_dict["createdAt"] = created_at
         if schedule is not UNSET:
@@ -304,10 +329,12 @@ class ApiProfileResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.body_spec import BodySpec
         from ..models.check_rule import CheckRule
         from ..models.client_certificate_info import ClientCertificateInfo
         from ..models.http_auth_info import HttpAuthInfo
         from ..models.http_options import HttpOptions
+        from ..models.profile_file_info import ProfileFileInfo
         from ..models.run_threshold import RunThreshold
         from ..models.scheduled_run_response import ScheduledRunResponse
         from ..models.traffic_profile_point_response import TrafficProfilePointResponse
@@ -428,6 +455,28 @@ class ApiProfileResponse:
 
 
 
+        _body = d.pop("body", UNSET)
+        body: BodySpec | Unset
+        if isinstance(_body,  Unset):
+            body = UNSET
+        else:
+            body = BodySpec.from_dict(_body)
+
+
+
+
+        _files = d.pop("files", UNSET)
+        files: list[ProfileFileInfo] | Unset = UNSET
+        if _files is not UNSET:
+            files = []
+            for files_item_data in _files:
+                files_item = ProfileFileInfo.from_dict(files_item_data)
+
+
+
+                files.append(files_item)
+
+
         _created_at = d.pop("createdAt", UNSET)
         created_at: datetime.datetime | Unset
         if isinstance(_created_at,  Unset):
@@ -481,6 +530,8 @@ class ApiProfileResponse:
             http_options=http_options,
             client_certificate=client_certificate,
             http_auth=http_auth,
+            body=body,
+            files=files,
             created_at=created_at,
             schedule=schedule,
             status=status,

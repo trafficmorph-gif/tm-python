@@ -19,6 +19,9 @@ from .api_run_status_response import ApiRunStatusResponse
 from .api_run_status_response_end_reason import ApiRunStatusResponseEndReason
 from .api_run_status_response_response_code_counts import ApiRunStatusResponseResponseCodeCounts
 from .api_run_status_response_status import ApiRunStatusResponseStatus
+from .body_part import BodyPart
+from .body_spec import BodySpec
+from .body_spec_mode import BodySpecMode
 from .bootstrap_result import BootstrapResult
 from .box_stats import BoxStats
 from .capture_analyse_remote_request import CaptureAnalyseRemoteRequest
@@ -63,6 +66,8 @@ from .metrics_export_config_temporality import MetricsExportConfigTemporality
 from .metrics_export_status import MetricsExportStatus
 from .metrics_export_status_state import MetricsExportStatusState
 from .metrics_export_test_result import MetricsExportTestResult
+from .profile_file_info import ProfileFileInfo
+from .profile_file_request import ProfileFileRequest
 from .rename_variables_set_request import RenameVariablesSetRequest
 from .run_comparison_response import RunComparisonResponse
 from .run_comparison_response_latency import RunComparisonResponseLatency
@@ -110,6 +115,9 @@ __all__ = (
     "ApiRunStatusResponseEndReason",
     "ApiRunStatusResponseResponseCodeCounts",
     "ApiRunStatusResponseStatus",
+    "BodyPart",
+    "BodySpec",
+    "BodySpecMode",
     "BootstrapResult",
     "BoxStats",
     "CaptureAnalyseRemoteRequest",
@@ -154,6 +162,8 @@ __all__ = (
     "MetricsExportStatus",
     "MetricsExportStatusState",
     "MetricsExportTestResult",
+    "ProfileFileInfo",
+    "ProfileFileRequest",
     "RenameVariablesSetRequest",
     "RunComparisonResponse",
     "RunComparisonResponseLatency",
