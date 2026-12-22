@@ -54,6 +54,7 @@ from .http_auth_info_type import HttpAuthInfoType
 from .http_auth_request import HttpAuthRequest
 from .http_auth_request_type import HttpAuthRequestType
 from .http_options import HttpOptions
+from .http_options_hosts import HttpOptionsHosts
 from .import_capture_body import ImportCaptureBody
 from .import_profile_body import ImportProfileBody
 from .import_traffic_profile_response import ImportTrafficProfileResponse
@@ -150,6 +151,7 @@ __all__ = (
     "HttpAuthRequest",
     "HttpAuthRequestType",
     "HttpOptions",
+    "HttpOptionsHosts",
     "ImportCaptureBody",
     "ImportProfileBody",
     "ImportTrafficProfileResponse",

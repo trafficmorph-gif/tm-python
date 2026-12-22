@@ -9,7 +9,10 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..types import UNSET, Unset
+from typing import cast
 
+if TYPE_CHECKING:
+  from ..models.http_options_hosts import HttpOptionsHosts
 
 
 
@@ -32,11 +35,17 @@ class HttpOptions:
             insecure_skip_tls_verify (bool | Unset): Accept any server certificate and host name, as k6's
                 insecureSkipTLSVerify does: for targets with self-signed or internal certificates. Traffic is still encrypted,
                 but anyone in between could read or change it. Default false.
+            hosts (HttpOptionsHosts | Unset): DNS overrides, like curl's --resolve: host name to the IPv4 or IPv6 address
+                its connections go to instead of what DNS says, for every request of the run (redirect hops and follow-ups too).
+                Host, SNI and the certificate check keep the name. Up to 10. Each host must be a verified domain, and the server
+                at the address must serve that domain's verification file (`/.well-known/trafficmorph-verify.txt`), checked when
+                a run starts. Example: {'api.example.com': '203.0.113.10'}.
      """
 
     timeout_ms: int | Unset = UNSET
     max_redirects: int | Unset = UNSET
     insecure_skip_tls_verify: bool | Unset = UNSET
+    hosts: HttpOptionsHosts | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -44,11 +53,16 @@ class HttpOptions:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.http_options_hosts import HttpOptionsHosts
         timeout_ms = self.timeout_ms
 
         max_redirects = self.max_redirects
 
         insecure_skip_tls_verify = self.insecure_skip_tls_verify
+
+        hosts: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.hosts, Unset):
+            hosts = self.hosts.to_dict()
 
 
         field_dict: dict[str, Any] = {}
@@ -61,6 +75,8 @@ class HttpOptions:
             field_dict["maxRedirects"] = max_redirects
         if insecure_skip_tls_verify is not UNSET:
             field_dict["insecureSkipTlsVerify"] = insecure_skip_tls_verify
+        if hosts is not UNSET:
+            field_dict["hosts"] = hosts
 
         return field_dict
 
@@ -68,6 +84,7 @@ class HttpOptions:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.http_options_hosts import HttpOptionsHosts
         d = dict(src_dict)
         timeout_ms = d.pop("timeoutMs", UNSET)
 
@@ -75,10 +92,21 @@ class HttpOptions:
 
         insecure_skip_tls_verify = d.pop("insecureSkipTlsVerify", UNSET)
 
+        _hosts = d.pop("hosts", UNSET)
+        hosts: HttpOptionsHosts | Unset
+        if isinstance(_hosts,  Unset):
+            hosts = UNSET
+        else:
+            hosts = HttpOptionsHosts.from_dict(_hosts)
+
+
+
+
         http_options = cls(
             timeout_ms=timeout_ms,
             max_redirects=max_redirects,
             insecure_skip_tls_verify=insecure_skip_tls_verify,
+            hosts=hosts,
         )
 
 
