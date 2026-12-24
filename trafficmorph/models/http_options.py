@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.http_options_cookies import HttpOptionsCookies
 from ..types import UNSET, Unset
 from typing import cast
 
@@ -40,12 +41,18 @@ class HttpOptions:
                 Host, SNI and the certificate check keep the name. Up to 10. Each host must be a verified domain, and the server
                 at the address must serve that domain's verification file (`/.well-known/trafficmorph-verify.txt`), checked when
                 a run starts. Example: {'api.example.com': '203.0.113.10'}.
+            cookies (HttpOptionsCookies | Unset): Keep cookies as a browser would: what responses set (`Set-Cookie`) goes
+                back with later requests, redirect hops and follow-ups included. `iteration`: every iteration (a request with
+                its redirects and follow-ups) starts without cookies, as in k6. `user`: a concurrent user keeps them between its
+                iterations; in RPS mode, which has no users, the same as `iteration`. Only for your verified domains. Omit it to
+                ignore cookies. Example: iteration.
      """
 
     timeout_ms: int | Unset = UNSET
     max_redirects: int | Unset = UNSET
     insecure_skip_tls_verify: bool | Unset = UNSET
     hosts: HttpOptionsHosts | Unset = UNSET
+    cookies: HttpOptionsCookies | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -64,6 +71,11 @@ class HttpOptions:
         if not isinstance(self.hosts, Unset):
             hosts = self.hosts.to_dict()
 
+        cookies: str | Unset = UNSET
+        if not isinstance(self.cookies, Unset):
+            cookies = self.cookies.value
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -77,6 +89,8 @@ class HttpOptions:
             field_dict["insecureSkipTlsVerify"] = insecure_skip_tls_verify
         if hosts is not UNSET:
             field_dict["hosts"] = hosts
+        if cookies is not UNSET:
+            field_dict["cookies"] = cookies
 
         return field_dict
 
@@ -102,11 +116,22 @@ class HttpOptions:
 
 
 
+        _cookies = d.pop("cookies", UNSET)
+        cookies: HttpOptionsCookies | Unset
+        if isinstance(_cookies,  Unset):
+            cookies = UNSET
+        else:
+            cookies = HttpOptionsCookies(_cookies)
+
+
+
+
         http_options = cls(
             timeout_ms=timeout_ms,
             max_redirects=max_redirects,
             insecure_skip_tls_verify=insecure_skip_tls_verify,
             hosts=hosts,
+            cookies=cookies,
         )
 
 
