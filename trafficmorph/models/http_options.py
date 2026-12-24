@@ -46,6 +46,11 @@ class HttpOptions:
                 its redirects and follow-ups) starts without cookies, as in k6. `user`: a concurrent user keeps them between its
                 iterations; in RPS mode, which has no users, the same as `iteration`. Only for your verified domains. Omit it to
                 ignore cookies. Example: iteration.
+            trace_sampling (float | Unset): Send a W3C `traceparent` header with every request, each starting a trace of its
+                own, so your tracing backend shows the traces the run caused. The value is the share marked as sampled, 0 to 1:
+                0.01 has the target record about 1% of the requests, 1 every one of them, which can overload its tracing. Hex
+                digits 9-16 of each trace id are the first 8 of the run's `runId`. A request that sets its own `traceparent`
+                keeps it, and follow-ups to domains you haven't verified get none. Omit it to send no header. Example: 0.01.
      """
 
     timeout_ms: int | Unset = UNSET
@@ -53,6 +58,7 @@ class HttpOptions:
     insecure_skip_tls_verify: bool | Unset = UNSET
     hosts: HttpOptionsHosts | Unset = UNSET
     cookies: HttpOptionsCookies | Unset = UNSET
+    trace_sampling: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -76,6 +82,8 @@ class HttpOptions:
             cookies = self.cookies.value
 
 
+        trace_sampling = self.trace_sampling
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -91,6 +99,8 @@ class HttpOptions:
             field_dict["hosts"] = hosts
         if cookies is not UNSET:
             field_dict["cookies"] = cookies
+        if trace_sampling is not UNSET:
+            field_dict["traceSampling"] = trace_sampling
 
         return field_dict
 
@@ -126,12 +136,15 @@ class HttpOptions:
 
 
 
+        trace_sampling = d.pop("traceSampling", UNSET)
+
         http_options = cls(
             timeout_ms=timeout_ms,
             max_redirects=max_redirects,
             insecure_skip_tls_verify=insecure_skip_tls_verify,
             hosts=hosts,
             cookies=cookies,
+            trace_sampling=trace_sampling,
         )
 
 
