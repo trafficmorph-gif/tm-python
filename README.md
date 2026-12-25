@@ -30,7 +30,7 @@ expose both sync and async call styles.
 pip install trafficmorph
 
 # Reproducible builds (CI / production) — pin to an exact version.
-pip install 'trafficmorph==0.3.5'
+pip install 'trafficmorph==0.3.8'
 ```
 
 ## Prerequisites
@@ -231,7 +231,7 @@ Endpoint coverage matches the server's `/api/v1` endpoints 1:1:
 
 | Module | Endpoints |
 |---|---|
-| `trafficmorph.api.profiles` | `list_profiles`, `create_profile`, `get_profile`, `update_profile`, `replace_thresholds`, `replace_checks`, `delete_profile`, `delete_schedule`, `export_profile`, `import_profile` |
+| `trafficmorph.api.profiles` | `list_profiles`, `create_profile`, `get_profile`, `update_profile`, `replace_thresholds`, `replace_checks`, `delete_profile`, `delete_schedule`, `export_profile`, `import_profile`, `set_http_auth`, `remove_http_auth`, `set_client_certificate`, `remove_client_certificate`, `list_profile_files`, `put_profile_file`, `delete_profile_file` |
 | `trafficmorph.api.account` | `get_account` |
 | `trafficmorph.api.runs` | `start`, `start_run` (with region / tags), `get_run_status`, `stop`, `pause`, `resume` |
 | `trafficmorph.api.history` | `list_history`, `list_history_filters`, `get_history_item`, `compare_runs`, `delete_run` |
@@ -251,4 +251,4 @@ Endpoint coverage matches the server's `/api/v1` endpoints 1:1:
 
 Each SDK release targets one specific server `/api/v1` revision. The server preserves backwards compatibility within `/api/v1`, so SDK and server versions move independently — any released SDK version works against any TrafficMorph server still exposing `/api/v1`.
 
-One exception: the generated models parse enum fields strictly, so a value added to an enum on the server makes older SDKs raise `ValueError` when they decode a response containing it. **0.3.7** adds the `checks` threshold metric (`RunThresholdMetric.CHECKS`); with 0.3.6 or older, `ApiProfileResponse.from_dict` (or `RunThreshold.from_dict`) on a profile that has a `checks` threshold raises. Upgrade to 0.3.7 or newer before adding `checks` thresholds, or read such profiles as plain JSON (`json.loads(resp.content)`).
+One exception: the generated models parse enum fields strictly, so a value added to an enum on the server makes older SDKs raise `ValueError` when they decode a response containing it. If that happens, upgrade the SDK, or read the response as plain JSON (`json.loads(resp.content)`).
