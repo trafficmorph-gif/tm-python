@@ -34,17 +34,30 @@ class RunThreshold:
                 over the whole run). `errorRate`: percent (0-100) of requests that got a non-2xx status or no response.
                 `avgRps`, `peakRps`: requests per second sent, counted when dispatched whether or not a response came back —
                 they drop when a plan, profile or account limit throttles the run, not when the target fails, so pair them with
-                `errorRate`. `checks`: percent (0-100) of check evaluations that passed. Example: p95.
+                `errorRate`. `checks`: percent (0-100) of check evaluations that passed. `blocked`, `dns`, `connecting`, `tls`,
+                `sending`, `waiting`, `receiving`: ms in that request phase, accurate to about 12%. `bytesSent`,
+                `bytesReceived`: HTTP message bytes, counted as in the run's `httpStats`. Phases and bytes cover every request
+                of the run, redirect hops and follow-ups included. `custom`: the metric `name` that the response script records
+                with `metrics.count`, `trend`, `gauge` or `rate`. Example: p95.
             op (RunThresholdOp | Unset): Comparison the metric must satisfy. Example: <.
-            value (float | Unset): Limit, in the metric's unit (ms, percent or requests/s). Example: 200.
-            step (str | Unset): Follow-up step to measure instead of the profile's own request. Not allowed with
-                `avgRps`/`peakRps`. For `checks`, omit it to count every check, or give a step (`primary` for the profile's
-                request) to count only that step's. Example: checkout.
+            value (float | Unset): Limit, in the metric's unit (ms, percent, requests/s, bytes or bytes/s; for `custom`,
+                whatever the script records). Example: 200.
+            step (str | Unset): Follow-up step to measure instead of the profile's own request. Only for latency,
+                `errorRate` and `checks`. For `checks`, omit it to count every check, or give a step (`primary` for the
+                profile's request) to count only that step's. Example: checkout.
             check (str | Unset): `checks` only: the name of one check to measure. Example: status-ok.
             abort_on_fail (bool | Unset): Also check while the run is live and stop it as soon as this threshold fails. Not
-                allowed with `avgRps`/`peakRps`. The run is recorded with `endReason: ABORTED` and fails its thresholds.
+                allowed with `avgRps`/`peakRps` or the stat `perSecond`; a `total` or `max` needs `<` or `<=`, as it only rises,
+                and a `min` `>` or `>=`. The run is recorded with `endReason: ABORTED` and fails its thresholds.
             delay_abort_seconds (int | Unset): With `abortOnFail`: seconds into the run before it may abort, so warm-up
-                noise doesn't stop it (0-3600, default 10). It also waits for at least 50 samples of the metric. Example: 30.
+                noise doesn't stop it (0-3600, default 10). It also waits for at least 50 samples of the metric, except for a
+                `total`, which can't come back under its limit. Example: 30.
+            stat (str | Unset): Which number of the metric to check. Phases: `p50`, `p95` (default) or `p99`. Bytes: `total`
+                (default) or `perSecond`. `custom` requires one that fits how the script records the metric: `total` or
+                `perSecond` for `metrics.count`; `avg`, `min`, `max`, `p50`, `p75`, `p95` or `p99` for `metrics.trend`; `last`,
+                `min` or `max` for `metrics.gauge`; `percent` for `metrics.rate`. Not allowed with other metrics. Example: p95.
+            name (str | Unset): `custom` only: the metric's name in the script. A metric the run never recorded has no data,
+                so its threshold fails. Example: search_hits.
      """
 
     metric: RunThresholdMetric | Unset = UNSET
@@ -54,6 +67,8 @@ class RunThreshold:
     check: str | Unset = UNSET
     abort_on_fail: bool | Unset = UNSET
     delay_abort_seconds: int | Unset = UNSET
+    stat: str | Unset = UNSET
+    name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -81,6 +96,10 @@ class RunThreshold:
 
         delay_abort_seconds = self.delay_abort_seconds
 
+        stat = self.stat
+
+        name = self.name
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -100,6 +119,10 @@ class RunThreshold:
             field_dict["abortOnFail"] = abort_on_fail
         if delay_abort_seconds is not UNSET:
             field_dict["delayAbortSeconds"] = delay_abort_seconds
+        if stat is not UNSET:
+            field_dict["stat"] = stat
+        if name is not UNSET:
+            field_dict["name"] = name
 
         return field_dict
 
@@ -138,6 +161,10 @@ class RunThreshold:
 
         delay_abort_seconds = d.pop("delayAbortSeconds", UNSET)
 
+        stat = d.pop("stat", UNSET)
+
+        name = d.pop("name", UNSET)
+
         run_threshold = cls(
             metric=metric,
             op=op,
@@ -146,6 +173,8 @@ class RunThreshold:
             check=check,
             abort_on_fail=abort_on_fail,
             delay_abort_seconds=delay_abort_seconds,
+            stat=stat,
+            name=name,
         )
 
 

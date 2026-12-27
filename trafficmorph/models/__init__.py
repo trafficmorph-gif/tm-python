@@ -44,6 +44,8 @@ from .create_variables_set_request import CreateVariablesSetRequest
 from .create_variables_set_request_mode import CreateVariablesSetRequestMode
 from .created_profile import CreatedProfile
 from .curve_point import CurvePoint
+from .custom_metric_result import CustomMetricResult
+from .custom_metric_result_values import CustomMetricResultValues
 from .export_profile_response_200 import ExportProfileResponse200
 from .group import Group
 from .group_selection import GroupSelection
@@ -142,6 +144,8 @@ __all__ = (
     "CreateVariablesSetRequest",
     "CreateVariablesSetRequestMode",
     "CurvePoint",
+    "CustomMetricResult",
+    "CustomMetricResultValues",
     "ExportProfileResponse200",
     "Group",
     "GroupSelection",

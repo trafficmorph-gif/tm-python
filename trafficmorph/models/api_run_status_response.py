@@ -16,6 +16,7 @@ from typing import cast
 if TYPE_CHECKING:
   from ..models.api_run_status_response_response_code_counts import ApiRunStatusResponseResponseCodeCounts
   from ..models.check_result import CheckResult
+  from ..models.custom_metric_result import CustomMetricResult
   from ..models.run_status_bucket import RunStatusBucket
 
 
@@ -62,6 +63,8 @@ class ApiRunStatusResponse:
             end_reason (ApiRunStatusResponseEndReason | Unset): Once the run has ended: `COMPLETED`, or `ABORTED` when an
                 `abortOnFail` threshold stopped it. Null while it runs.
             abort_reason (str | Unset): Why an aborted run stopped, e.g. `p95 was 812.4 ms (limit < 500 ms)`.
+            custom_metrics (list[CustomMetricResult] | Unset): The response script's own metrics so far, by name; empty when
+                it recorded none.
      """
 
     profile_id: int | Unset = UNSET
@@ -87,6 +90,7 @@ class ApiRunStatusResponse:
     checks: list[CheckResult] | Unset = UNSET
     end_reason: ApiRunStatusResponseEndReason | Unset = UNSET
     abort_reason: str | Unset = UNSET
+    custom_metrics: list[CustomMetricResult] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -96,6 +100,7 @@ class ApiRunStatusResponse:
     def to_dict(self) -> dict[str, Any]:
         from ..models.api_run_status_response_response_code_counts import ApiRunStatusResponseResponseCodeCounts
         from ..models.check_result import CheckResult
+        from ..models.custom_metric_result import CustomMetricResult
         from ..models.run_status_bucket import RunStatusBucket
         profile_id = self.profile_id
 
@@ -169,6 +174,15 @@ class ApiRunStatusResponse:
 
         abort_reason = self.abort_reason
 
+        custom_metrics: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.custom_metrics, Unset):
+            custom_metrics = []
+            for custom_metrics_item_data in self.custom_metrics:
+                custom_metrics_item = custom_metrics_item_data.to_dict()
+                custom_metrics.append(custom_metrics_item)
+
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -220,6 +234,8 @@ class ApiRunStatusResponse:
             field_dict["endReason"] = end_reason
         if abort_reason is not UNSET:
             field_dict["abortReason"] = abort_reason
+        if custom_metrics is not UNSET:
+            field_dict["customMetrics"] = custom_metrics
 
         return field_dict
 
@@ -229,6 +245,7 @@ class ApiRunStatusResponse:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.api_run_status_response_response_code_counts import ApiRunStatusResponseResponseCodeCounts
         from ..models.check_result import CheckResult
+        from ..models.custom_metric_result import CustomMetricResult
         from ..models.run_status_bucket import RunStatusBucket
         d = dict(src_dict)
         profile_id = d.pop("profileId", UNSET)
@@ -322,6 +339,18 @@ class ApiRunStatusResponse:
 
         abort_reason = d.pop("abortReason", UNSET)
 
+        _custom_metrics = d.pop("customMetrics", UNSET)
+        custom_metrics: list[CustomMetricResult] | Unset = UNSET
+        if _custom_metrics is not UNSET:
+            custom_metrics = []
+            for custom_metrics_item_data in _custom_metrics:
+                custom_metrics_item = CustomMetricResult.from_dict(custom_metrics_item_data)
+
+
+
+                custom_metrics.append(custom_metrics_item)
+
+
         api_run_status_response = cls(
             profile_id=profile_id,
             run_id=run_id,
@@ -346,6 +375,7 @@ class ApiRunStatusResponse:
             checks=checks,
             end_reason=end_reason,
             abort_reason=abort_reason,
+            custom_metrics=custom_metrics,
         )
 
 

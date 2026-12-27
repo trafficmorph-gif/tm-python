@@ -447,6 +447,23 @@ def test_metrics_export_request_keeps_or_clears_headers() -> None:
     assert cleared.to_dict() == {"headers": {}}
 
 
+def test_phase_and_custom_thresholds_and_metrics_round_trip() -> None:
+    from trafficmorph.models import ApiRunStatusResponse, RunThreshold, RunThresholdMetric
+
+    for wire in (
+        {"metric": "waiting", "stat": "p99", "op": "<", "value": 300.0},
+        {"metric": "bytesReceived", "stat": "total", "op": "<", "value": 5e9, "abortOnFail": True},
+        {"metric": "custom", "name": "queue", "stat": "last", "op": ">=", "value": -5.0},
+    ):
+        threshold = RunThreshold.from_dict(wire)
+        assert threshold.metric is RunThresholdMetric(wire["metric"])
+        assert threshold.to_dict() == wire
+
+    status = ApiRunStatusResponse.from_dict({"customMetrics": [
+        {"name": "orders", "type": "counter", "count": 3, "values": {"total": 4.0, "perSecond": 0.5}}]})
+    assert status.custom_metrics[0].values["total"] == 4.0
+
+
 def test_checks_threshold_and_rules_round_trip() -> None:
     """A profile with a ``checks`` threshold must decode: SDKs whose
     ``RunThresholdMetric`` lacked the value raised ``ValueError`` on it.
