@@ -57,8 +57,9 @@ def sync_detailed(
 
      Returns the in-flight run's progress: status, elapsed time, requests sent, response-code counts,
     current RPS and the last minute of 5-second buckets (RPS, outcome ratios, latency percentiles). Poll
-    this instead of subscribing to the WebSocket. `IDLE` when nothing is running; once a run finishes,
-    its final metrics and verdict are in `/api/v1/history`.
+    this instead of subscribing to the WebSocket. `IDLE` when nothing is running. A run that has sent
+    everything stays `RUNNING` until its last responses are in, about 30 seconds at most; once a run
+    finishes, its final metrics and verdict are in `/api/v1/history`.
 
     Args:
         id (int):
@@ -94,8 +95,9 @@ async def asyncio_detailed(
 
      Returns the in-flight run's progress: status, elapsed time, requests sent, response-code counts,
     current RPS and the last minute of 5-second buckets (RPS, outcome ratios, latency percentiles). Poll
-    this instead of subscribing to the WebSocket. `IDLE` when nothing is running; once a run finishes,
-    its final metrics and verdict are in `/api/v1/history`.
+    this instead of subscribing to the WebSocket. `IDLE` when nothing is running. A run that has sent
+    everything stays `RUNNING` until its last responses are in, about 30 seconds at most; once a run
+    finishes, its final metrics and verdict are in `/api/v1/history`.
 
     Args:
         id (int):
