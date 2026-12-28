@@ -74,7 +74,8 @@ def sync_detailed(
     To copy a profile instead of overwriting it, change `name` in the document first.
 
     `thresholds` in the document replace the profile's thresholds (`[]` removes them); a document
-    without the key keeps them.
+    without the key keeps them. `scenarios` work the same; they name their profiles, and when one isn't
+    found the profile is saved without any scenarios, with the reason in `warnings`.
 
     A `schedule` in the document replaces the profile's schedule; without one the existing schedule is
     kept. A schedule that can't be saved (loop-enabled profile, invalid timezone or mode, slot limit
@@ -123,7 +124,8 @@ async def asyncio_detailed(
     To copy a profile instead of overwriting it, change `name` in the document first.
 
     `thresholds` in the document replace the profile's thresholds (`[]` removes them); a document
-    without the key keeps them.
+    without the key keeps them. `scenarios` work the same; they name their profiles, and when one isn't
+    found the profile is saved without any scenarios, with the reason in `warnings`.
 
     A `schedule` in the document replaces the profile's schedule; without one the existing schedule is
     kept. A schedule that can't be saved (loop-enabled profile, invalid timezone or mode, slot limit

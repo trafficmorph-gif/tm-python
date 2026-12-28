@@ -20,6 +20,7 @@ if TYPE_CHECKING:
   from ..models.http_auth_info import HttpAuthInfo
   from ..models.http_options import HttpOptions
   from ..models.profile_file_info import ProfileFileInfo
+  from ..models.profile_scenario import ProfileScenario
   from ..models.run_threshold import RunThreshold
   from ..models.scheduled_run_response import ScheduledRunResponse
   from ..models.traffic_profile_point_response import TrafficProfilePointResponse
@@ -65,6 +66,7 @@ class ApiProfileResponse:
             think_time_min_ms (int | Unset):
             think_time_max_ms (int | Unset):
             iterations (int | Unset):
+            scenarios (list[ProfileScenario] | Unset):
             thresholds (list[RunThreshold] | Unset):
             checks (list[CheckRule] | Unset):
             http_options (HttpOptions | Unset): HTTP client options for the profile's requests. Omit a field for the
@@ -105,6 +107,7 @@ class ApiProfileResponse:
     think_time_min_ms: int | Unset = UNSET
     think_time_max_ms: int | Unset = UNSET
     iterations: int | Unset = UNSET
+    scenarios: list[ProfileScenario] | Unset = UNSET
     thresholds: list[RunThreshold] | Unset = UNSET
     checks: list[CheckRule] | Unset = UNSET
     http_options: HttpOptions | Unset = UNSET
@@ -128,6 +131,7 @@ class ApiProfileResponse:
         from ..models.http_auth_info import HttpAuthInfo
         from ..models.http_options import HttpOptions
         from ..models.profile_file_info import ProfileFileInfo
+        from ..models.profile_scenario import ProfileScenario
         from ..models.run_threshold import RunThreshold
         from ..models.scheduled_run_response import ScheduledRunResponse
         from ..models.traffic_profile_point_response import TrafficProfilePointResponse
@@ -197,6 +201,15 @@ class ApiProfileResponse:
         think_time_max_ms = self.think_time_max_ms
 
         iterations = self.iterations
+
+        scenarios: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.scenarios, Unset):
+            scenarios = []
+            for scenarios_item_data in self.scenarios:
+                scenarios_item = scenarios_item_data.to_dict()
+                scenarios.append(scenarios_item)
+
+
 
         thresholds: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.thresholds, Unset):
@@ -308,6 +321,8 @@ class ApiProfileResponse:
             field_dict["thinkTimeMaxMs"] = think_time_max_ms
         if iterations is not UNSET:
             field_dict["iterations"] = iterations
+        if scenarios is not UNSET:
+            field_dict["scenarios"] = scenarios
         if thresholds is not UNSET:
             field_dict["thresholds"] = thresholds
         if checks is not UNSET:
@@ -341,6 +356,7 @@ class ApiProfileResponse:
         from ..models.http_auth_info import HttpAuthInfo
         from ..models.http_options import HttpOptions
         from ..models.profile_file_info import ProfileFileInfo
+        from ..models.profile_scenario import ProfileScenario
         from ..models.run_threshold import RunThreshold
         from ..models.scheduled_run_response import ScheduledRunResponse
         from ..models.traffic_profile_point_response import TrafficProfilePointResponse
@@ -408,6 +424,18 @@ class ApiProfileResponse:
         think_time_max_ms = d.pop("thinkTimeMaxMs", UNSET)
 
         iterations = d.pop("iterations", UNSET)
+
+        _scenarios = d.pop("scenarios", UNSET)
+        scenarios: list[ProfileScenario] | Unset = UNSET
+        if _scenarios is not UNSET:
+            scenarios = []
+            for scenarios_item_data in _scenarios:
+                scenarios_item = ProfileScenario.from_dict(scenarios_item_data)
+
+
+
+                scenarios.append(scenarios_item)
+
 
         _thresholds = d.pop("thresholds", UNSET)
         thresholds: list[RunThreshold] | Unset = UNSET
@@ -534,6 +562,7 @@ class ApiProfileResponse:
             think_time_min_ms=think_time_min_ms,
             think_time_max_ms=think_time_max_ms,
             iterations=iterations,
+            scenarios=scenarios,
             thresholds=thresholds,
             checks=checks,
             http_options=http_options,

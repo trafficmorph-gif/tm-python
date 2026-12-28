@@ -10,6 +10,7 @@ from ..types import UNSET, Unset
 
 from ..models.run_threshold_metric import RunThresholdMetric
 from ..models.run_threshold_op import RunThresholdOp
+from ..models.run_threshold_scope import RunThresholdScope
 from ..types import UNSET, Unset
 
 
@@ -58,6 +59,10 @@ class RunThreshold:
                 `min` or `max` for `metrics.gauge`; `percent` for `metrics.rate`. Not allowed with other metrics. Example: p95.
             name (str | Unset): `custom` only: the metric's name in the script. A metric the run never recorded has no data,
                 so its threshold fails. Example: search_hits.
+            scope (RunThresholdScope | Unset): What the threshold is on when the profile runs together with others
+                (`scenarios`): omitted, the profile's own scenario; `test`, the whole test. Not with `step`, `check` or
+                `custom`, which belong to one scenario. A run without other scenarios is the whole test, so there it makes no
+                difference.
      """
 
     metric: RunThresholdMetric | Unset = UNSET
@@ -69,6 +74,7 @@ class RunThreshold:
     delay_abort_seconds: int | Unset = UNSET
     stat: str | Unset = UNSET
     name: str | Unset = UNSET
+    scope: RunThresholdScope | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -100,6 +106,11 @@ class RunThreshold:
 
         name = self.name
 
+        scope: str | Unset = UNSET
+        if not isinstance(self.scope, Unset):
+            scope = self.scope.value
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -123,6 +134,8 @@ class RunThreshold:
             field_dict["stat"] = stat
         if name is not UNSET:
             field_dict["name"] = name
+        if scope is not UNSET:
+            field_dict["scope"] = scope
 
         return field_dict
 
@@ -165,6 +178,16 @@ class RunThreshold:
 
         name = d.pop("name", UNSET)
 
+        _scope = d.pop("scope", UNSET)
+        scope: RunThresholdScope | Unset
+        if isinstance(_scope,  Unset):
+            scope = UNSET
+        else:
+            scope = RunThresholdScope(_scope)
+
+
+
+
         run_threshold = cls(
             metric=metric,
             op=op,
@@ -175,6 +198,7 @@ class RunThreshold:
             delay_abort_seconds=delay_abort_seconds,
             stat=stat,
             name=name,
+            scope=scope,
         )
 
 

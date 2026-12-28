@@ -17,6 +17,7 @@ if TYPE_CHECKING:
   from ..models.api_run_status_response_response_code_counts import ApiRunStatusResponseResponseCodeCounts
   from ..models.check_result import CheckResult
   from ..models.custom_metric_result import CustomMetricResult
+  from ..models.run_scenario_result import RunScenarioResult
   from ..models.run_status_bucket import RunStatusBucket
 
 
@@ -67,7 +68,10 @@ class ApiRunStatusResponse:
             custom_metrics (list[CustomMetricResult] | Unset): The response script's own metrics so far, by name; empty when
                 it recorded none.
             iterations (int | Unset): The run's iteration limit; it ends once `requestsSent` reaches it, or at
-                `durationSeconds` if that comes first. Null when it has none.
+                `durationSeconds` if that comes first. Null when it has none. In a test of several scenarios: the sum of their
+                limits, null unless all have one.
+            scenarios (list[RunScenarioResult] | Unset): Each scenario's own numbers so far, when the run is a test of
+                several; the other fields are then the whole test's. Absent for any other run.
      """
 
     profile_id: int | Unset = UNSET
@@ -95,6 +99,7 @@ class ApiRunStatusResponse:
     abort_reason: str | Unset = UNSET
     custom_metrics: list[CustomMetricResult] | Unset = UNSET
     iterations: int | Unset = UNSET
+    scenarios: list[RunScenarioResult] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -105,6 +110,7 @@ class ApiRunStatusResponse:
         from ..models.api_run_status_response_response_code_counts import ApiRunStatusResponseResponseCodeCounts
         from ..models.check_result import CheckResult
         from ..models.custom_metric_result import CustomMetricResult
+        from ..models.run_scenario_result import RunScenarioResult
         from ..models.run_status_bucket import RunStatusBucket
         profile_id = self.profile_id
 
@@ -189,6 +195,15 @@ class ApiRunStatusResponse:
 
         iterations = self.iterations
 
+        scenarios: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.scenarios, Unset):
+            scenarios = []
+            for scenarios_item_data in self.scenarios:
+                scenarios_item = scenarios_item_data.to_dict()
+                scenarios.append(scenarios_item)
+
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -244,6 +259,8 @@ class ApiRunStatusResponse:
             field_dict["customMetrics"] = custom_metrics
         if iterations is not UNSET:
             field_dict["iterations"] = iterations
+        if scenarios is not UNSET:
+            field_dict["scenarios"] = scenarios
 
         return field_dict
 
@@ -254,6 +271,7 @@ class ApiRunStatusResponse:
         from ..models.api_run_status_response_response_code_counts import ApiRunStatusResponseResponseCodeCounts
         from ..models.check_result import CheckResult
         from ..models.custom_metric_result import CustomMetricResult
+        from ..models.run_scenario_result import RunScenarioResult
         from ..models.run_status_bucket import RunStatusBucket
         d = dict(src_dict)
         profile_id = d.pop("profileId", UNSET)
@@ -361,6 +379,18 @@ class ApiRunStatusResponse:
 
         iterations = d.pop("iterations", UNSET)
 
+        _scenarios = d.pop("scenarios", UNSET)
+        scenarios: list[RunScenarioResult] | Unset = UNSET
+        if _scenarios is not UNSET:
+            scenarios = []
+            for scenarios_item_data in _scenarios:
+                scenarios_item = RunScenarioResult.from_dict(scenarios_item_data)
+
+
+
+                scenarios.append(scenarios_item)
+
+
         api_run_status_response = cls(
             profile_id=profile_id,
             run_id=run_id,
@@ -387,6 +417,7 @@ class ApiRunStatusResponse:
             abort_reason=abort_reason,
             custom_metrics=custom_metrics,
             iterations=iterations,
+            scenarios=scenarios,
         )
 
 

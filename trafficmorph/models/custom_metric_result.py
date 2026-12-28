@@ -34,12 +34,14 @@ class CustomMetricResult:
             values (CustomMetricResultValues | Unset): The metric's numbers, by the `stat` a `custom` threshold uses:
                 `total` and `perSecond` for a counter; `avg`, `min`, `max`, `p50`, `p75`, `p95` and `p99` for a trend
                 (percentiles are accurate to about 2.5%); `last`, `min` and `max` for a gauge; `percent` (0-100) for a rate.
+            scenario (str | Unset): The scenario whose script recorded it, in a test of several; absent otherwise.
      """
 
     name: str | Unset = UNSET
     type_: str | Unset = UNSET
     count: int | Unset = UNSET
     values: CustomMetricResultValues | Unset = UNSET
+    scenario: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -58,6 +60,8 @@ class CustomMetricResult:
         if not isinstance(self.values, Unset):
             values = self.values.to_dict()
 
+        scenario = self.scenario
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -71,6 +75,8 @@ class CustomMetricResult:
             field_dict["count"] = count
         if values is not UNSET:
             field_dict["values"] = values
+        if scenario is not UNSET:
+            field_dict["scenario"] = scenario
 
         return field_dict
 
@@ -96,11 +102,14 @@ class CustomMetricResult:
 
 
 
+        scenario = d.pop("scenario", UNSET)
+
         custom_metric_result = cls(
             name=name,
             type_=type_,
             count=count,
             values=values,
+            scenario=scenario,
         )
 
 

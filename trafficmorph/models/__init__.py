@@ -72,15 +72,33 @@ from .metrics_export_status_state import MetricsExportStatusState
 from .metrics_export_test_result import MetricsExportTestResult
 from .profile_file_info import ProfileFileInfo
 from .profile_file_request import ProfileFileRequest
+from .profile_scenario import ProfileScenario
 from .rename_variables_set_request import RenameVariablesSetRequest
 from .run_comparison_response import RunComparisonResponse
 from .run_comparison_response_latency import RunComparisonResponseLatency
 from .run_comparison_response_response_code_comparisons import RunComparisonResponseResponseCodeComparisons
+from .run_scenario_result import RunScenarioResult
+from .run_scenario_result_end_reason import RunScenarioResultEndReason
+from .run_scenario_result_latency_quantiles import RunScenarioResultLatencyQuantiles
+from .run_scenario_result_latency_series_item import RunScenarioResultLatencySeriesItem
+from .run_scenario_result_latency_series_item_additional_property import RunScenarioResultLatencySeriesItemAdditionalProperty
+from .run_scenario_result_load_model import RunScenarioResultLoadModel
+from .run_scenario_result_response_codes import RunScenarioResultResponseCodes
+from .run_scenario_result_rps_series_item import RunScenarioResultRpsSeriesItem
+from .run_scenario_result_rps_series_item_additional_property import RunScenarioResultRpsSeriesItemAdditionalProperty
+from .run_scenario_result_status import RunScenarioResultStatus
+from .run_scenario_result_threshold_status import RunScenarioResultThresholdStatus
+from .run_scenario_result_users_series_item import RunScenarioResultUsersSeriesItem
+from .run_scenario_result_users_series_item_additional_property import RunScenarioResultUsersSeriesItemAdditionalProperty
 from .run_status_bucket import RunStatusBucket
 from .run_summary import RunSummary
 from .run_threshold import RunThreshold
 from .run_threshold_metric import RunThresholdMetric
 from .run_threshold_op import RunThresholdOp
+from .run_threshold_scope import RunThresholdScope
+from .scenario_comparison import ScenarioComparison
+from .scenario_comparison_latency import ScenarioComparisonLatency
+from .scenario_comparison_response_code_comparisons import ScenarioComparisonResponseCodeComparisons
 from .schedule_block import ScheduleBlock
 from .scheduled_run_response import ScheduledRunResponse
 from .skipped_selection import SkippedSelection
@@ -172,15 +190,33 @@ __all__ = (
     "MetricsExportTestResult",
     "ProfileFileInfo",
     "ProfileFileRequest",
+    "ProfileScenario",
     "RenameVariablesSetRequest",
     "RunComparisonResponse",
     "RunComparisonResponseLatency",
     "RunComparisonResponseResponseCodeComparisons",
+    "RunScenarioResult",
+    "RunScenarioResultEndReason",
+    "RunScenarioResultLatencyQuantiles",
+    "RunScenarioResultLatencySeriesItem",
+    "RunScenarioResultLatencySeriesItemAdditionalProperty",
+    "RunScenarioResultLoadModel",
+    "RunScenarioResultResponseCodes",
+    "RunScenarioResultRpsSeriesItem",
+    "RunScenarioResultRpsSeriesItemAdditionalProperty",
+    "RunScenarioResultStatus",
+    "RunScenarioResultThresholdStatus",
+    "RunScenarioResultUsersSeriesItem",
+    "RunScenarioResultUsersSeriesItemAdditionalProperty",
     "RunStatusBucket",
     "RunSummary",
     "RunThreshold",
     "RunThresholdMetric",
     "RunThresholdOp",
+    "RunThresholdScope",
+    "ScenarioComparison",
+    "ScenarioComparisonLatency",
+    "ScenarioComparisonResponseCodeComparisons",
     "ScheduleBlock",
     "ScheduledRunResponse",
     "SkippedSelection",

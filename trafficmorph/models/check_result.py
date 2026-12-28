@@ -28,12 +28,14 @@ class CheckResult:
             name (str | Unset):
             pass_ (int | Unset):
             fail (int | Unset):
+            scenario (str | Unset): The scenario whose check this is, in a test of several; absent otherwise.
      """
 
     step: str | Unset = UNSET
     name: str | Unset = UNSET
     pass_: int | Unset = UNSET
     fail: int | Unset = UNSET
+    scenario: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -49,6 +51,8 @@ class CheckResult:
 
         fail = self.fail
 
+        scenario = self.scenario
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -62,6 +66,8 @@ class CheckResult:
             field_dict["pass"] = pass_
         if fail is not UNSET:
             field_dict["fail"] = fail
+        if scenario is not UNSET:
+            field_dict["scenario"] = scenario
 
         return field_dict
 
@@ -78,11 +84,14 @@ class CheckResult:
 
         fail = d.pop("fail", UNSET)
 
+        scenario = d.pop("scenario", UNSET)
+
         check_result = cls(
             step=step,
             name=name,
             pass_=pass_,
             fail=fail,
+            scenario=scenario,
         )
 
 

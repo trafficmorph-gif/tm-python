@@ -16,6 +16,7 @@ if TYPE_CHECKING:
   from ..models.run_comparison_response_latency import RunComparisonResponseLatency
   from ..models.run_comparison_response_response_code_comparisons import RunComparisonResponseResponseCodeComparisons
   from ..models.run_summary import RunSummary
+  from ..models.scenario_comparison import ScenarioComparison
 
 
 
@@ -35,6 +36,7 @@ class RunComparisonResponse:
             success_comparison (CountComparison | Unset):
             error_comparison (CountComparison | Unset):
             response_code_comparisons (RunComparisonResponseResponseCodeComparisons | Unset):
+            scenarios (list[ScenarioComparison] | Unset):
      """
 
     run_a: RunSummary | Unset = UNSET
@@ -43,6 +45,7 @@ class RunComparisonResponse:
     success_comparison: CountComparison | Unset = UNSET
     error_comparison: CountComparison | Unset = UNSET
     response_code_comparisons: RunComparisonResponseResponseCodeComparisons | Unset = UNSET
+    scenarios: list[ScenarioComparison] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -54,6 +57,7 @@ class RunComparisonResponse:
         from ..models.run_comparison_response_latency import RunComparisonResponseLatency
         from ..models.run_comparison_response_response_code_comparisons import RunComparisonResponseResponseCodeComparisons
         from ..models.run_summary import RunSummary
+        from ..models.scenario_comparison import ScenarioComparison
         run_a: dict[str, Any] | Unset = UNSET
         if not isinstance(self.run_a, Unset):
             run_a = self.run_a.to_dict()
@@ -78,6 +82,15 @@ class RunComparisonResponse:
         if not isinstance(self.response_code_comparisons, Unset):
             response_code_comparisons = self.response_code_comparisons.to_dict()
 
+        scenarios: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.scenarios, Unset):
+            scenarios = []
+            for scenarios_item_data in self.scenarios:
+                scenarios_item = scenarios_item_data.to_dict()
+                scenarios.append(scenarios_item)
+
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -95,6 +108,8 @@ class RunComparisonResponse:
             field_dict["errorComparison"] = error_comparison
         if response_code_comparisons is not UNSET:
             field_dict["responseCodeComparisons"] = response_code_comparisons
+        if scenarios is not UNSET:
+            field_dict["scenarios"] = scenarios
 
         return field_dict
 
@@ -106,6 +121,7 @@ class RunComparisonResponse:
         from ..models.run_comparison_response_latency import RunComparisonResponseLatency
         from ..models.run_comparison_response_response_code_comparisons import RunComparisonResponseResponseCodeComparisons
         from ..models.run_summary import RunSummary
+        from ..models.scenario_comparison import ScenarioComparison
         d = dict(src_dict)
         _run_a = d.pop("runA", UNSET)
         run_a: RunSummary | Unset
@@ -167,6 +183,18 @@ class RunComparisonResponse:
 
 
 
+        _scenarios = d.pop("scenarios", UNSET)
+        scenarios: list[ScenarioComparison] | Unset = UNSET
+        if _scenarios is not UNSET:
+            scenarios = []
+            for scenarios_item_data in _scenarios:
+                scenarios_item = ScenarioComparison.from_dict(scenarios_item_data)
+
+
+
+                scenarios.append(scenarios_item)
+
+
         run_comparison_response = cls(
             run_a=run_a,
             run_b=run_b,
@@ -174,6 +202,7 @@ class RunComparisonResponse:
             success_comparison=success_comparison,
             error_comparison=error_comparison,
             response_code_comparisons=response_code_comparisons,
+            scenarios=scenarios,
         )
 
 

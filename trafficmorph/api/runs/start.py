@@ -59,7 +59,8 @@ def sync_detailed(
     scripts, and dispatches it. Tagged `triggeredBy=\"api\"` so it can be distinguished from UI- and
     schedule-triggered runs in history. Enforces the user's request-usage quota before starting.
     Dispatched from the profile's default `region` (local when unset), like web-UI and scheduled runs.
-    To pick another region, add history tags or limit the iterations, use `POST /runs`.
+    To pick another region, add history tags, limit the iterations or leave out the profile's
+    `scenarios`, use `POST /runs`.
 
     Args:
         id (int):
@@ -97,7 +98,8 @@ async def asyncio_detailed(
     scripts, and dispatches it. Tagged `triggeredBy=\"api\"` so it can be distinguished from UI- and
     schedule-triggered runs in history. Enforces the user's request-usage quota before starting.
     Dispatched from the profile's default `region` (local when unset), like web-UI and scheduled runs.
-    To pick another region, add history tags or limit the iterations, use `POST /runs`.
+    To pick another region, add history tags, limit the iterations or leave out the profile's
+    `scenarios`, use `POST /runs`.
 
     Args:
         id (int):

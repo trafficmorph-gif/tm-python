@@ -17,6 +17,7 @@ if TYPE_CHECKING:
   from ..models.body_spec import BodySpec
   from ..models.check_rule import CheckRule
   from ..models.http_options import HttpOptions
+  from ..models.profile_scenario import ProfileScenario
   from ..models.run_threshold import RunThreshold
   from ..models.schedule_block import ScheduleBlock
   from ..models.traffic_profile_point_request import TrafficProfilePointRequest
@@ -71,6 +72,12 @@ class ApiProfileRequest:
             iterations (int | Unset): Ends a run once it has done this many iterations (1-10000000), or at `duration` if
                 that comes first; such a run doesn't `loop`. An iteration is one request with its redirects and follow-ups. `0`
                 removes the limit; null keeps the current value (no limit for new profiles).
+            scenarios (list[ProfileScenario] | Unset): Other saved profiles that run together with this one: each run is
+                then a test of several scenarios, this profile's request and curve being the first. The test is one run: it
+                takes one concurrent-run slot, runs in this profile's region and is stored in this profile's history, with the
+                whole test's numbers and each scenario's. Each profile's `thresholds` judge its scenario; those of this profile
+                with `scope: test` judge the whole. At most 7. Such a run doesn't `loop`. Null keeps the current scenarios; `[]`
+                removes them.
             thresholds (list[RunThreshold] | Unset): Pass/fail criteria checked when a run ends, e.g.
                 `[{"metric":"p95","op":"<","value":200}]`. Up to 20. A run that breaks any of them gets `thresholdStatus: FAIL`
                 in its history, and `tm runs start --wait` exits 99. Null keeps the current thresholds; `[]` removes them.
@@ -107,6 +114,7 @@ class ApiProfileRequest:
     think_time_min_ms: int | Unset = UNSET
     think_time_max_ms: int | Unset = UNSET
     iterations: int | Unset = UNSET
+    scenarios: list[ProfileScenario] | Unset = UNSET
     thresholds: list[RunThreshold] | Unset = UNSET
     checks: list[CheckRule] | Unset = UNSET
     http_options: HttpOptions | Unset = UNSET
@@ -122,6 +130,7 @@ class ApiProfileRequest:
         from ..models.body_spec import BodySpec
         from ..models.check_rule import CheckRule
         from ..models.http_options import HttpOptions
+        from ..models.profile_scenario import ProfileScenario
         from ..models.run_threshold import RunThreshold
         from ..models.schedule_block import ScheduleBlock
         from ..models.traffic_profile_point_request import TrafficProfilePointRequest
@@ -191,6 +200,15 @@ class ApiProfileRequest:
         think_time_max_ms = self.think_time_max_ms
 
         iterations = self.iterations
+
+        scenarios: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.scenarios, Unset):
+            scenarios = []
+            for scenarios_item_data in self.scenarios:
+                scenarios_item = scenarios_item_data.to_dict()
+                scenarios.append(scenarios_item)
+
+
 
         thresholds: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.thresholds, Unset):
@@ -271,6 +289,8 @@ class ApiProfileRequest:
             field_dict["thinkTimeMaxMs"] = think_time_max_ms
         if iterations is not UNSET:
             field_dict["iterations"] = iterations
+        if scenarios is not UNSET:
+            field_dict["scenarios"] = scenarios
         if thresholds is not UNSET:
             field_dict["thresholds"] = thresholds
         if checks is not UNSET:
@@ -291,6 +311,7 @@ class ApiProfileRequest:
         from ..models.body_spec import BodySpec
         from ..models.check_rule import CheckRule
         from ..models.http_options import HttpOptions
+        from ..models.profile_scenario import ProfileScenario
         from ..models.run_threshold import RunThreshold
         from ..models.schedule_block import ScheduleBlock
         from ..models.traffic_profile_point_request import TrafficProfilePointRequest
@@ -368,6 +389,18 @@ class ApiProfileRequest:
         think_time_max_ms = d.pop("thinkTimeMaxMs", UNSET)
 
         iterations = d.pop("iterations", UNSET)
+
+        _scenarios = d.pop("scenarios", UNSET)
+        scenarios: list[ProfileScenario] | Unset = UNSET
+        if _scenarios is not UNSET:
+            scenarios = []
+            for scenarios_item_data in _scenarios:
+                scenarios_item = ProfileScenario.from_dict(scenarios_item_data)
+
+
+
+                scenarios.append(scenarios_item)
+
 
         _thresholds = d.pop("thresholds", UNSET)
         thresholds: list[RunThreshold] | Unset = UNSET
@@ -448,6 +481,7 @@ class ApiProfileRequest:
             think_time_min_ms=think_time_min_ms,
             think_time_max_ms=think_time_max_ms,
             iterations=iterations,
+            scenarios=scenarios,
             thresholds=thresholds,
             checks=checks,
             http_options=http_options,
