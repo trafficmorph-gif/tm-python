@@ -61,10 +61,13 @@ class ApiRunStatusResponse:
             checks (list[CheckResult] | Unset): Pass/fail counts so far for each of the profile's checks; empty when it has
                 none.
             end_reason (ApiRunStatusResponseEndReason | Unset): Once the run has ended: `COMPLETED`, or `ABORTED` when an
-                `abortOnFail` threshold stopped it. Null while it runs.
+                `abortOnFail` threshold stopped it or its agents were lost before their `iterations` were done. Null while it
+                runs.
             abort_reason (str | Unset): Why an aborted run stopped, e.g. `p95 was 812.4 ms (limit < 500 ms)`.
             custom_metrics (list[CustomMetricResult] | Unset): The response script's own metrics so far, by name; empty when
                 it recorded none.
+            iterations (int | Unset): The run's iteration limit; it ends once `requestsSent` reaches it, or at
+                `durationSeconds` if that comes first. Null when it has none.
      """
 
     profile_id: int | Unset = UNSET
@@ -91,6 +94,7 @@ class ApiRunStatusResponse:
     end_reason: ApiRunStatusResponseEndReason | Unset = UNSET
     abort_reason: str | Unset = UNSET
     custom_metrics: list[CustomMetricResult] | Unset = UNSET
+    iterations: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -183,6 +187,8 @@ class ApiRunStatusResponse:
 
 
 
+        iterations = self.iterations
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -236,6 +242,8 @@ class ApiRunStatusResponse:
             field_dict["abortReason"] = abort_reason
         if custom_metrics is not UNSET:
             field_dict["customMetrics"] = custom_metrics
+        if iterations is not UNSET:
+            field_dict["iterations"] = iterations
 
         return field_dict
 
@@ -351,6 +359,8 @@ class ApiRunStatusResponse:
                 custom_metrics.append(custom_metrics_item)
 
 
+        iterations = d.pop("iterations", UNSET)
+
         api_run_status_response = cls(
             profile_id=profile_id,
             run_id=run_id,
@@ -376,6 +386,7 @@ class ApiRunStatusResponse:
             end_reason=end_reason,
             abort_reason=abort_reason,
             custom_metrics=custom_metrics,
+            iterations=iterations,
         )
 
 

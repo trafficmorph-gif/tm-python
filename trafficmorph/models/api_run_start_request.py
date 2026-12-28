@@ -29,10 +29,13 @@ class ApiRunStartRequest:
                 profile's default `region` (local when unset). Pass `local` to force in-process dispatch.
             tags (list[str] | Unset): Tags stored on the run's history row, e.g. a release or commit id; filter with `GET
                 /api/v1/history?tag=`. Normalized to lowercase `[a-z0-9._-]`. At most 20 tags of 60 characters.
+            iterations (int | Unset): Ends this run once it has done this many iterations (1-10000000), or at the profile's
+                `duration` if that comes first. Omitted: the profile's `iterations`. `0`: no limit for this run.
      """
 
     region: str | Unset = UNSET
     tags: list[str] | Unset = UNSET
+    iterations: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -48,6 +51,8 @@ class ApiRunStartRequest:
 
 
 
+        iterations = self.iterations
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -57,6 +62,8 @@ class ApiRunStartRequest:
             field_dict["region"] = region
         if tags is not UNSET:
             field_dict["tags"] = tags
+        if iterations is not UNSET:
+            field_dict["iterations"] = iterations
 
         return field_dict
 
@@ -70,9 +77,12 @@ class ApiRunStartRequest:
         tags = cast(list[str], d.pop("tags", UNSET))
 
 
+        iterations = d.pop("iterations", UNSET)
+
         api_run_start_request = cls(
             region=region,
             tags=tags,
+            iterations=iterations,
         )
 
 

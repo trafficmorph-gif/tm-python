@@ -68,6 +68,9 @@ class ApiProfileRequest:
                 keeps the current value (0 for new profiles).
             think_time_max_ms (int | Unset): USERS mode: longest pause between a user's iterations, in ms (0-60000); each
                 pause is picked uniformly between the two. Null keeps the current value.
+            iterations (int | Unset): Ends a run once it has done this many iterations (1-10000000), or at `duration` if
+                that comes first; such a run doesn't `loop`. An iteration is one request with its redirects and follow-ups. `0`
+                removes the limit; null keeps the current value (no limit for new profiles).
             thresholds (list[RunThreshold] | Unset): Pass/fail criteria checked when a run ends, e.g.
                 `[{"metric":"p95","op":"<","value":200}]`. Up to 20. A run that breaks any of them gets `thresholdStatus: FAIL`
                 in its history, and `tm runs start --wait` exits 99. Null keeps the current thresholds; `[]` removes them.
@@ -103,6 +106,7 @@ class ApiProfileRequest:
     load_model: ApiProfileRequestLoadModel | Unset = UNSET
     think_time_min_ms: int | Unset = UNSET
     think_time_max_ms: int | Unset = UNSET
+    iterations: int | Unset = UNSET
     thresholds: list[RunThreshold] | Unset = UNSET
     checks: list[CheckRule] | Unset = UNSET
     http_options: HttpOptions | Unset = UNSET
@@ -186,6 +190,8 @@ class ApiProfileRequest:
 
         think_time_max_ms = self.think_time_max_ms
 
+        iterations = self.iterations
+
         thresholds: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.thresholds, Unset):
             thresholds = []
@@ -263,6 +269,8 @@ class ApiProfileRequest:
             field_dict["thinkTimeMinMs"] = think_time_min_ms
         if think_time_max_ms is not UNSET:
             field_dict["thinkTimeMaxMs"] = think_time_max_ms
+        if iterations is not UNSET:
+            field_dict["iterations"] = iterations
         if thresholds is not UNSET:
             field_dict["thresholds"] = thresholds
         if checks is not UNSET:
@@ -359,6 +367,8 @@ class ApiProfileRequest:
 
         think_time_max_ms = d.pop("thinkTimeMaxMs", UNSET)
 
+        iterations = d.pop("iterations", UNSET)
+
         _thresholds = d.pop("thresholds", UNSET)
         thresholds: list[RunThreshold] | Unset = UNSET
         if _thresholds is not UNSET:
@@ -437,6 +447,7 @@ class ApiProfileRequest:
             load_model=load_model,
             think_time_min_ms=think_time_min_ms,
             think_time_max_ms=think_time_max_ms,
+            iterations=iterations,
             thresholds=thresholds,
             checks=checks,
             http_options=http_options,

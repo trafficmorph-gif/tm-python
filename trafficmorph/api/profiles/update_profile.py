@@ -79,9 +79,9 @@ def sync_detailed(
 
     The schedule block, if present, replaces any existing schedule for the profile; omitting it leaves
     the current schedule untouched. Likewise `variablesSetIds`, `region`, `readinessUrl`,
-    `interpolationMode`, `loadModel`, `thinkTimeMinMs`, `thinkTimeMaxMs`, `thresholds`, `checks`,
-    `httpOptions` and `body` keep their stored values when omitted; every other field is replaced from
-    the body.
+    `interpolationMode`, `loadModel`, `thinkTimeMinMs`, `thinkTimeMaxMs`, `iterations`, `thresholds`,
+    `checks`, `httpOptions` and `body` keep their stored values when omitted; every other field is
+    replaced from the body.
 
     Args:
         id (int):
@@ -134,9 +134,9 @@ async def asyncio_detailed(
 
     The schedule block, if present, replaces any existing schedule for the profile; omitting it leaves
     the current schedule untouched. Likewise `variablesSetIds`, `region`, `readinessUrl`,
-    `interpolationMode`, `loadModel`, `thinkTimeMinMs`, `thinkTimeMaxMs`, `thresholds`, `checks`,
-    `httpOptions` and `body` keep their stored values when omitted; every other field is replaced from
-    the body.
+    `interpolationMode`, `loadModel`, `thinkTimeMinMs`, `thinkTimeMaxMs`, `iterations`, `thresholds`,
+    `checks`, `httpOptions` and `body` keep their stored values when omitted; every other field is
+    replaced from the body.
 
     Args:
         id (int):

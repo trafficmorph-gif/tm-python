@@ -69,7 +69,7 @@ def sync_detailed(
 
     Fields: `_format`, `name`, `duration`, `loop`, `endpointUrl`, `httpMethod`, `requestPayload`,
     `requestHeaders`, `points`, `interpolationMode`, `loadModel`, `thinkTimeMinMs`, `thinkTimeMaxMs`,
-    `thresholds`, `responseScript`, `callbackUrl`, `readinessUrl`, `autoAlertEnabled`,
+    `iterations`, `thresholds`, `responseScript`, `callbackUrl`, `readinessUrl`, `autoAlertEnabled`,
     `autoAlertMinSeverity`, `autoAlertCooldownMinutes`, `autoAlertRecipients`, and `schedule` (`mode`,
     `timezone`, `notifyEmails`, `slots`) only when the profile has one.
 
@@ -112,7 +112,7 @@ def sync(
 
     Fields: `_format`, `name`, `duration`, `loop`, `endpointUrl`, `httpMethod`, `requestPayload`,
     `requestHeaders`, `points`, `interpolationMode`, `loadModel`, `thinkTimeMinMs`, `thinkTimeMaxMs`,
-    `thresholds`, `responseScript`, `callbackUrl`, `readinessUrl`, `autoAlertEnabled`,
+    `iterations`, `thresholds`, `responseScript`, `callbackUrl`, `readinessUrl`, `autoAlertEnabled`,
     `autoAlertMinSeverity`, `autoAlertCooldownMinutes`, `autoAlertRecipients`, and `schedule` (`mode`,
     `timezone`, `notifyEmails`, `slots`) only when the profile has one.
 
@@ -150,7 +150,7 @@ async def asyncio_detailed(
 
     Fields: `_format`, `name`, `duration`, `loop`, `endpointUrl`, `httpMethod`, `requestPayload`,
     `requestHeaders`, `points`, `interpolationMode`, `loadModel`, `thinkTimeMinMs`, `thinkTimeMaxMs`,
-    `thresholds`, `responseScript`, `callbackUrl`, `readinessUrl`, `autoAlertEnabled`,
+    `iterations`, `thresholds`, `responseScript`, `callbackUrl`, `readinessUrl`, `autoAlertEnabled`,
     `autoAlertMinSeverity`, `autoAlertCooldownMinutes`, `autoAlertRecipients`, and `schedule` (`mode`,
     `timezone`, `notifyEmails`, `slots`) only when the profile has one.
 
@@ -193,7 +193,7 @@ async def asyncio(
 
     Fields: `_format`, `name`, `duration`, `loop`, `endpointUrl`, `httpMethod`, `requestPayload`,
     `requestHeaders`, `points`, `interpolationMode`, `loadModel`, `thinkTimeMinMs`, `thinkTimeMaxMs`,
-    `thresholds`, `responseScript`, `callbackUrl`, `readinessUrl`, `autoAlertEnabled`,
+    `iterations`, `thresholds`, `responseScript`, `callbackUrl`, `readinessUrl`, `autoAlertEnabled`,
     `autoAlertMinSeverity`, `autoAlertCooldownMinutes`, `autoAlertRecipients`, and `schedule` (`mode`,
     `timezone`, `notifyEmails`, `slots`) only when the profile has one.
 
