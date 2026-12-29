@@ -51,6 +51,12 @@ class HttpOptions:
                 0.01 has the target record about 1% of the requests, 1 every one of them, which can overload its tracing. Hex
                 digits 9-16 of each trace id are the first 8 of the run's `runId`. A request that sets its own `traceparent`
                 keeps it, and follow-ups to domains you haven't verified get none. Omit it to send no header. Example: 0.01.
+            request_log (int | Unset): Keep up to this many of a run's requests one by one (up to 50000), its follow-ups
+                included, to download with `GET /history/{id}/requests`: time, status, error, latency by phase, bytes, failed
+                checks. A run with more keeps an even sample, in which failed requests are sure of half the places. Headers,
+                bodies and filled-in values are never kept: rows have the profile's own URL with its macros, and the number of
+                the CSV row used. In a test of several scenarios the main profile's value holds for all of them. A run that
+                loops keeps none, as it has no history. 0 or omitted keeps none. Example: 10000.
      """
 
     timeout_ms: int | Unset = UNSET
@@ -59,6 +65,7 @@ class HttpOptions:
     hosts: HttpOptionsHosts | Unset = UNSET
     cookies: HttpOptionsCookies | Unset = UNSET
     trace_sampling: float | Unset = UNSET
+    request_log: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -84,6 +91,8 @@ class HttpOptions:
 
         trace_sampling = self.trace_sampling
 
+        request_log = self.request_log
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -101,6 +110,8 @@ class HttpOptions:
             field_dict["cookies"] = cookies
         if trace_sampling is not UNSET:
             field_dict["traceSampling"] = trace_sampling
+        if request_log is not UNSET:
+            field_dict["requestLog"] = request_log
 
         return field_dict
 
@@ -138,6 +149,8 @@ class HttpOptions:
 
         trace_sampling = d.pop("traceSampling", UNSET)
 
+        request_log = d.pop("requestLog", UNSET)
+
         http_options = cls(
             timeout_ms=timeout_ms,
             max_redirects=max_redirects,
@@ -145,6 +158,7 @@ class HttpOptions:
             hosts=hosts,
             cookies=cookies,
             trace_sampling=trace_sampling,
+            request_log=request_log,
         )
 
 

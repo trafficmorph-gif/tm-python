@@ -47,6 +47,7 @@ from .curve_point import CurvePoint
 from .custom_metric_result import CustomMetricResult
 from .custom_metric_result_values import CustomMetricResultValues
 from .export_profile_response_200 import ExportProfileResponse200
+from .get_run_requests_format import GetRunRequestsFormat
 from .group import Group
 from .group_selection import GroupSelection
 from .histogram_bin import HistogramBin
@@ -165,6 +166,7 @@ __all__ = (
     "CustomMetricResult",
     "CustomMetricResultValues",
     "ExportProfileResponse200",
+    "GetRunRequestsFormat",
     "Group",
     "GroupSelection",
     "HistogramBin",
