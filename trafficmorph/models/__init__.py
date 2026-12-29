@@ -104,6 +104,9 @@ from .scenario_comparison_latency import ScenarioComparisonLatency
 from .scenario_comparison_response_code_comparisons import ScenarioComparisonResponseCodeComparisons
 from .schedule_block import ScheduleBlock
 from .scheduled_run_response import ScheduledRunResponse
+from .script_module_details import ScriptModuleDetails
+from .script_module_info import ScriptModuleInfo
+from .script_module_request import ScriptModuleRequest
 from .skipped_selection import SkippedSelection
 from .slot_input import SlotInput
 from .slot_response import SlotResponse
@@ -225,6 +228,9 @@ __all__ = (
     "ScenarioComparisonResponseCodeComparisons",
     "ScheduleBlock",
     "ScheduledRunResponse",
+    "ScriptModuleDetails",
+    "ScriptModuleInfo",
+    "ScriptModuleRequest",
     "SkippedSelection",
     "SlotInput",
     "SlotResponse",
