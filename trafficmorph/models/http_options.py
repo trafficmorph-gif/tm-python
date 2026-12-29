@@ -14,6 +14,7 @@ from typing import cast
 
 if TYPE_CHECKING:
   from ..models.http_options_hosts import HttpOptionsHosts
+  from ..models.http_options_tags import HttpOptionsTags
 
 
 
@@ -57,6 +58,11 @@ class HttpOptions:
                 bodies and filled-in values are never kept: rows have the profile's own URL with its macros, and the number of
                 the CSV row used. In a test of several scenarios the main profile's value holds for all of them. A run that
                 loops keeps none, as it has no history. 0 or omitted keeps none. Example: 10000.
+            tags (HttpOptionsTags | Unset): Tags of the profile's own request, for thresholds on requests with certain tags
+                (a threshold's `tags`): up to 10, with names of 1-32 letters, digits, _ . or - and values of up to 100
+                characters. They aren't sent. A value may have the macros of the profile's variables and its init script, so
+                each row of an endpoint list can bring its own. `status`, the response's, is always there and can't be set.
+                Follow-ups don't inherit them: the script tags those. Example: {'type': 'api'}.
      """
 
     timeout_ms: int | Unset = UNSET
@@ -66,6 +72,7 @@ class HttpOptions:
     cookies: HttpOptionsCookies | Unset = UNSET
     trace_sampling: float | Unset = UNSET
     request_log: int | Unset = UNSET
+    tags: HttpOptionsTags | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -74,6 +81,7 @@ class HttpOptions:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.http_options_hosts import HttpOptionsHosts
+        from ..models.http_options_tags import HttpOptionsTags
         timeout_ms = self.timeout_ms
 
         max_redirects = self.max_redirects
@@ -92,6 +100,10 @@ class HttpOptions:
         trace_sampling = self.trace_sampling
 
         request_log = self.request_log
+
+        tags: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.tags, Unset):
+            tags = self.tags.to_dict()
 
 
         field_dict: dict[str, Any] = {}
@@ -112,6 +124,8 @@ class HttpOptions:
             field_dict["traceSampling"] = trace_sampling
         if request_log is not UNSET:
             field_dict["requestLog"] = request_log
+        if tags is not UNSET:
+            field_dict["tags"] = tags
 
         return field_dict
 
@@ -120,6 +134,7 @@ class HttpOptions:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.http_options_hosts import HttpOptionsHosts
+        from ..models.http_options_tags import HttpOptionsTags
         d = dict(src_dict)
         timeout_ms = d.pop("timeoutMs", UNSET)
 
@@ -151,6 +166,16 @@ class HttpOptions:
 
         request_log = d.pop("requestLog", UNSET)
 
+        _tags = d.pop("tags", UNSET)
+        tags: HttpOptionsTags | Unset
+        if isinstance(_tags,  Unset):
+            tags = UNSET
+        else:
+            tags = HttpOptionsTags.from_dict(_tags)
+
+
+
+
         http_options = cls(
             timeout_ms=timeout_ms,
             max_redirects=max_redirects,
@@ -159,6 +184,7 @@ class HttpOptions:
             cookies=cookies,
             trace_sampling=trace_sampling,
             request_log=request_log,
+            tags=tags,
         )
 
 

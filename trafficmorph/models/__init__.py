@@ -59,6 +59,7 @@ from .http_auth_request_type import HttpAuthRequestType
 from .http_options import HttpOptions
 from .http_options_cookies import HttpOptionsCookies
 from .http_options_hosts import HttpOptionsHosts
+from .http_options_tags import HttpOptionsTags
 from .import_capture_body import ImportCaptureBody
 from .import_profile_body import ImportProfileBody
 from .import_traffic_profile_response import ImportTrafficProfileResponse
@@ -97,6 +98,7 @@ from .run_threshold import RunThreshold
 from .run_threshold_metric import RunThresholdMetric
 from .run_threshold_op import RunThresholdOp
 from .run_threshold_scope import RunThresholdScope
+from .run_threshold_tags import RunThresholdTags
 from .scenario_comparison import ScenarioComparison
 from .scenario_comparison_latency import ScenarioComparisonLatency
 from .scenario_comparison_response_code_comparisons import ScenarioComparisonResponseCodeComparisons
@@ -178,6 +180,7 @@ __all__ = (
     "HttpOptions",
     "HttpOptionsCookies",
     "HttpOptionsHosts",
+    "HttpOptionsTags",
     "ImportCaptureBody",
     "ImportProfileBody",
     "ImportTrafficProfileResponse",
@@ -216,6 +219,7 @@ __all__ = (
     "RunThresholdMetric",
     "RunThresholdOp",
     "RunThresholdScope",
+    "RunThresholdTags",
     "ScenarioComparison",
     "ScenarioComparisonLatency",
     "ScenarioComparisonResponseCodeComparisons",

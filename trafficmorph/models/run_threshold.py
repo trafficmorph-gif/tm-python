@@ -12,7 +12,10 @@ from ..models.run_threshold_metric import RunThresholdMetric
 from ..models.run_threshold_op import RunThresholdOp
 from ..models.run_threshold_scope import RunThresholdScope
 from ..types import UNSET, Unset
+from typing import cast
 
+if TYPE_CHECKING:
+  from ..models.run_threshold_tags import RunThresholdTags
 
 
 
@@ -45,7 +48,8 @@ class RunThreshold:
                 whatever the script records). Example: 200.
             step (str | Unset): Follow-up step to measure instead of the profile's own request. Only for latency,
                 `errorRate` and `checks`. For `checks`, omit it to count every check, or give a step (`primary` for the
-                profile's request) to count only that step's. Example: checkout.
+                profile's request) to count only that step's. With `tags`, all three read it as `checks` does: omitted, every
+                request that has the tags. Example: checkout.
             check (str | Unset): `checks` only: the name of one check to measure. Example: status-ok.
             abort_on_fail (bool | Unset): Also check while the run is live and stop it as soon as this threshold fails. Not
                 allowed with `avgRps`/`peakRps` or the stat `perSecond`; a `total` or `max` needs `<` or `<=`, as it only rises,
@@ -63,6 +67,13 @@ class RunThreshold:
                 (`scenarios`): omitted, the profile's own scenario; `test`, the whole test. Not with `step`, `check` or
                 `custom`, which belong to one scenario. A run without other scenarios is the whole test, so there it makes no
                 difference.
+            tags (RunThresholdTags | Unset): Measure only the requests that have all of these tags (up to 5). The profile's
+                own request has the tags in `httpOptions.tags`, a follow-up those its script gives it (`tags: {type: 'api'}`),
+                and a value of a custom metric those of the request it was recorded for and its own (`metrics.trend(name, value,
+                tags)`). Values must match exactly. The tag `status` is always there: the response's status, `200`, or its
+                class, `2xx`; not with `errorRate`, which depends on it. Latencies are then percentiles over the whole run,
+                accurate to about 2.5%. Not with `avgRps` and `peakRps`. No request with the tags is no data, so the threshold
+                fails. Example: {'type': 'api'}.
      """
 
     metric: RunThresholdMetric | Unset = UNSET
@@ -75,6 +86,7 @@ class RunThreshold:
     stat: str | Unset = UNSET
     name: str | Unset = UNSET
     scope: RunThresholdScope | Unset = UNSET
+    tags: RunThresholdTags | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -82,6 +94,7 @@ class RunThreshold:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.run_threshold_tags import RunThresholdTags
         metric: str | Unset = UNSET
         if not isinstance(self.metric, Unset):
             metric = self.metric.value
@@ -111,6 +124,10 @@ class RunThreshold:
             scope = self.scope.value
 
 
+        tags: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.tags, Unset):
+            tags = self.tags.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -136,6 +153,8 @@ class RunThreshold:
             field_dict["name"] = name
         if scope is not UNSET:
             field_dict["scope"] = scope
+        if tags is not UNSET:
+            field_dict["tags"] = tags
 
         return field_dict
 
@@ -143,6 +162,7 @@ class RunThreshold:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.run_threshold_tags import RunThresholdTags
         d = dict(src_dict)
         _metric = d.pop("metric", UNSET)
         metric: RunThresholdMetric | Unset
@@ -188,6 +208,16 @@ class RunThreshold:
 
 
 
+        _tags = d.pop("tags", UNSET)
+        tags: RunThresholdTags | Unset
+        if isinstance(_tags,  Unset):
+            tags = UNSET
+        else:
+            tags = RunThresholdTags.from_dict(_tags)
+
+
+
+
         run_threshold = cls(
             metric=metric,
             op=op,
@@ -199,6 +229,7 @@ class RunThreshold:
             stat=stat,
             name=name,
             scope=scope,
+            tags=tags,
         )
 
 
