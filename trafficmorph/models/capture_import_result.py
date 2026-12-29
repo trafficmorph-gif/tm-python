@@ -97,7 +97,7 @@ class CaptureImportResult:
         d = dict(src_dict)
         _created_profiles = d.pop("createdProfiles", UNSET)
         created_profiles: list[CreatedProfile] | Unset = UNSET
-        if _created_profiles is not UNSET:
+        if _created_profiles is not None and _created_profiles is not UNSET:
             created_profiles = []
             for created_profiles_item_data in _created_profiles:
                 created_profiles_item = CreatedProfile.from_dict(created_profiles_item_data)
@@ -111,7 +111,7 @@ class CaptureImportResult:
 
         _skipped_selections = d.pop("skippedSelections", UNSET)
         skipped_selections: list[SkippedSelection] | Unset = UNSET
-        if _skipped_selections is not UNSET:
+        if _skipped_selections is not None and _skipped_selections is not UNSET:
             skipped_selections = []
             for skipped_selections_item_data in _skipped_selections:
                 skipped_selections_item = SkippedSelection.from_dict(skipped_selections_item_data)

@@ -95,7 +95,7 @@ class BootstrapResult:
         d = dict(src_dict)
         _bins = d.pop("bins", UNSET)
         bins: list[HistogramBin] | Unset = UNSET
-        if _bins is not UNSET:
+        if _bins is not None and _bins is not UNSET:
             bins = []
             for bins_item_data in _bins:
                 bins_item = HistogramBin.from_dict(bins_item_data)

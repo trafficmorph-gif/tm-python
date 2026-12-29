@@ -166,7 +166,7 @@ class RunThreshold:
         d = dict(src_dict)
         _metric = d.pop("metric", UNSET)
         metric: RunThresholdMetric | Unset
-        if isinstance(_metric,  Unset):
+        if _metric is None or isinstance(_metric, Unset):
             metric = UNSET
         else:
             metric = RunThresholdMetric(_metric)
@@ -176,7 +176,7 @@ class RunThreshold:
 
         _op = d.pop("op", UNSET)
         op: RunThresholdOp | Unset
-        if isinstance(_op,  Unset):
+        if _op is None or isinstance(_op, Unset):
             op = UNSET
         else:
             op = RunThresholdOp(_op)
@@ -200,7 +200,7 @@ class RunThreshold:
 
         _scope = d.pop("scope", UNSET)
         scope: RunThresholdScope | Unset
-        if isinstance(_scope,  Unset):
+        if _scope is None or isinstance(_scope, Unset):
             scope = UNSET
         else:
             scope = RunThresholdScope(_scope)
@@ -210,7 +210,7 @@ class RunThreshold:
 
         _tags = d.pop("tags", UNSET)
         tags: RunThresholdTags | Unset
-        if isinstance(_tags,  Unset):
+        if _tags is None or isinstance(_tags, Unset):
             tags = UNSET
         else:
             tags = RunThresholdTags.from_dict(_tags)

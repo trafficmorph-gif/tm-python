@@ -156,7 +156,7 @@ class ApiAccountResponse:
         d = dict(src_dict)
         _deployment_mode = d.pop("deploymentMode", UNSET)
         deployment_mode: ApiAccountResponseDeploymentMode | Unset
-        if isinstance(_deployment_mode,  Unset):
+        if _deployment_mode is None or isinstance(_deployment_mode, Unset):
             deployment_mode = UNSET
         else:
             deployment_mode = ApiAccountResponseDeploymentMode(_deployment_mode)
@@ -166,7 +166,7 @@ class ApiAccountResponse:
 
         _subscription_type = d.pop("subscriptionType", UNSET)
         subscription_type: ApiAccountResponseSubscriptionType | Unset
-        if isinstance(_subscription_type,  Unset):
+        if _subscription_type is None or isinstance(_subscription_type, Unset):
             subscription_type = UNSET
         else:
             subscription_type = ApiAccountResponseSubscriptionType(_subscription_type)
@@ -176,7 +176,7 @@ class ApiAccountResponse:
 
         _subscription_status = d.pop("subscriptionStatus", UNSET)
         subscription_status: ApiAccountResponseSubscriptionStatus | Unset
-        if isinstance(_subscription_status,  Unset):
+        if _subscription_status is None or isinstance(_subscription_status, Unset):
             subscription_status = UNSET
         else:
             subscription_status = ApiAccountResponseSubscriptionStatus(_subscription_status)
@@ -228,7 +228,7 @@ class ApiAccountResponse:
 
         _limits = d.pop("limits", UNSET)
         limits: AccountLimits | Unset
-        if isinstance(_limits,  Unset):
+        if _limits is None or isinstance(_limits, Unset):
             limits = UNSET
         else:
             limits = AccountLimits.from_dict(_limits)
@@ -238,7 +238,7 @@ class ApiAccountResponse:
 
         _usage = d.pop("usage", UNSET)
         usage: AccountUsage | Unset
-        if isinstance(_usage,  Unset):
+        if _usage is None or isinstance(_usage, Unset):
             usage = UNSET
         else:
             usage = AccountUsage.from_dict(_usage)
@@ -248,7 +248,7 @@ class ApiAccountResponse:
 
         _features = d.pop("features", UNSET)
         features: AccountFeatures | Unset
-        if isinstance(_features,  Unset):
+        if _features is None or isinstance(_features, Unset):
             features = UNSET
         else:
             features = AccountFeatures.from_dict(_features)

@@ -280,7 +280,7 @@ class ApiRunStatusResponse:
 
         _status = d.pop("status", UNSET)
         status: ApiRunStatusResponseStatus | Unset
-        if isinstance(_status,  Unset):
+        if _status is None or isinstance(_status, Unset):
             status = UNSET
         else:
             status = ApiRunStatusResponseStatus(_status)
@@ -298,7 +298,7 @@ class ApiRunStatusResponse:
 
         _response_code_counts = d.pop("responseCodeCounts", UNSET)
         response_code_counts: ApiRunStatusResponseResponseCodeCounts | Unset
-        if isinstance(_response_code_counts,  Unset):
+        if _response_code_counts is None or isinstance(_response_code_counts, Unset):
             response_code_counts = UNSET
         else:
             response_code_counts = ApiRunStatusResponseResponseCodeCounts.from_dict(_response_code_counts)
@@ -310,7 +310,7 @@ class ApiRunStatusResponse:
 
         _recent_buckets = d.pop("recentBuckets", UNSET)
         recent_buckets: list[RunStatusBucket] | Unset = UNSET
-        if _recent_buckets is not UNSET:
+        if _recent_buckets is not None and _recent_buckets is not UNSET:
             recent_buckets = []
             for recent_buckets_item_data in _recent_buckets:
                 recent_buckets_item = RunStatusBucket.from_dict(recent_buckets_item_data)
@@ -343,7 +343,7 @@ class ApiRunStatusResponse:
 
         _checks = d.pop("checks", UNSET)
         checks: list[CheckResult] | Unset = UNSET
-        if _checks is not UNSET:
+        if _checks is not None and _checks is not UNSET:
             checks = []
             for checks_item_data in _checks:
                 checks_item = CheckResult.from_dict(checks_item_data)
@@ -355,7 +355,7 @@ class ApiRunStatusResponse:
 
         _end_reason = d.pop("endReason", UNSET)
         end_reason: ApiRunStatusResponseEndReason | Unset
-        if isinstance(_end_reason,  Unset):
+        if _end_reason is None or isinstance(_end_reason, Unset):
             end_reason = UNSET
         else:
             end_reason = ApiRunStatusResponseEndReason(_end_reason)
@@ -367,7 +367,7 @@ class ApiRunStatusResponse:
 
         _custom_metrics = d.pop("customMetrics", UNSET)
         custom_metrics: list[CustomMetricResult] | Unset = UNSET
-        if _custom_metrics is not UNSET:
+        if _custom_metrics is not None and _custom_metrics is not UNSET:
             custom_metrics = []
             for custom_metrics_item_data in _custom_metrics:
                 custom_metrics_item = CustomMetricResult.from_dict(custom_metrics_item_data)
@@ -381,7 +381,7 @@ class ApiRunStatusResponse:
 
         _scenarios = d.pop("scenarios", UNSET)
         scenarios: list[RunScenarioResult] | Unset = UNSET
-        if _scenarios is not UNSET:
+        if _scenarios is not None and _scenarios is not UNSET:
             scenarios = []
             for scenarios_item_data in _scenarios:
                 scenarios_item = RunScenarioResult.from_dict(scenarios_item_data)

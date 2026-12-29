@@ -139,7 +139,7 @@ class Group:
 
         _curve = d.pop("curve", UNSET)
         curve: list[CurvePoint] | Unset = UNSET
-        if _curve is not UNSET:
+        if _curve is not None and _curve is not UNSET:
             curve = []
             for curve_item_data in _curve:
                 curve_item = CurvePoint.from_dict(curve_item_data)
@@ -151,7 +151,7 @@ class Group:
 
         _variables = d.pop("variables", UNSET)
         variables: list[Variable] | Unset = UNSET
-        if _variables is not UNSET:
+        if _variables is not None and _variables is not UNSET:
             variables = []
             for variables_item_data in _variables:
                 variables_item = Variable.from_dict(variables_item_data)

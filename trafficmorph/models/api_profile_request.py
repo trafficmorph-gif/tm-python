@@ -366,7 +366,7 @@ class ApiProfileRequest:
 
         _interpolation_mode = d.pop("interpolationMode", UNSET)
         interpolation_mode: ApiProfileRequestInterpolationMode | Unset
-        if isinstance(_interpolation_mode,  Unset):
+        if _interpolation_mode is None or isinstance(_interpolation_mode, Unset):
             interpolation_mode = UNSET
         else:
             interpolation_mode = ApiProfileRequestInterpolationMode(_interpolation_mode)
@@ -376,7 +376,7 @@ class ApiProfileRequest:
 
         _load_model = d.pop("loadModel", UNSET)
         load_model: ApiProfileRequestLoadModel | Unset
-        if isinstance(_load_model,  Unset):
+        if _load_model is None or isinstance(_load_model, Unset):
             load_model = UNSET
         else:
             load_model = ApiProfileRequestLoadModel(_load_model)
@@ -392,7 +392,7 @@ class ApiProfileRequest:
 
         _scenarios = d.pop("scenarios", UNSET)
         scenarios: list[ProfileScenario] | Unset = UNSET
-        if _scenarios is not UNSET:
+        if _scenarios is not None and _scenarios is not UNSET:
             scenarios = []
             for scenarios_item_data in _scenarios:
                 scenarios_item = ProfileScenario.from_dict(scenarios_item_data)
@@ -404,7 +404,7 @@ class ApiProfileRequest:
 
         _thresholds = d.pop("thresholds", UNSET)
         thresholds: list[RunThreshold] | Unset = UNSET
-        if _thresholds is not UNSET:
+        if _thresholds is not None and _thresholds is not UNSET:
             thresholds = []
             for thresholds_item_data in _thresholds:
                 thresholds_item = RunThreshold.from_dict(thresholds_item_data)
@@ -416,7 +416,7 @@ class ApiProfileRequest:
 
         _checks = d.pop("checks", UNSET)
         checks: list[CheckRule] | Unset = UNSET
-        if _checks is not UNSET:
+        if _checks is not None and _checks is not UNSET:
             checks = []
             for checks_item_data in _checks:
                 checks_item = CheckRule.from_dict(checks_item_data)
@@ -428,7 +428,7 @@ class ApiProfileRequest:
 
         _http_options = d.pop("httpOptions", UNSET)
         http_options: HttpOptions | Unset
-        if isinstance(_http_options,  Unset):
+        if _http_options is None or isinstance(_http_options, Unset):
             http_options = UNSET
         else:
             http_options = HttpOptions.from_dict(_http_options)
@@ -438,7 +438,7 @@ class ApiProfileRequest:
 
         _body = d.pop("body", UNSET)
         body: BodySpec | Unset
-        if isinstance(_body,  Unset):
+        if _body is None or isinstance(_body, Unset):
             body = UNSET
         else:
             body = BodySpec.from_dict(_body)
@@ -448,7 +448,7 @@ class ApiProfileRequest:
 
         _schedule = d.pop("schedule", UNSET)
         schedule: ScheduleBlock | Unset
-        if isinstance(_schedule,  Unset):
+        if _schedule is None or isinstance(_schedule, Unset):
             schedule = UNSET
         else:
             schedule = ScheduleBlock.from_dict(_schedule)

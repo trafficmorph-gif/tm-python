@@ -100,7 +100,7 @@ class ApiRunStartRequest:
 
         _scenarios = d.pop("scenarios", UNSET)
         scenarios: list[ProfileScenario] | Unset = UNSET
-        if _scenarios is not UNSET:
+        if _scenarios is not None and _scenarios is not UNSET:
             scenarios = []
             for scenarios_item_data in _scenarios:
                 scenarios_item = ProfileScenario.from_dict(scenarios_item_data)

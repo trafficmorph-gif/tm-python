@@ -120,7 +120,7 @@ class RunSummary:
 
         _started_at = d.pop("startedAt", UNSET)
         started_at: datetime.datetime | Unset
-        if isinstance(_started_at,  Unset):
+        if _started_at is None or isinstance(_started_at, Unset):
             started_at = UNSET
         else:
             started_at = isoparse(_started_at)

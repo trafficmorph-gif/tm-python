@@ -90,7 +90,7 @@ class SlotResponse:
 
         _last_fired_at = d.pop("lastFiredAt", UNSET)
         last_fired_at: datetime.datetime | Unset
-        if isinstance(_last_fired_at,  Unset):
+        if _last_fired_at is None or isinstance(_last_fired_at, Unset):
             last_fired_at = UNSET
         else:
             last_fired_at = isoparse(_last_fired_at)

@@ -114,7 +114,7 @@ class CaptureSourceResponse:
 
         _kind = d.pop("kind", UNSET)
         kind: CaptureSourceResponseKind | Unset
-        if isinstance(_kind,  Unset):
+        if _kind is None or isinstance(_kind, Unset):
             kind = UNSET
         else:
             kind = CaptureSourceResponseKind(_kind)
@@ -126,7 +126,7 @@ class CaptureSourceResponse:
 
         _last_listed_at = d.pop("lastListedAt", UNSET)
         last_listed_at: datetime.datetime | Unset
-        if isinstance(_last_listed_at,  Unset):
+        if _last_listed_at is None or isinstance(_last_listed_at, Unset):
             last_listed_at = UNSET
         else:
             last_listed_at = isoparse(_last_listed_at)
@@ -138,7 +138,7 @@ class CaptureSourceResponse:
 
         _created_at = d.pop("createdAt", UNSET)
         created_at: datetime.datetime | Unset
-        if isinstance(_created_at,  Unset):
+        if _created_at is None or isinstance(_created_at, Unset):
             created_at = UNSET
         else:
             created_at = isoparse(_created_at)
@@ -148,7 +148,7 @@ class CaptureSourceResponse:
 
         _updated_at = d.pop("updatedAt", UNSET)
         updated_at: datetime.datetime | Unset
-        if isinstance(_updated_at,  Unset):
+        if _updated_at is None or isinstance(_updated_at, Unset):
             updated_at = UNSET
         else:
             updated_at = isoparse(_updated_at)

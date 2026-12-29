@@ -77,7 +77,7 @@ class MetricsExportStatus:
         d = dict(src_dict)
         _state = d.pop("state", UNSET)
         state: MetricsExportStatusState | Unset
-        if isinstance(_state,  Unset):
+        if _state is None or isinstance(_state, Unset):
             state = UNSET
         else:
             state = MetricsExportStatusState(_state)
@@ -89,7 +89,7 @@ class MetricsExportStatus:
 
         _last_success_at = d.pop("lastSuccessAt", UNSET)
         last_success_at: datetime.datetime | Unset
-        if isinstance(_last_success_at,  Unset):
+        if _last_success_at is None or isinstance(_last_success_at, Unset):
             last_success_at = UNSET
         else:
             last_success_at = isoparse(_last_success_at)

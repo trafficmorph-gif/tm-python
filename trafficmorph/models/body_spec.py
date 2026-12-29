@@ -84,7 +84,7 @@ class BodySpec:
         d = dict(src_dict)
         _mode = d.pop("mode", UNSET)
         mode: BodySpecMode | Unset
-        if isinstance(_mode,  Unset):
+        if _mode is None or isinstance(_mode, Unset):
             mode = UNSET
         else:
             mode = BodySpecMode(_mode)
@@ -94,7 +94,7 @@ class BodySpec:
 
         _parts = d.pop("parts", UNSET)
         parts: list[BodyPart] | Unset = UNSET
-        if _parts is not UNSET:
+        if _parts is not None and _parts is not UNSET:
             parts = []
             for parts_item_data in _parts:
                 parts_item = BodyPart.from_dict(parts_item_data)

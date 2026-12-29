@@ -118,6 +118,16 @@ regen-client: tools-venv
 		trafficmorph/__init__.py > trafficmorph/__init__.py.tmp
 	@mv trafficmorph/__init__.py.tmp trafficmorph/__init__.py
 	@cat _wrapper_init_block.py.in >> trafficmorph/__init__.py
+	# Post-step: the server sends null for what a profile or run doesn't
+	# have, and the spec can't tell the generator so. Its from_dict then
+	# passes that null to a nested model, an enum or a loop and raises, so
+	# read it there as a missing field. (`_x` is the raw value in
+	# from_dict; to_dict's checks have no underscore.)
+	# tests/test_nulls.py fails if this step is lost.
+	@find trafficmorph/models -name '*.py' -exec sed -i.bak -E \
+		-e 's/^( +if )isinstance\((_[a-z0-9_]+), +Unset\):$$/\1\2 is None or isinstance(\2, Unset):/' \
+		-e 's/^( +if )(_[a-z0-9_]+) is not UNSET:$$/\1\2 is not None and \2 is not UNSET:/' {} +
+	@find trafficmorph/models -name '*.py.bak' -delete
 
 build: install
 	$(VENV_RUN)/bin/pip install --quiet build

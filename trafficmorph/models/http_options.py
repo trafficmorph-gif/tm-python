@@ -144,7 +144,7 @@ class HttpOptions:
 
         _hosts = d.pop("hosts", UNSET)
         hosts: HttpOptionsHosts | Unset
-        if isinstance(_hosts,  Unset):
+        if _hosts is None or isinstance(_hosts, Unset):
             hosts = UNSET
         else:
             hosts = HttpOptionsHosts.from_dict(_hosts)
@@ -154,7 +154,7 @@ class HttpOptions:
 
         _cookies = d.pop("cookies", UNSET)
         cookies: HttpOptionsCookies | Unset
-        if isinstance(_cookies,  Unset):
+        if _cookies is None or isinstance(_cookies, Unset):
             cookies = UNSET
         else:
             cookies = HttpOptionsCookies(_cookies)
@@ -168,7 +168,7 @@ class HttpOptions:
 
         _tags = d.pop("tags", UNSET)
         tags: HttpOptionsTags | Unset
-        if isinstance(_tags,  Unset):
+        if _tags is None or isinstance(_tags, Unset):
             tags = UNSET
         else:
             tags = HttpOptionsTags.from_dict(_tags)

@@ -112,7 +112,7 @@ class ApiHistoryFiltersResponse:
         d = dict(src_dict)
         _profiles = d.pop("profiles", UNSET)
         profiles: list[HistoryProfileOption] | Unset = UNSET
-        if _profiles is not UNSET:
+        if _profiles is not None and _profiles is not UNSET:
             profiles = []
             for profiles_item_data in _profiles:
                 profiles_item = HistoryProfileOption.from_dict(profiles_item_data)

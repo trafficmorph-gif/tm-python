@@ -110,7 +110,7 @@ class ScheduledRunResponse:
 
         _slots = d.pop("slots", UNSET)
         slots: list[SlotResponse] | Unset = UNSET
-        if _slots is not UNSET:
+        if _slots is not None and _slots is not UNSET:
             slots = []
             for slots_item_data in _slots:
                 slots_item = SlotResponse.from_dict(slots_item_data)

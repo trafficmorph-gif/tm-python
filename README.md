@@ -30,7 +30,7 @@ expose both sync and async call styles.
 pip install trafficmorph
 
 # Reproducible builds (CI / production) — pin to an exact version.
-pip install 'trafficmorph==0.3.8'
+pip install 'trafficmorph==0.3.9'
 ```
 
 ## Prerequisites
@@ -97,7 +97,7 @@ else:
     raise SystemExit(f"unexpected status {resp.status_code}: {resp.content!r}")
 ```
 
-The `*.from_dict` classmethod on every model handles the OpenAPI optional-field semantics — missing fields become `attrs.NOTHING` so you don't get surprise `KeyError`s.
+The `*.from_dict` classmethod on every model handles optional fields: a missing one becomes `trafficmorph.types.UNSET` instead of raising a `KeyError`, and so does an object, list, date or enum the server sends as `null`. A plain value that is `null` is `None`. `UNSET` and `None` are both falsy, so `if p.region:` covers either. Up to 0.3.8, `from_dict` raised on such a `null`, so a profile without a client certificate, for one, couldn't be decoded.
 
 For status-code branching alone (without decoding), use `resp.status_code`. `resp.content` is the raw bytes; `resp.headers` is the response headers.
 
@@ -233,13 +233,14 @@ Endpoint coverage matches the server's `/api/v1` endpoints 1:1:
 |---|---|
 | `trafficmorph.api.profiles` | `list_profiles`, `create_profile`, `get_profile`, `update_profile`, `replace_thresholds`, `replace_checks`, `delete_profile`, `delete_schedule`, `export_profile`, `import_profile`, `set_http_auth`, `remove_http_auth`, `set_client_certificate`, `remove_client_certificate`, `list_profile_files`, `put_profile_file`, `delete_profile_file` |
 | `trafficmorph.api.account` | `get_account` |
-| `trafficmorph.api.runs` | `start`, `start_run` (with region / tags), `get_run_status`, `stop`, `pause`, `resume` |
-| `trafficmorph.api.history` | `list_history`, `list_history_filters`, `get_history_item`, `compare_runs`, `delete_run` |
+| `trafficmorph.api.runs` | `start`, `start_run` (with region, tags, iterations or scenarios), `get_run_status`, `stop`, `pause`, `resume` |
+| `trafficmorph.api.history` | `list_history`, `list_history_filters`, `get_history_item`, `get_run_requests`, `compare_runs`, `delete_run` |
 | `trafficmorph.api.regions` | `list_regions` |
 | `trafficmorph.api.domains` | `list_domains`, `add`, `verify_dns`, `verify_http`, `remove` |
 | `trafficmorph.api.captures` | `analyse`, `import_capture`, `analyse_remote_capture`, `import_remote_capture` |
 | `trafficmorph.api.capture_sources` | `list_capture_sources`, `list_capture_source_files` |
 | `trafficmorph.api.variables_sets` | `list_variables_sets`, `create`, `get`, `rename`, `change_mode`, `delete` |
+| `trafficmorph.api.script_modules` | `list_script_modules`, `get_script_module`, `put_script_module`, `delete_script_module` |
 | `trafficmorph.api.metrics_export` | `get_metrics_export`, `save_metrics_export`, `test_metrics_export`, `delete_metrics_export` |
 
 ## Versioning

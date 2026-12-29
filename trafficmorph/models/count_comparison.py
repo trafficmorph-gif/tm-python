@@ -84,7 +84,7 @@ class CountComparison:
 
         _bootstrap = d.pop("bootstrap", UNSET)
         bootstrap: BootstrapResult | Unset
-        if isinstance(_bootstrap,  Unset):
+        if _bootstrap is None or isinstance(_bootstrap, Unset):
             bootstrap = UNSET
         else:
             bootstrap = BootstrapResult.from_dict(_bootstrap)

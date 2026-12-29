@@ -118,7 +118,7 @@ class VerifiedDomainResponse:
 
         _verified_at = d.pop("verifiedAt", UNSET)
         verified_at: datetime.datetime | Unset
-        if isinstance(_verified_at,  Unset):
+        if _verified_at is None or isinstance(_verified_at, Unset):
             verified_at = UNSET
         else:
             verified_at = isoparse(_verified_at)
@@ -128,7 +128,7 @@ class VerifiedDomainResponse:
 
         _created_at = d.pop("createdAt", UNSET)
         created_at: datetime.datetime | Unset
-        if isinstance(_created_at,  Unset):
+        if _created_at is None or isinstance(_created_at, Unset):
             created_at = UNSET
         else:
             created_at = isoparse(_created_at)

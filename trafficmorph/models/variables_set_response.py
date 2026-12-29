@@ -120,7 +120,7 @@ class VariablesSetResponse:
 
         _mode = d.pop("mode", UNSET)
         mode: VariablesSetResponseMode | Unset
-        if isinstance(_mode,  Unset):
+        if _mode is None or isinstance(_mode, Unset):
             mode = UNSET
         else:
             mode = VariablesSetResponseMode(_mode)
@@ -139,7 +139,7 @@ class VariablesSetResponse:
 
         _created_at = d.pop("createdAt", UNSET)
         created_at: datetime.datetime | Unset
-        if isinstance(_created_at,  Unset):
+        if _created_at is None or isinstance(_created_at, Unset):
             created_at = UNSET
         else:
             created_at = isoparse(_created_at)
@@ -149,7 +149,7 @@ class VariablesSetResponse:
 
         _updated_at = d.pop("updatedAt", UNSET)
         updated_at: datetime.datetime | Unset
-        if isinstance(_updated_at,  Unset):
+        if _updated_at is None or isinstance(_updated_at, Unset):
             updated_at = UNSET
         else:
             updated_at = isoparse(_updated_at)

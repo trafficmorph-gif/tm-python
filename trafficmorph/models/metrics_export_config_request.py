@@ -95,7 +95,7 @@ class MetricsExportConfigRequest:
 
         _headers = d.pop("headers", UNSET)
         headers: MetricsExportConfigRequestHeaders | Unset
-        if isinstance(_headers,  Unset):
+        if _headers is None or isinstance(_headers, Unset):
             headers = UNSET
         else:
             headers = MetricsExportConfigRequestHeaders.from_dict(_headers)
@@ -107,7 +107,7 @@ class MetricsExportConfigRequest:
 
         _temporality = d.pop("temporality", UNSET)
         temporality: MetricsExportConfigRequestTemporality | Unset
-        if isinstance(_temporality,  Unset):
+        if _temporality is None or isinstance(_temporality, Unset):
             temporality = UNSET
         else:
             temporality = MetricsExportConfigRequestTemporality(_temporality)

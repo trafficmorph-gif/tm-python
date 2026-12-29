@@ -94,7 +94,7 @@ class CustomMetricResult:
 
         _values = d.pop("values", UNSET)
         values: CustomMetricResultValues | Unset
-        if isinstance(_values,  Unset):
+        if _values is None or isinstance(_values, Unset):
             values = UNSET
         else:
             values = CustomMetricResultValues.from_dict(_values)

@@ -100,7 +100,7 @@ class ClientCertificateInfo:
 
         _not_before = d.pop("notBefore", UNSET)
         not_before: datetime.datetime | Unset
-        if isinstance(_not_before,  Unset):
+        if _not_before is None or isinstance(_not_before, Unset):
             not_before = UNSET
         else:
             not_before = isoparse(_not_before)
@@ -110,7 +110,7 @@ class ClientCertificateInfo:
 
         _not_after = d.pop("notAfter", UNSET)
         not_after: datetime.datetime | Unset
-        if isinstance(_not_after,  Unset):
+        if _not_after is None or isinstance(_not_after, Unset):
             not_after = UNSET
         else:
             not_after = isoparse(_not_after)

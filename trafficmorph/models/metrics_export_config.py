@@ -124,7 +124,7 @@ class MetricsExportConfig:
 
         _temporality = d.pop("temporality", UNSET)
         temporality: MetricsExportConfigTemporality | Unset
-        if isinstance(_temporality,  Unset):
+        if _temporality is None or isinstance(_temporality, Unset):
             temporality = UNSET
         else:
             temporality = MetricsExportConfigTemporality(_temporality)
@@ -136,7 +136,7 @@ class MetricsExportConfig:
 
         _status = d.pop("status", UNSET)
         status: MetricsExportStatus | Unset
-        if isinstance(_status,  Unset):
+        if _status is None or isinstance(_status, Unset):
             status = UNSET
         else:
             status = MetricsExportStatus.from_dict(_status)

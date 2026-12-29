@@ -76,7 +76,7 @@ class CaptureAnalysisResponse:
         d = dict(src_dict)
         _stats = d.pop("stats", UNSET)
         stats: Stats | Unset
-        if isinstance(_stats,  Unset):
+        if _stats is None or isinstance(_stats, Unset):
             stats = UNSET
         else:
             stats = Stats.from_dict(_stats)
@@ -86,7 +86,7 @@ class CaptureAnalysisResponse:
 
         _groups = d.pop("groups", UNSET)
         groups: list[Group] | Unset = UNSET
-        if _groups is not UNSET:
+        if _groups is not None and _groups is not UNSET:
             groups = []
             for groups_item_data in _groups:
                 groups_item = Group.from_dict(groups_item_data)

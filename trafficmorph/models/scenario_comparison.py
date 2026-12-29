@@ -117,7 +117,7 @@ class ScenarioComparison:
 
         _run_a = d.pop("runA", UNSET)
         run_a: RunSummary | Unset
-        if isinstance(_run_a,  Unset):
+        if _run_a is None or isinstance(_run_a, Unset):
             run_a = UNSET
         else:
             run_a = RunSummary.from_dict(_run_a)
@@ -127,7 +127,7 @@ class ScenarioComparison:
 
         _run_b = d.pop("runB", UNSET)
         run_b: RunSummary | Unset
-        if isinstance(_run_b,  Unset):
+        if _run_b is None or isinstance(_run_b, Unset):
             run_b = UNSET
         else:
             run_b = RunSummary.from_dict(_run_b)
@@ -137,7 +137,7 @@ class ScenarioComparison:
 
         _latency = d.pop("latency", UNSET)
         latency: ScenarioComparisonLatency | Unset
-        if isinstance(_latency,  Unset):
+        if _latency is None or isinstance(_latency, Unset):
             latency = UNSET
         else:
             latency = ScenarioComparisonLatency.from_dict(_latency)
@@ -147,7 +147,7 @@ class ScenarioComparison:
 
         _success_comparison = d.pop("successComparison", UNSET)
         success_comparison: CountComparison | Unset
-        if isinstance(_success_comparison,  Unset):
+        if _success_comparison is None or isinstance(_success_comparison, Unset):
             success_comparison = UNSET
         else:
             success_comparison = CountComparison.from_dict(_success_comparison)
@@ -157,7 +157,7 @@ class ScenarioComparison:
 
         _error_comparison = d.pop("errorComparison", UNSET)
         error_comparison: CountComparison | Unset
-        if isinstance(_error_comparison,  Unset):
+        if _error_comparison is None or isinstance(_error_comparison, Unset):
             error_comparison = UNSET
         else:
             error_comparison = CountComparison.from_dict(_error_comparison)
@@ -167,7 +167,7 @@ class ScenarioComparison:
 
         _response_code_comparisons = d.pop("responseCodeComparisons", UNSET)
         response_code_comparisons: ScenarioComparisonResponseCodeComparisons | Unset
-        if isinstance(_response_code_comparisons,  Unset):
+        if _response_code_comparisons is None or isinstance(_response_code_comparisons, Unset):
             response_code_comparisons = UNSET
         else:
             response_code_comparisons = ScenarioComparisonResponseCodeComparisons.from_dict(_response_code_comparisons)

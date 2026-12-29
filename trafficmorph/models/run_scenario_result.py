@@ -256,7 +256,7 @@ class RunScenarioResult:
 
         _status = d.pop("status", UNSET)
         status: RunScenarioResultStatus | Unset
-        if isinstance(_status,  Unset):
+        if _status is None or isinstance(_status, Unset):
             status = UNSET
         else:
             status = RunScenarioResultStatus(_status)
@@ -270,7 +270,7 @@ class RunScenarioResult:
 
         _load_model = d.pop("loadModel", UNSET)
         load_model: RunScenarioResultLoadModel | Unset
-        if isinstance(_load_model,  Unset):
+        if _load_model is None or isinstance(_load_model, Unset):
             load_model = UNSET
         else:
             load_model = RunScenarioResultLoadModel(_load_model)
@@ -294,7 +294,7 @@ class RunScenarioResult:
 
         _response_codes = d.pop("responseCodes", UNSET)
         response_codes: RunScenarioResultResponseCodes | Unset
-        if isinstance(_response_codes,  Unset):
+        if _response_codes is None or isinstance(_response_codes, Unset):
             response_codes = UNSET
         else:
             response_codes = RunScenarioResultResponseCodes.from_dict(_response_codes)
@@ -304,7 +304,7 @@ class RunScenarioResult:
 
         _latency_quantiles = d.pop("latencyQuantiles", UNSET)
         latency_quantiles: RunScenarioResultLatencyQuantiles | Unset
-        if isinstance(_latency_quantiles,  Unset):
+        if _latency_quantiles is None or isinstance(_latency_quantiles, Unset):
             latency_quantiles = UNSET
         else:
             latency_quantiles = RunScenarioResultLatencyQuantiles.from_dict(_latency_quantiles)
@@ -316,7 +316,7 @@ class RunScenarioResult:
 
         _end_reason = d.pop("endReason", UNSET)
         end_reason: RunScenarioResultEndReason | Unset
-        if isinstance(_end_reason,  Unset):
+        if _end_reason is None or isinstance(_end_reason, Unset):
             end_reason = UNSET
         else:
             end_reason = RunScenarioResultEndReason(_end_reason)
@@ -328,7 +328,7 @@ class RunScenarioResult:
 
         _threshold_status = d.pop("thresholdStatus", UNSET)
         threshold_status: RunScenarioResultThresholdStatus | Unset
-        if isinstance(_threshold_status,  Unset):
+        if _threshold_status is None or isinstance(_threshold_status, Unset):
             threshold_status = UNSET
         else:
             threshold_status = RunScenarioResultThresholdStatus(_threshold_status)
@@ -338,7 +338,7 @@ class RunScenarioResult:
 
         _rps_series = d.pop("rpsSeries", UNSET)
         rps_series: list[RunScenarioResultRpsSeriesItem] | Unset = UNSET
-        if _rps_series is not UNSET:
+        if _rps_series is not None and _rps_series is not UNSET:
             rps_series = []
             for rps_series_item_data in _rps_series:
                 rps_series_item = RunScenarioResultRpsSeriesItem.from_dict(rps_series_item_data)
@@ -350,7 +350,7 @@ class RunScenarioResult:
 
         _latency_series = d.pop("latencySeries", UNSET)
         latency_series: list[RunScenarioResultLatencySeriesItem] | Unset = UNSET
-        if _latency_series is not UNSET:
+        if _latency_series is not None and _latency_series is not UNSET:
             latency_series = []
             for latency_series_item_data in _latency_series:
                 latency_series_item = RunScenarioResultLatencySeriesItem.from_dict(latency_series_item_data)
@@ -362,7 +362,7 @@ class RunScenarioResult:
 
         _users_series = d.pop("usersSeries", UNSET)
         users_series: list[RunScenarioResultUsersSeriesItem] | Unset = UNSET
-        if _users_series is not UNSET:
+        if _users_series is not None and _users_series is not UNSET:
             users_series = []
             for users_series_item_data in _users_series:
                 users_series_item = RunScenarioResultUsersSeriesItem.from_dict(users_series_item_data)

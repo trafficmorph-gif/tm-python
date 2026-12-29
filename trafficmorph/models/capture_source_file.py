@@ -77,7 +77,7 @@ class CaptureSourceFile:
 
         _modified_at = d.pop("modifiedAt", UNSET)
         modified_at: datetime.datetime | Unset
-        if isinstance(_modified_at,  Unset):
+        if _modified_at is None or isinstance(_modified_at, Unset):
             modified_at = UNSET
         else:
             modified_at = isoparse(_modified_at)

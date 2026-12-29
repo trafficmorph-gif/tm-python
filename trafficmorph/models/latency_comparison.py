@@ -132,7 +132,7 @@ class LatencyComparison:
 
         _box_a = d.pop("boxA", UNSET)
         box_a: BoxStats | Unset
-        if isinstance(_box_a,  Unset):
+        if _box_a is None or isinstance(_box_a, Unset):
             box_a = UNSET
         else:
             box_a = BoxStats.from_dict(_box_a)
@@ -142,7 +142,7 @@ class LatencyComparison:
 
         _box_b = d.pop("boxB", UNSET)
         box_b: BoxStats | Unset
-        if isinstance(_box_b,  Unset):
+        if _box_b is None or isinstance(_box_b, Unset):
             box_b = UNSET
         else:
             box_b = BoxStats.from_dict(_box_b)

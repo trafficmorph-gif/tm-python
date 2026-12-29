@@ -58,7 +58,7 @@ class HttpAuthInfo:
         d = dict(src_dict)
         _type_ = d.pop("type", UNSET)
         type_: HttpAuthInfoType | Unset
-        if isinstance(_type_,  Unset):
+        if _type_ is None or isinstance(_type_, Unset):
             type_ = UNSET
         else:
             type_ = HttpAuthInfoType(_type_)
