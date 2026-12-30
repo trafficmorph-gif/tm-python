@@ -16,6 +16,7 @@ class RunThresholdMetric(str, Enum):
     P99 = "p99"
     PEAKRPS = "peakRps"
     RECEIVING = "receiving"
+    REQUESTS = "requests"
     SENDING = "sending"
     TLS = "tls"
     WAITING = "waiting"

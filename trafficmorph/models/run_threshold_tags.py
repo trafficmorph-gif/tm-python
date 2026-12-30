@@ -25,7 +25,7 @@ class RunThresholdTags:
     those of the request it was recorded for and its own (`metrics.trend(name, value, tags)`). Values must match
     exactly. The tag `status` is always there: the response's status, `200`, or its class, `2xx`; not with `errorRate`,
     which depends on it. Latencies are then percentiles over the whole run, accurate to about 2.5%. Not with `avgRps`
-    and `peakRps`. No request with the tags is no data, so the threshold fails.
+    and `peakRps`. No request with the tags is no data, so the threshold fails; for `requests` it is 0.
 
         Example:
             {'type': 'api'}

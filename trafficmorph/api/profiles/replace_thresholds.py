@@ -70,15 +70,15 @@ def sync_detailed(
     thresholds in a repository and apply them from CI without resending the whole profile. Body:
     `{\"thresholds\": [{\"metric\": \"p95\", \"op\": \"<\", \"value\": 200}]}`; `[]` removes them. A
     body without `thresholds` (e.g. a mistyped key) is rejected with 400 rather than read as `[]`.
-    Metrics: `p50`, `p75`, `p95`, `p99` (ms), `errorRate` (percent), `avgRps`, `peakRps`, `checks`
-    (percent of checks passed), the request phases (`waiting`, `tls`, …, in ms), `bytesSent`,
-    `bytesReceived`, and `custom`: a metric `name` the response script records. The last three kinds
-    take a `stat`, e.g. `p95` or `total`. Operators: `<`, `<=`, `>`, `>=`. Up to 20. A threshold can
-    measure a follow-up `step` (latency, `errorRate` and `checks`), one `check`, and with `abortOnFail`
-    stop the run as soon as it fails.
+    Metrics: `p50`, `p75`, `p95`, `p99` (ms), `errorRate` (percent), `avgRps`, `peakRps`, `requests`
+    (how many), `checks` (percent of checks passed), the request phases (`waiting`, `tls`, …, in ms),
+    `bytesSent`, `bytesReceived`, and `custom`: a metric `name` the response script records. The last
+    three kinds and `requests` take a `stat`, e.g. `p95` or `total`. Operators: `<`, `<=`, `>`, `>=`. Up
+    to 20. A threshold can measure a follow-up `step` (latency, `errorRate`, `requests` and `checks`),
+    one `check`, and with `abortOnFail` stop the run as soon as it fails.
 
     A run in progress keeps the thresholds it started with. A threshold whose metric has no data (e.g. a
-    latency limit on a run where nothing got a response) fails.
+    latency limit on a run where nothing got a response) fails; only `requests` is 0 then.
 
     Args:
         id (int):
@@ -119,15 +119,15 @@ async def asyncio_detailed(
     thresholds in a repository and apply them from CI without resending the whole profile. Body:
     `{\"thresholds\": [{\"metric\": \"p95\", \"op\": \"<\", \"value\": 200}]}`; `[]` removes them. A
     body without `thresholds` (e.g. a mistyped key) is rejected with 400 rather than read as `[]`.
-    Metrics: `p50`, `p75`, `p95`, `p99` (ms), `errorRate` (percent), `avgRps`, `peakRps`, `checks`
-    (percent of checks passed), the request phases (`waiting`, `tls`, …, in ms), `bytesSent`,
-    `bytesReceived`, and `custom`: a metric `name` the response script records. The last three kinds
-    take a `stat`, e.g. `p95` or `total`. Operators: `<`, `<=`, `>`, `>=`. Up to 20. A threshold can
-    measure a follow-up `step` (latency, `errorRate` and `checks`), one `check`, and with `abortOnFail`
-    stop the run as soon as it fails.
+    Metrics: `p50`, `p75`, `p95`, `p99` (ms), `errorRate` (percent), `avgRps`, `peakRps`, `requests`
+    (how many), `checks` (percent of checks passed), the request phases (`waiting`, `tls`, …, in ms),
+    `bytesSent`, `bytesReceived`, and `custom`: a metric `name` the response script records. The last
+    three kinds and `requests` take a `stat`, e.g. `p95` or `total`. Operators: `<`, `<=`, `>`, `>=`. Up
+    to 20. A threshold can measure a follow-up `step` (latency, `errorRate`, `requests` and `checks`),
+    one `check`, and with `abortOnFail` stop the run as soon as it fails.
 
     A run in progress keeps the thresholds it started with. A threshold whose metric has no data (e.g. a
-    latency limit on a run where nothing got a response) fails.
+    latency limit on a run where nothing got a response) fails; only `requests` is 0 then.
 
     Args:
         id (int):

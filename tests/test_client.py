@@ -454,6 +454,7 @@ def test_phase_and_custom_thresholds_and_metrics_round_trip() -> None:
         {"metric": "waiting", "stat": "p99", "op": "<", "value": 300.0},
         {"metric": "bytesReceived", "stat": "total", "op": "<", "value": 5e9, "abortOnFail": True},
         {"metric": "custom", "name": "queue", "stat": "last", "op": ">=", "value": -5.0},
+        {"metric": "requests", "stat": "total", "op": ">=", "value": 1000.0, "step": "login"},
     ):
         threshold = RunThreshold.from_dict(wire)
         assert threshold.metric is RunThresholdMetric(wire["metric"])
