@@ -98,7 +98,9 @@ def sync_detailed(
     response; `error` then says why: `timeout`, `dns`, `connect`, `tls`, `reset`, `blocked_address`,
     `capacity`, `cancelled`, `invalid_request`, `agent`, `other`), `latencyMs`, `blockedMs`, `dnsMs`,
     `connectingMs`, `tlsMs`, `sendingMs`, `waitingMs`, `receivingMs`, `bytesSent`, `bytesReceived`,
-    `redirects`, `traceId`, `failedChecks`. JSON lines leave out fields without a value.
+    `redirects`, `traceId`, `failedChecks`, `tags` (those of the request by name, as `httpOptions.tags`
+    or the script gave them; in CSV `plan=gold; type=page`). JSON lines leave out fields without a
+    value.
 
     Args:
         id (int):
@@ -151,7 +153,9 @@ def sync(
     response; `error` then says why: `timeout`, `dns`, `connect`, `tls`, `reset`, `blocked_address`,
     `capacity`, `cancelled`, `invalid_request`, `agent`, `other`), `latencyMs`, `blockedMs`, `dnsMs`,
     `connectingMs`, `tlsMs`, `sendingMs`, `waitingMs`, `receivingMs`, `bytesSent`, `bytesReceived`,
-    `redirects`, `traceId`, `failedChecks`. JSON lines leave out fields without a value.
+    `redirects`, `traceId`, `failedChecks`, `tags` (those of the request by name, as `httpOptions.tags`
+    or the script gave them; in CSV `plan=gold; type=page`). JSON lines leave out fields without a
+    value.
 
     Args:
         id (int):
@@ -199,7 +203,9 @@ async def asyncio_detailed(
     response; `error` then says why: `timeout`, `dns`, `connect`, `tls`, `reset`, `blocked_address`,
     `capacity`, `cancelled`, `invalid_request`, `agent`, `other`), `latencyMs`, `blockedMs`, `dnsMs`,
     `connectingMs`, `tlsMs`, `sendingMs`, `waitingMs`, `receivingMs`, `bytesSent`, `bytesReceived`,
-    `redirects`, `traceId`, `failedChecks`. JSON lines leave out fields without a value.
+    `redirects`, `traceId`, `failedChecks`, `tags` (those of the request by name, as `httpOptions.tags`
+    or the script gave them; in CSV `plan=gold; type=page`). JSON lines leave out fields without a
+    value.
 
     Args:
         id (int):
@@ -252,7 +258,9 @@ async def asyncio(
     response; `error` then says why: `timeout`, `dns`, `connect`, `tls`, `reset`, `blocked_address`,
     `capacity`, `cancelled`, `invalid_request`, `agent`, `other`), `latencyMs`, `blockedMs`, `dnsMs`,
     `connectingMs`, `tlsMs`, `sendingMs`, `waitingMs`, `receivingMs`, `bytesSent`, `bytesReceived`,
-    `redirects`, `traceId`, `failedChecks`. JSON lines leave out fields without a value.
+    `redirects`, `traceId`, `failedChecks`, `tags` (those of the request by name, as `httpOptions.tags`
+    or the script gave them; in CSV `plan=gold; type=page`). JSON lines leave out fields without a
+    value.
 
     Args:
         id (int):

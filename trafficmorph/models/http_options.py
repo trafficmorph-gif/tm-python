@@ -54,15 +54,15 @@ class HttpOptions:
                 keeps it, and follow-ups to domains you haven't verified get none. Omit it to send no header. Example: 0.01.
             request_log (int | Unset): Keep up to this many of a run's requests one by one (up to 50000), its follow-ups
                 included, to download with `GET /history/{id}/requests`: time, status, error, latency by phase, bytes, failed
-                checks. A run with more keeps an even sample, in which failed requests are sure of half the places. Headers,
-                bodies and filled-in values are never kept: rows have the profile's own URL with its macros, and the number of
-                the CSV row used. In a test of several scenarios the main profile's value holds for all of them. A run that
-                loops keeps none, as it has no history. 0 or omitted keeps none. Example: 10000.
+                checks, tags. A run with more keeps an even sample, in which failed requests are sure of half the places.
+                Headers, bodies and filled-in values are never kept, but for `tags`: rows have the profile's own URL with its
+                macros, and the number of the CSV row used. In a test of several scenarios the main profile's value holds for
+                all of them. A run that loops keeps none, as it has no history. 0 or omitted keeps none. Example: 10000.
             tags (HttpOptionsTags | Unset): Tags of the profile's own request, for thresholds on requests with certain tags
-                (a threshold's `tags`): up to 10, with names of 1-32 letters, digits, _ . or - and values of up to 100
-                characters. They aren't sent. A value may have the macros of the profile's variables and its init script, so
-                each row of an endpoint list can bring its own. `status`, the response's, is always there and can't be set.
-                Follow-ups don't inherit them: the script tags those. Example: {'type': 'api'}.
+                (a threshold's `tags`) and for the request log: up to 10, with names of 1-32 letters, digits, _ . or - and
+                values of up to 100 characters. They aren't sent. A value may have the macros of the profile's variables and its
+                init script, so each row of an endpoint list can bring its own. `status`, the response's, is always there and
+                can't be set. Follow-ups don't inherit them: the script tags those. Example: {'type': 'api'}.
      """
 
     timeout_ms: int | Unset = UNSET

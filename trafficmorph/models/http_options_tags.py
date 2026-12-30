@@ -20,10 +20,11 @@ T = TypeVar("T", bound="HttpOptionsTags")
 
 @_attrs_define
 class HttpOptionsTags:
-    """ Tags of the profile's own request, for thresholds on requests with certain tags (a threshold's `tags`): up to 10,
-    with names of 1-32 letters, digits, _ . or - and values of up to 100 characters. They aren't sent. A value may have
-    the macros of the profile's variables and its init script, so each row of an endpoint list can bring its own.
-    `status`, the response's, is always there and can't be set. Follow-ups don't inherit them: the script tags those.
+    """ Tags of the profile's own request, for thresholds on requests with certain tags (a threshold's `tags`) and for the
+    request log: up to 10, with names of 1-32 letters, digits, _ . or - and values of up to 100 characters. They aren't
+    sent. A value may have the macros of the profile's variables and its init script, so each row of an endpoint list
+    can bring its own. `status`, the response's, is always there and can't be set. Follow-ups don't inherit them: the
+    script tags those.
 
         Example:
             {'type': 'api'}
